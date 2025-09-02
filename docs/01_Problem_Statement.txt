@@ -12,4 +12,4 @@ The available dataset includes the following information:
 
 Constraints:
 *   The bus stop locations are constant and do not change.
-*   The routes and their associated costs (travel times) are the variables that can be modified and optimized WE ARE CONSIDERING THE DISTANCES. 
+*   The routes and their associated costs (travel times) are the variables that can be modified and optimized WE ARE NOT CONSIDERING THE DISTANCES. 
