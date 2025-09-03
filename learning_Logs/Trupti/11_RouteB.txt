@@ -1,0 +1,10 @@
+B3 Himayat Nagar
+B1 Himayat Nagar
+B7 Ameerpet
+B2 Erragadda
+B6 Erragadda
+B8 Moosapet
+B9 Moosapet
+B10 Moosapet
+B4 Kphb
+B5 Nizampet
