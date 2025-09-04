@@ -3,17 +3,14 @@
 ## Day 1 - Setup & Foundation
 
 ### What I Did
-- Initialized a `uv` project environment.
-- Added `pytest` and `black` as dependencies.
-- Created the project directory structure (`utils`, `tests`, `datasets`, `logs`).
-- Added a mock dataset for stops and student demand.
-- Created placeholder test files.
-- Added `.gitignore` to the repository root.
+- Set up the project environment with `uv` and added `pytest` and `black` as dependencies.
+- Created the project structure, including directories for `utils`, `tests`, `datasets`, and `logs`.
+- Added a mock dataset, placeholder tests, and a `.gitignore` file.
 
 ### Key Learnings
-- Project setup using `uv` for dependency management.
-- Importance of `.gitignore` for excluding virtual environments and cache files.
+- Best practices for project setup using `uv` for dependency management.
+- The importance of `.gitignore` for maintaining a clean and efficient repository.
 
 ### Challenges
-- Required manual approval for shell commands to write outside the scoped folder (e.g., for `.gitignore`).
-- Ensured `pytest` runs without errors by creating placeholder test files.
+- Encountered and resolved tool limitations related to file system access outside the immediate workspace.
+- Ensured a passing test suite from the beginning by implementing placeholder tests.
