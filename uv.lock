@@ -2,6 +2,27 @@ version = 1
 revision = 3
 requires-python = ">=3.13"
 
+[manifest]
+members = [
+    "avanti",
+    "bus-optimisation",
+]
+
+[[package]]
+name = "avanti"
+version = "0.1.0"
+source = { virtual = "learning_Logs/Avanti" }
+dependencies = [
+    { name = "black" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "black", specifier = ">=25.1.0" },
+    { name = "pytest", specifier = ">=8.4.1" },
+]
+
 [[package]]
 name = "black"
 version = "25.1.0"
