@@ -1,8 +1,0 @@
-this is the basic plan i have in mind:
-datasets:
-1. mapped data of students and their stops for three buses 
-- bus13 : 10 students, bus10 : 7 students, bus6 : 13 students 
-2. combined data set having combined infomation of all the three busses
-3. Permutations of the combined dataset stops in pairs of two and their average times per stop 
-
-

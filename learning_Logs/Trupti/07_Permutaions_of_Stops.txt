@@ -25,3 +25,4 @@ Kphb - Nizampet 15
 Jntu - Nizampet 8
 Jntu - Terminus 15
 Nizampet - Terminus 10
+
