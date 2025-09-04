@@ -1,0 +1,39 @@
+### **Project Report: Bus Route Optimization Tool**
+
+#### **1. Objective**
+
+The primary goal was to develop a simple but accurate tool to optimize three bus routes (A, B, and C). Based on the problem statement, the optimization objective was to find the sequence of stops for each route that **minimizes the total travel cost (time)**, given a network of stops and the travel costs between them.
+
+---
+
+#### **2. Initial Data Processing and Analysis**
+
+My first steps involved understanding and structuring the raw data you provided.
+
+*   **Student-per-Stop Count:** I analyzed `@05_CombinedRoutes.txt` to count the number of students assigned to each unique bus stop. This information was compiled and saved into a new file, **`@09_students_each_stop.txt`**, for clarity and future reference.
+*   **Route Separation:** The `@05_CombinedRoutes.txt` file contained a mix of all three routes. To work with them individually, I parsed this file and separated the entries into three distinct datasets, creating the following files:
+    *   **`@10_RouteA.txt`**
+    *   **`@11_RouteB.txt`**
+    *   **`@12_RouteC.txt`**
+
+---
+
+#### **3. Optimization Tool Development: An Iterative Process**
+Developing the `optimizer.py` script was an iterative process that involved several stages of implementation, debugging, and refinement.
+
+##### **Iteration 1: Initial Design and Algorithm Choice**
+
+*   **Problem Assessment:** I identified the task as a variation of the **Traveling Salesperson Problem (TSP)** for each of the three routes. The goal was to find the shortest possible "tour" that starts at a beginning point, visits all required stops for that route, and finishes at an endpoint.
+*   **Algorithm Selection:** Given the small number of stops within each individual route, I chose a **brute-force permutation check**. This method tests every single possible sequence of stops to find the one with the absolute lowest cost. While computationally intensive for a large number of stops, it was the best choice here as it is simple and **guarantees a truly optimal solution**, unlike heuristic methods which only find approximations.
+
+##### **Iteration 2: First Implementation and Debugging**
+
+*   **Initial Script:** I wrote the first version of `optimizer.py`. It was designed to parse the travel costs from `@07_Permutaions_of_Stops.txt` and the route stops from the files created earlier.
+*   **Error Encountered:** The script failed to produce a result, indicating it "Could not find a valid path."
+*   **Troubleshooting:** My investigation revealed data-entry errors in `@07_Permutaions_of_Stops.txt`, where several cost entries were merged onto single lines. I corrected this file, but the script still failed, pointing to a deeper issue.
+
+##### **Iteration 3: Uncovering the Root Cause**
+
+*   **Case-Sensitivity:** I discovered that stop names were not consistent across files (e.g., `Kphb` vs. `kphb`). The script was treating these as entirely different locations. I corrected this by making all parsing case-insensitive.
+*   **The Core Logical Flaw:** After further failures, a deeper debugging session revealed the fundamental flaw in my initial algorithm. The script assumed a direct connection existed between any two stops in a potential path. However, the optimal route between two pickup points (e.g., Stop X and Stop Y) might require traveling *through* an intermediate stop (Stop Z) that isn't on the pickup list for that route. My simple graph model couldn't account for this.
+
