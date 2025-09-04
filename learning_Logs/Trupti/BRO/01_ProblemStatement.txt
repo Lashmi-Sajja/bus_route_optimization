@@ -1,0 +1,71 @@
+Bus Route Optimization System - Problem Statement
+Problem Overview
+Design an intelligent bus route optimization system that dynamically assigns students to buses and generates optimal routes to minimize total travel time while ensuring complete stop coverage and adherence to capacity constraints.
+Input Parameters
+Bus Data
+•	Bus ID: Unique identifier for each bus
+•	Seating Capacity: Maximum number of students per bus
+•	Fixed Route Requirements: Pre-assigned mandatory stops (if any)
+•	Operating Time Windows: Available operational hours
+•	Starting Depot Location: Bus dispatch point
+Stop Information
+•	Stop name: stop id 
+•	Student Count: Number of students boarding at each stop
+•	Time Windows: Preferred pickup time ranges
+Network Data
+•	Distance Matrix: Travel distances between all stops
+•	Time Matrix: Travel time between stops (considering traffic patterns)
+Constraints
+Hard Constraints (Must be satisfied)
+1.	Capacity Constraint: Total students assigned to any bus ≤ Bus seating capacity
+2.	Coverage Constraint: Every stop with students must be served by at least one bus
+3.	Fixed Route Constraint: Buses with pre-assigned stops must include those stops
+4.	Time Window Constraint: Pickup times must fall within acceptable ranges
+Soft Constraints (Should be optimized)
+1.	Travel Time Minimization: Reduce total fleet travel time
+2.	Route Balance: Distribute workload evenly across buses
+3.	Student Convenience: Minimize individual student travel times
+Objectives
+Primary Objective
+Minimize Total Fleet Travel Time: Reduce the sum of travel times across all bus routes
+Secondary Objectives
+•	Maximize bus utilization efficiency
+•	Minimize student waiting times
+Expected Output
+Optimized Route Assignments
+•	Bus-to-Route Mapping: Which stops each bus should visit
+•	Stop Sequence: Optimal order of stops for each bus
+•	Student Allocation: Number of students picked up at each stop by each bus
+•	Time Schedule: Estimated arrival/departure times at each stop
+Problem Complexity Factors
+Combinatorial Challenges
+•	Multiple buses with different capacities
+•	Variable student distribution across stops
+•	Dynamic route sequencing requirements
+•	Constraint satisfaction across multiple dimensions
+Solution Approach Requirements
+The optimization algorithm should:
+1.	Handle Mixed Integer Programming constraints
+2.	Support Multi-objective Optimization
+3.	Provide Scalable Solutions for large datasets
+4.	Enable Real-time Adjustments for changing conditions
+5.	Maintain Feasibility under all constraint combinations
+Success Criteria
+A successful solution will:
+•	Achieve 100% stop coverage
+•	Reduce total travel time by at least 15-20% compared to current routes
+•	Maintain bus capacity utilization above 80%
+•	Generate solutions within acceptable computational time limits
+•	Provide robust performance under varying input conditions
+
+
+Proposed Solutions: 
+1.	Clarke-Wright Savings algorithm
+2.	Genetic Algorithms / Evolutionary Algorithms.
+Tech Stack:
+•	Python:
+o	ortools (Google VRP solver).
+o	networkx (graph handling).
+o	numpy, pandas for data.
+•	Visualization:
+o	matplotlib / folium (map-based visualization).
