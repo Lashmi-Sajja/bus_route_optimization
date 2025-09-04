@@ -1,0 +1,14 @@
+College -> Remedy KPHB - 15
+Remedy KPHB -> Omni Kukatpally - 10
+Omni Kukatpally -> Erragadda - 5
+Erragadda -> SR Nagar - 5
+SR Nagar -> Ameerpet - 5
+Ameerpet -> Panjagutta - 5
+Panjagutta -> Khairathabad - 15
+Khairathabad -> Secretariat - 5
+Secretariat -> Narayanguda - 10
+Narayanguda -> RTC X Road - 15
+RTC X Road -> Ramnagar - 10
+Ramnagar -> Ramanthapur - 15
+Ramanthapur -> Uppal X Road - 15
+Uppal X Road -> Uppal Depo - 5
