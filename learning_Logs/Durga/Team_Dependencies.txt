@@ -1,0 +1,26 @@
+## Detailed Team Dependency Breakdown
+
+### 1. Data Foundation Team (Ayushi & Harini)
+*   **Who they depend on:** This team is the starting point and has minimal external dependencies.
+*   **Who depends on them:** **Literally everyone.**
+    *   **Ayushi's** core data structures (Stop, Bus, Route) are the building blocks for the entire project.
+    *   **Harini's** Time Matrix is crucial for the **Algorithm Core Team (Trupti)** to calculate savings.
+
+### 2. Algorithm Core Team (Trupti & Pavani)
+*   **Who they depend on:**
+    *   **Data Foundation Team:** They need Ayushi's data structures to represent routes and stops, and Harini's time matrix to calculate travel time savings.
+*   **Who depends on them:**
+    *   The **Optimization Team (Durga & Lakshmi)** needs their output (the initial set of routes) to control and refine.
+    *   The **Integration Lead (Avanti)** needs their core algorithm to be testable.
+*   **Internal Dependency:** Pavani's route merging logic is dependent on Trupti's savings calculation.
+
+### 3. Optimization Team (Durga & Lakshmi)
+*   **Who they depend on:**
+    *   **Algorithm Core Team:** Their work is entirely dependent on the initial routes created by Trupti and Pavani.
+*   **Who depends on them:**
+    *   The **Integration Lead (Avanti)** depends on their completed modules to perform final system and performance testing.
+*   **Internal Dependency:** Lakshmi's local search optimizations can only be applied after Durga's controller has run the main algorithm to produce routes.
+
+### 4. Integration Team (Avanti)
+*   **Who they depend on:** **Everyone.** Avanti's role is to integrate and test the components from all other teams. Her work cannot be fully completed until all other parts are delivered.
+*   **Who depends on them:** The final, validated project depends on her successful integration and testing.
