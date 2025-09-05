@@ -1,0 +1,56 @@
+1. Constraint Handling
+
+    Differentiated between hard constraints (e.g., bus capacity, mandatory stop coverage) that must be strictly enforced and soft constraints (e.g., travel time minimization) that guide optimization goals.
+
+    Understood how constraint prioritization impacts feasibility and solution quality.
+
+    Learned to model constraints explicitly in the solver environment for better control.
+
+2. Data Preparation
+
+    Learned the necessity to scale and preprocess data, such as converting travel times into integer format to satisfy solver requirements.
+
+    Emphasized importance of data validation to avoid errors and improve solution reliability.
+
+    Gained experience creating realistic sample datasets to test algorithm robustness early.
+
+3. Solution Metrics Extraction
+
+    Developed methods to parse raw solver outputs into meaningful routes mapped to bus stops.
+
+    Calculated critical metrics: bus utilization rates, total travel times, and route characteristics.
+
+    Identified inefficiencies in routes (low utilization, long travel times) to inform future refinements.
+
+4. Modular Pipeline Development
+
+    Implemented clear separation of concerns across modules: data loading, VRP optimization, solution parsing, and visualization.
+
+    Achieved easier testing, debugging, and iterative enhancement by decoupling components.
+
+    Ensured pipeline flexibility through configurable parameters for runtime and outputs.
+
+5. Runtime and Performance Management
+
+    Learned to set practical optimization time limits balancing solution quality against computation time.
+
+    Gained awareness on computational constraints influencing algorithm design decisions.
+
+    Initiated performance benchmarking early to guide improvements.
+
+6. Testing and Validation
+
+    Recognized the importance of unit and integration tests to confirm module correctness.
+
+    Established baseline benchmarks for algorithm functionality and output consistency.
+
+    Understood iterative testing as vital for confidence in early-stage algorithm deployments.
+
+7. Output Interpretability and Usability
+
+    Prioritized transparent output formats like JSON, Excel, and human-readable reports.
+
+    Facilitated operational decision-making through well-structured route and metrics presentation.
+
+    Learned the value of clear communication of results for stakeholder understanding.
+
