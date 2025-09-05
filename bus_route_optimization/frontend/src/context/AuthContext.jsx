@@ -13,19 +13,13 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState('home');
 
   const handleSignIn = (action) => {
-    if (action === 'login') {
-      setCurrentPage('login');
-    } else if (action === 'register') {
-      setCurrentPage('register');
-    }
+    // This will be handled by navigation in the components
   };
 
   const handleSignOut = async () => {
     setUser(null);
-    setCurrentPage('home');
   };
 
   const value = {
@@ -33,8 +27,6 @@ export const AuthProvider = ({ children }) => {
     setUser,
     loading,
     setLoading,
-    currentPage,
-    setCurrentPage,
     handleSignIn,
     handleSignOut
   };

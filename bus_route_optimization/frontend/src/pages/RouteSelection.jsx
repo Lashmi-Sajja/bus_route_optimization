@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Map } from 'lucide-react';
 import { useRoutes } from '../context/RouteContext';
 import RouteCard from '../components/routes/RouteCard';
 import Modal from '../components/common/Modal';
+import Button from '../components/common/Button';
 import { ROUTE_STATUS } from '../utils/constants';
 
 const RouteSelection = () => {
@@ -26,14 +27,10 @@ const RouteSelection = () => {
   return (
     <div className="container mx-auto p-4">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-gray-800">Available Routes</h2>
-        <button 
-          onClick={() => setIsModalOpen(true)} 
-          className="flex items-center space-x-2 py-2 px-4 rounded-xl bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-colors"
-        >
-          <Plus className="w-5 h-5" />
-          <span className="font-medium">Add Route</span>
-        </button>
+        <h2 className="text-h2 font-bold text-neutral-300">Available Routes</h2>
+        <Button onClick={() => setIsModalOpen(true)} icon={Plus}>
+          Add Route
+        </Button>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -47,9 +44,16 @@ const RouteSelection = () => {
             />
           ))
         ) : (
-          <p className="text-center text-gray-500 col-span-full">
-            No routes available. Add one to get started!
-          </p>
+          <div className="text-center col-span-full">
+            <Map className="mx-auto h-24 w-24 text-neutral-300" />
+            <h3 className="mt-4 text-h3 font-semibold text-neutral-300">No routes yet</h3>
+            <p className="mt-1 text-body text-neutral-300">Get started by creating a new route.</p>
+            <div className="mt-6">
+              <Button onClick={() => setIsModalOpen(true)} icon={Plus}>
+                Add Route
+              </Button>
+            </div>
+          </div>
         )}
       </div>
       
@@ -60,37 +64,34 @@ const RouteSelection = () => {
             placeholder="Route Name (e.g., Downtown Express)"
             value={newRoute.name}
             onChange={(e) => setNewRoute({ ...newRoute, name: e.target.value })}
-            className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
           />
           <input
             type="text"
             placeholder="Origin (e.g., Main Campus)"
             value={newRoute.origin}
             onChange={(e) => setNewRoute({ ...newRoute, origin: e.target.value })}
-            className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
           />
           <input
             type="text"
             placeholder="Destination (e.g., City Center)"
             value={newRoute.destination}
             onChange={(e) => setNewRoute({ ...newRoute, destination: e.target.value })}
-            className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
           />
           <select
             value={newRoute.status}
             onChange={(e) => setNewRoute({ ...newRoute, status: e.target.value })}
-            className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
           >
             <option value={ROUTE_STATUS.ON_TIME}>On Time</option>
             <option value={ROUTE_STATUS.DELAYED}>Delayed</option>
             <option value={ROUTE_STATUS.CANCELED}>Canceled</option>
           </select>
-          <button 
-            onClick={handleAddRoute} 
-            className="w-full py-2 px-4 rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-          >
+          <Button onClick={handleAddRoute} fullWidth>
             Add Route
-          </button>
+          </Button>
         </div>
       </Modal>
     </div>
