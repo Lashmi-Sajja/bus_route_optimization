@@ -1,0 +1,70 @@
+
+Dataset: Route_6.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_6.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_8.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_10.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_13.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_6.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (distance improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
+
+Dataset: Route_6.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (time improved 340 → 280)
+
+Validation checks:
+✔ All checks passed
+
+==============================
