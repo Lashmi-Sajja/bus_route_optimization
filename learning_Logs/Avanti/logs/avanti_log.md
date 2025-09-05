@@ -25,3 +25,22 @@
 ### Challenges
 - Diagnosed a complex issue where `uv` did not create executable shims in `.venv/bin`, leading to `uv run` failures.
 - Cleaned up a messy state caused by an accidental nested `pyproject.toml`, which led to conflicting project definitions.
+
+## Day 2 - Integration & Validation
+
+### What I Did
+- Extended main.py to implement integration pipeline
+- Added validators for route checks (coverage, capacity, depot, distance)
+- Ran integration tests on Routes 6, 8, 10, 13
+
+### Outputs
+- Pipeline runs completed successfully
+- Validation checks passed
+- Example from Route_6:
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (time improved 10 → 8)
+
+### Next Steps
+- Collect performance metrics
+- Prepare final integration for Day 3
