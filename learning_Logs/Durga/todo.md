@@ -1,34 +1,33 @@
-# Durga's To-Do List: Algorithm Controller
+# Durga's To-Do List: OR-Tools Optimization Controller
 
 ### Day 1: Design & Collaboration
 
-- [ ] **Design:** Define the main function or class that will serve as the entry point for the optimization process.
+- [ ] **Design:** Define the main class that will orchestrate the entire OR-Tools optimization pipeline.
 - [ ] **Design:** Outline the high-level sequence of operations:
-    - Initialize routes (one per stop).
-    - Get the sorted savings list.
-    - Loop through savings to merge routes.
-    - Store and return final routes.
-- [ ] **Collaboration:** Meet with the **Data Foundation Team** (Ayushi & Harini) to finalize the interfaces for `Stop`, `Bus`, and `Route` objects.
-- [ ] **Collaboration:** Meet with the **Algorithm Core Team** (Trupti & Pavani) to define the exact function signatures for:
-    - `calculate_savings()`
-    - `merge_routes()`
+    - Load data.
+    - Prepare data for the solver (e.g., passenger unit transformation).
+    - Build the routing model and add constraints.
+    - Execute the solver.
+    - Parse and save the solution.
+- [ ] **Collaboration:** Meet with the **Data Foundation Team** (Ayushi & Harini) to finalize the data models for stops, buses, and time windows required by `ortools`.
+- [ ] **Collaboration:** Meet with the **Algorithm Core Team** (Trupti & Pavani) to review their `ortools` modeling approach and define interfaces.
 
 ### Day 2: Core Implementation
 
-- [ ] **Implement:** Create an efficient data structure (e.g., a dictionary) to track the active set of routes.
-- [ ] **Implement:** Write the main control loop that iterates through the sorted savings list received from the Algorithm Core module.
-- [ ] **Integrate:** Inside the loop, call the `merge_routes()` function.
-- [ ] **Implement:** Add logic to enforce bus capacity constraints before approving a merge.
-- [ ] **Implement:** Add logic to enforce route validity (endpoint merging) before approving a merge.
-- [ ] **Implement:** Update the route tracking structure after each successful merge.
+- [ ] **Implement:** Create the `VRPSolver` class to encapsulate the `ortools` routing model.
+- [ ] **Integrate:** Write the main control loop that loads data and passes it to the solver.
+- [ ] **Implement:** Add the Time and Capacity dimensions to the routing model.
+- [ ] **Implement:** Add logic to enforce all hard constraints (capacity, time windows, depot).
+- [ ] **Implement:** Set the primary optimization objective (minimize total travel time) and the secondary objective for route balancing (global span cost).
 
 ### Day 3: Validation & Finalization
 
-- [ ] **Performance:** Analyze the main loop for any performance bottlenecks.
-- [ ] **Collaboration:** Work with **Lakshmi (Local Search Optimizer)** to create a "hook" to pass the final routes to her `local_search.py` module for further improvement.
-- [ ] **Implement:** Create a dedicated `validate_solution()` function that checks:
-    - All stops are visited exactly once.
+- [ ] **Collaboration:** Work with **Lakshmi (Local Search Optimizer)** to tune the solver's search parameters and cost coefficients to balance efficiency and fairness.
+- [ ] **Implement:** Create a dedicated `SolutionParser` class to translate the solver's output into a clean, usable format.
+- [ ] **Implement:** Create a `validate_solution()` function that checks:
+    - All stops are visited across all routes.
     - No bus capacities are exceeded.
-- [ ] **Implement:** Calculate and log final performance metrics (e.g., total travel time, number of buses used).
+    - All time window constraints are met.
+- [ ] **Implement:** Calculate and log final performance metrics (total travel time, max student ride time, number of buses used).
 - [ ] **Collaboration:** Work with **Avanti (Integration Lead)** to support end-to-end testing.
-- [ ] **Documentation:** Write documentation for the main algorithm controller logic.
+- [ ] **Documentation:** Write documentation for the main OR-Tools controller logic.

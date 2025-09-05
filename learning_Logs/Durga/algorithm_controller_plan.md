@@ -1,64 +1,42 @@
-# Durga's Plan: Algorithm Controller
+# Durga's Plan: OR-Tools Optimization Controller
 
-## Day 1: Design Main Algorithm Flow and Control Structure
+## Day 1: Design OR-Tools Model & Data Integration
 
-*   **Objective:** Create the high-level structure that will orchestrate the entire Clarke & Wright savings algorithm.
+*   **Objective:** Create the high-level structure that will orchestrate the optimization process using Google OR-Tools.
 *   **Tasks:**
     *   Define the main function or class that will serve as the entry point for the optimization process.
     *   Outline the sequence of operations:
-        1.  Initialize routes (one route per stop).
-        2.  Get the savings list from the "Savings Algorithm Specialist".
-        3.  Iterate through the sorted savings list.
-        4.  For each saving, attempt to merge routes using the logic from the "Route Merging Engineer".
-        5.  Store the final, optimized routes.
-    *   Specify the inputs required (e.g., list of stops, bus capacities, time matrix) and the expected output (e.g., a set of optimized routes).
-    *   Collaborate with the Data Foundation team to understand the `Stop`, `Bus`, and `Route` data structures.
-    *   Collaborate with the Algorithm Core team to define the interface for getting the savings list and merging routes.
+        1.  Load data (stops, demands, time matrix, bus capacities, time windows) from the Data Foundation team.
+        2.  Prepare and structure the data for the OR-Tools solver (e.g., creating the "passenger unit" transformation for split deliveries).
+        3.  Build the routing model in OR-Tools, defining dimensions (capacity, time) and constraints.
+        4.  Set the optimization objectives (e.g., minimize total travel time, add a global span cost for fairness).
+        5.  Execute the solver.
+        6.  Parse the solution from the solver into a human-readable format.
+    *   Collaborate with the Data Foundation team to finalize data structures, including formats for time windows and bus capacities.
+    *   Collaborate with Trupti (Algorithm Core) to understand the `ortools` implementation details from her `BRO` research.
 
-## Day 2: Implement Route Tracking and Constraint Enforcement
+## Day 2: Implement Core Solver Logic
 
-*   **Objective:** Build the core logic for managing routes and ensuring all constraints are met during the merging process.
+*   **Objective:** Build the core logic for creating and running the OR-Tools routing model.
 *   **Tasks:**
-    *   Implement a data structure to keep track of the current set of routes. This should be updated after every successful merge.
-    *   Implement the main loop that iterates through the savings list.
-    *   Inside the loop, call the route merging function and check if a merge is valid.
-    *   Enforce constraints:
-        *   Bus capacity: Ensure the merged route's total demand (number of students) does not exceed the bus capacity.
-        *   Route validity: Ensure that the merge operation follows the rules of the Clarke & Wright algorithm (e.g., merging only endpoints of routes).
-    *   Update the route data structure when a merge is successful.
+    *   Implement a `VRPSolver` class that encapsulates all `ortools` logic.
+    *   Add the **Time Dimension** to track cumulative travel time for each bus.
+    *   Add the **Capacity Dimension** to track the cumulative number of students on each bus.
+    *   Implement hard constraints:
+        *   Bus capacity.
+        *   Stop-specific time windows.
+        *   Setting the start and end depot for all routes.
+    *   Define the optimization objectives:
+        *   Set the primary arc cost to minimize total fleet travel time.
+        *   Use `SetGlobalSpanCostCoefficient` on the time dimension to penalize imbalanced routes and promote student equity.
 
-## Day 3: Performance Tuning and Result Validation
+## Day 3: Solution Parsing and Validation
 
-*   **Objective:** Optimize the algorithm's execution and validate that the output is correct and meets the project's goals.
+*   **Objective:** Translate the solver's output into an actionable plan and validate its correctness.
 *   **Tasks:**
-    *   Analyze the performance of the main control loop. Identify any bottlenecks.
-    *   Work with the "Local Search Optimizer" (Lakshmi) to integrate optional improvement heuristics like 2-opt after the main algorithm has run.
-    *   Develop a method to validate the final routes:
-        *   Check that every stop is visited exactly once.
-        *   Verify that no bus capacity is exceeded.
-        *   Calculate the total travel time of the final solution.
-    *   Work with the "Testing & Integration Lead" (Avanti) to test the entire workflow with various datasets.
-    *   Document the final algorithm orchestration logic.
-
-## Key Focus Areas & Optimisation Strategy
-
-To ensure the algorithm controller is robust and efficient, this plan incorporates the following optimization strategies:
-
-1.  **Interface-First Collaboration (Day 1):**
-    *   **Goal:** Prevent integration bottlenecks.
-    *   **Action:** Before writing implementation code, finalize the exact function signatures and data formats with the **Data Foundation** and **Algorithm Core** teams. This includes:
-        *   How `Route` and `Stop` objects will be passed.
-        *   The exact format of the sorted savings list.
-        *   The precise function call for the route merging logic.
-
-2.  **Efficient State Management (Day 2):**
-    *   **Goal:** Minimize computational overhead during the main loop.
-    *   **Action:** Implement route tracking using a data structure that allows for efficient lookups and updates (e.g., a dictionary or hash map to store routes, where keys might be route IDs or endpoint stop IDs). This avoids repeatedly scanning lists of routes.
-
-3.  **Modular Post-Processing Hooks (Day 3):**
-    *   **Goal:** Allow for easy integration of local search heuristics.
-    *   **Action:** Design the main controller to return the set of routes generated by the Clarke-Wright algorithm. Then, create a separate "hook" or function call that takes these routes and passes them to the **Local Search Optimizer's** module (`local_search.py`). This decouples the core savings algorithm from the subsequent optimization steps, making the system more modular.
-
-4.  **Automated Validation and Metrics (Day 3):**
-    *   **Goal:** Enable rapid and reliable result validation.
-    *   **Action:** Create a dedicated `validate_solution()` function that automatically checks the final routes against all constraints (all stops served, capacity respected). This function should also calculate and output key performance metrics, such as total travel time and the number of buses used, to provide immediate feedback on the quality of the solution.
+    *   Implement a `SolutionParser` class to read the `ortools` solution object.
+    *   In the parser, reverse the "passenger unit" transformation by aggregating assignments at each stop to clearly show split deliveries.
+    *   Develop a `validate_solution()` function that checks the final routes against all constraints (e.g., every stop is visited, no bus is over-capacity, time windows are respected).
+    *   Calculate and log key performance metrics: total travel time, number of buses used, max student ride time, and bus utilization.
+    *   Work with the "Testing & Integration Lead" (Avanti) to test the entire workflow.
+    *   Document the final `ortools` orchestration logic.
