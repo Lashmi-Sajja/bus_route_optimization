@@ -1,6 +1,7 @@
 import React from 'react';
 import { User, Clock, List, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import styles from './Profile.module.css'; // New import
 
 const Profile = () => {
   const { user } = useAuth();
@@ -16,29 +17,37 @@ const Profile = () => {
   };
 
   return (
-    <div className="container mx-auto p-4">
-      <h2 className="text-h2 font-bold text-neutral-300 mb-6">User Profile</h2>
+    <div className={styles.profileContainer}>
+      <div className={styles.profileHeader}>
+        <h2 className={styles.profileTitle}>User Profile</h2>
+        <p className={styles.profileSubtitle}>Manage your account information and view your activity.</p>
+      </div>
       
-      <div className="bg-white p-8 rounded-md shadow-md max-w-lg mx-auto">
-        <div className="flex items-center space-x-4 mb-6">
-          <User className="w-16 h-16 text-primary p-3 bg-primary/10 rounded-full" />
-          <div>
-            <h3 className="text-h3 font-bold text-neutral-300">{mockProfile.name}</h3>
-            <p className="text-neutral-300">{mockProfile.email}</p>
+      <div className={styles.profileContent}>
+        <div className={styles.profileSidebar}>
+          <div className={styles.avatarPlaceholder}>
+            <User className="w-16 h-16" /> {/* Keep Lucide icon, size can be adjusted by CSS */}
           </div>
+          <h3 className="text-h3 font-bold text-neutral-300">{mockProfile.name}</h3>
+          <p className="text-neutral-300">{mockProfile.email}</p>
         </div>
         
-        <div className="space-y-4">
-          <p className="flex items-center space-x-2 text-neutral-300">
-            <Clock className="w-5 h-5 text-neutral-300" />
-            <span>Joined: {mockProfile.joined}</span>
-          </p>
-          <p className="flex items-center space-x-2 text-neutral-300">
-            <List className="w-5 h-5 text-neutral-300" />
-            <span>User ID: {user?.uid || 'mock-user-id'}</span>
-          </p>
-          
-          <h4 className="font-semibold text-lg mt-6 border-t pt-4">Your Submissions</h4>
+        <div className={styles.profileMain}>
+          <h4 className={styles.sectionHeading}>Personal Information</h4>
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Email</label>
+            <input type="text" value={mockProfile.email} readOnly className={styles.input} />
+          </div>
+          <div className={styles.formGroup}>
+            <label className={styles.label}>Joined Date</label>
+            <input type="text" value={mockProfile.joined} readOnly className={styles.input} />
+          </div>
+          <div className={styles.formGroup}>
+            <label className={styles.label}>User ID</label>
+            <input type="text" value={user?.uid || 'mock-user-id'} readOnly className={styles.input} />
+          </div>
+
+          <h4 className={styles.sectionHeading}>Your Submissions</h4>
           <ul className="space-y-2">
             {mockProfile.submissions.map((submission, index) => (
               <li key={index} className="text-neutral-300 flex items-center space-x-2">

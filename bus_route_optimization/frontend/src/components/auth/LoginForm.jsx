@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Button from '../common/Button';
+import styles from './LoginForm.module.css'; // New import
 
 const LoginForm = () => {
   const { setUser } = useAuth();
@@ -30,52 +31,54 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="max-w-md w-full p-8 space-y-6 bg-white rounded-md shadow-md">
-      <h2 className="text-h2 font-bold text-center text-neutral-300">Sign In</h2>
-      <p className="text-center text-neutral-300">Enter your credentials to access your dashboard.</p>
-      
-      {error && (
-        <div className="bg-danger/10 text-danger p-3 rounded-md border border-danger/20">
-          {error}
+    <div className={styles.loginContainer}> {/* Apply loginContainer class */}
+      <div className={styles.loginCard}> {/* Apply loginCard class */}
+        <h2 className={styles.title}>Welcome Back!</h2> {/* Apply title class */}
+        <p className={styles.subtitle}>Sign in to your account</p> {/* Apply subtitle class */}
+        
+        {error && (
+          <div className="bg-danger/10 text-danger p-3 rounded-md border border-danger/20">
+            {error}
+          </div>
+        )}
+        
+        <form onSubmit={handleSubmit} className={styles.form}> {/* Apply form class */}
+          <div className={styles.inputGroup}> {/* Apply inputGroup class */}
+            <label className={styles.label}>Email</label> {/* Apply label class */}
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={styles.input} {/* Apply input class */}
+              required
+            />
+          </div>
+          <div className={styles.inputGroup}> {/* Apply inputGroup class */}
+            <label className={styles.label}>Password</label> {/* Apply label class */}
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={styles.input} {/* Apply input class */}
+              required
+            />
+          </div>
+          <Button type="submit" fullWidth className={styles.button}> {/* Apply button class */}
+            Sign In
+          </Button>
+        </form>
+        
+        <div className="text-center text-sm text-neutral-300">
+          <p>
+            Don't have an account? 
+            <span 
+              onClick={() => navigate('/register')} 
+              className="text-primary font-medium cursor-pointer hover:underline ml-1"
+            >
+              Register here
+            </span>
+          </p>
         </div>
-      )}
-      
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="text-sm font-medium text-neutral-300">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 block w-full px-4 py-2 bg-neutral-100 border border-neutral-200 rounded-md shadow-sm focus:ring-primary focus:border-primary"
-            required
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-neutral-300">Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 block w-full px-4 py-2 bg-neutral-100 border border-neutral-200 rounded-md shadow-sm focus:ring-primary focus:border-primary"
-            required
-          />
-        </div>
-        <Button type="submit" fullWidth>
-          Sign In
-        </Button>
-      </form>
-      
-      <div className="text-center text-sm text-neutral-300">
-        <p>
-          Don't have an account? 
-          <span 
-            onClick={() => navigate('/register')} 
-            className="text-primary font-medium cursor-pointer hover:underline ml-1"
-          >
-            Register here
-          </span>
-        </p>
       </div>
     </div>
   );
