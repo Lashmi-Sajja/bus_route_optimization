@@ -1,0 +1,33 @@
+A01 Musharambagh
+A02 Musharambagh
+A03 Musharambagh
+B01 King Koti X Road
+B02 King Koti X Road
+C01 L.B.Nagar
+C02 L.B.Nagar
+C03 L.B.Nagar
+C04 L.B.Nagar
+C05 L.B.Nagar
+D01 Sanath Nagar
+D02 Sanath Nagar
+D03 Sanath Nagar
+D04 Sanath Nagar
+E01 Dilsukhnagar
+E02 Dilsukhnagar
+E03 Dilsukhnagar
+E04 Dilsukhnagar
+E05 Dilsukhnagar
+E06 Dilsukhnagar
+E07 Dilsukhnagar
+F01 Astalaxmi Arch
+G01 Sanath Nagar - Challa Apartments
+H01 Balkampet
+H02 Balkampet
+H03 Balkampet
+H04 Balkampet
+I01 Astalakshmi Arch
+I02 Astalakshmi Arch
+J01 Greenland Hotel
+J02 Greenland Hotel
+K01 Khairathabad X Road
+L01 Sagar 'X' Road

@@ -1,0 +1,28 @@
+Himayat Nagar - Punjagutta 20
+Himayat Nagar - Ameerpet 30
+Himayat Nagar - SR Nagar 35
+Punjagutta - Ameerpet 10
+Punjagutta - SR Nagar 15
+Punjagutta - Erragadda 22
+Ameerpet - SR Nagar 5
+Ameerpet - Erragadda 12
+Ameerpet - Bharat Nagar 14
+SR Nagar - Erragadda 8
+SR Nagar - Bharat Nagar 9
+SR Nagar - Moosapet 10
+SR Nagar - Kphb 13
+Erragadda - Bharat Nagar 3
+Erragadda - Moosapet 5
+Erragadda - Kphb 25
+Bharat Nagar - Moosapet 6
+Bharat Nagar - Kphb 9
+Bharat Nagar - Jntu 10
+Moosapet - Kphb 8
+Moosapet - Jntu 20
+Moosapet - Nizampet 30
+Kphb - Jntu 10
+Kphb - Nizampet 15
+Jntu - Nizampet 8
+Jntu - Terminus 15
+Nizampet - Terminus 10
+

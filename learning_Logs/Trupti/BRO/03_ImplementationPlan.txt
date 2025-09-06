@@ -1,0 +1,117 @@
+### Implementation Plan
+
+The project will be developed in five distinct phases:
+
+**Phase 1: Project Setup and Data Modeling**
+
+  Phase 1: Project Setup and Data Modeling (Using `uv`)
+
+   1. Install `uv`: If you don't have it, install it system-wide.
+       * curl -LsSf https://astral.sh/uv/install.sh | sh
+   2. Initialize Project Structure: Create the directory structure as outlined below.
+   3. Set Up `uv` Environment: From the project root (/bus_route_optimization/), create a virtual environment. uv will
+      automatically find and use it.
+       * uv venv
+   4. Install Dependencies: Install all required packages from requirements.txt into the managed environment. uv will
+      handle this much faster than traditional tools.
+       * uv pip install -r requirements.txt
+   5. Define Data Schemas: Formalize the structure for the input data files.
+       * buses.csv: bus_id, capacity, start_depot_id
+       * stops.csv: stop_id, student_count, time_window_start_minutes, time_window_end_minutes
+       * time_matrix.csv: A matrix where rows and columns are indexed by stop_id, and each cell (i, j) contains the
+         travel time in minutes from stop i to stop j.
+
+**Phase 2: Data Loading and Preprocessing**
+
+1.  **Implement `DataLoader`:** Create a Python module (`src/data_loader.py`) to read the CSV files into pandas DataFrames.
+2.  **Implement "Passenger Unit" Transformation:** This is the key to handling "Split Deliveries." A stop with `N` students
+ will be transformed into `N` individual data points at the same location, each with a demand of 1. 
+This allows the `ortools` solver to assign individual students to different buses, effectively splitting the stop.
+
+**Phase 3: Core Optimization Engine**
+
+This phase will be implemented in `src/optimization/vrp_solver.py`.
+
+1.  **Create `VRPSolver` Class:** This class will encapsulate all the logic for interacting with Google's `ortools`.
+2.  **Prepare Data for `ortools`:** Convert the preprocessed DataFrames into the lists and matrices required by the solver 
+(e.g., time matrix, demand lists, time window lists).
+3.  **Build the Routing Model:**
+    *   Instantiate the `RoutingIndexManager` and `RoutingModel`.
+    *   **Add Time Dimension:** Track cumulative travel time for each bus. This is essential for both minimizing 
+total travel and constraining student ride times.
+    *   **Add Capacity Dimension:** Track the cumulative number of "passenger units" (students) on each bus to 
+enforce capacity constraints.
+4.  **Implement Constraints:**
+    *   **Capacity:** Apply the capacity dimension constraints to each bus.
+    *   **Time Windows:** Add time window constraints for each stop location.
+    *   **Depot:** Set the start and end location for every bus route.
+5.  **Define Optimization Objectives:**
+    *   **Primary Objective (Fleet Efficiency):** Set the main cost for travel between stops to be the travel time. 
+This directs the solver to find routes with the minimum total travel time.
+    *   **Secondary Objective (Student Equity):** Use the `SetGlobalSpanCostCoefficient` method on the time dimension. 
+This adds a high penalty for solutions where there is a large difference between the shortest and longest route times, 
+forcing the solver to find more balanced routes and minimizing the maximum time any single student spends on a bus.
+6.  **Execute Solver:** Configure search parameters (e.g., `GUIDED_LOCAL_SEARCH`) and run the solver to find a solution.
+
+**Phase 4: Solution Parsing and Output Generation**
+
+1.  **Implement `SolutionParser`:** Create a module (`src/solution_parser.py`) to translate the complex `ortools` 
+solution object into a user-friendly format.
+2.  **Extract and Aggregate Routes:**
+    *   Iterate through the solution to get the sequence of stops for each bus.
+    *   Reverse the "passenger unit" transformation: For each stop on a route, count how many units were assigned to that 
+bus to get the number of students to pick up. This will clearly show the split deliveries.
+    *   Extract the calculated arrival time for each stop.
+3.  **Generate Output Files:** Save the final plan to structured files (`output/routes.json`) and a summary of key metrics
+ (`output/summary.txt`), such as total travel time, bus utilization, and max student ride time.
+**Phase 5: Visualization**
+
+1.  **Implement `Visualization` Module:** Create a script (`src/visualization.py`) that reads the final route data
+ and stop coordinates.
+2.  **Generate Route Map:** Use the `folium` library to plot the bus stops on an interactive map and draw the optimized
+ routes, using different colors for each bus. Save the map as `output/route_map.html`.
+
+---
+
+### Proposed Project Structure
+
+```
+/bus_route_optimization/
+├── data/
+│   ├── raw/
+│   │   ├── buses.csv
+│   │   ├── stops.csv
+│   │   └── time_matrix.csv
+│   └── processed/
+│       └── passenger_units.csv  # Caches the transformed student data
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py        # Phase 2: Loads and preprocesses data
+│   ├── optimization/
+│   │   ├── __init__.py
+│   │   └── vrp_solver.py     # Phase 3: The core ortools optimization logic
+│   ├── solution_parser.py    # Phase 4: Parses and formats the final solution
+│   ├── visualization.py      # Phase 5: Generates the route map
+│   └── main.py               # Main script to execute the pipeline
+├── notebooks/
+│   └── 01_data_exploration.ipynb # For initial analysis and experimentation
+├── output/
+│   ├── routes.json           # Detailed final route data for each bus
+│   ├── summary.txt           # High-level summary of results and KPIs
+│   └── route_map.html        # Interactive map visualization of routes
+├── requirements.txt
+└── README.md
+```
+
+---
+
+### Requirements
+
+*   **Programming Language:** Python (version 3.9 or newer)
+*   **Core Libraries (`requirements.txt`):**
+    *   `google-ortools`: For the core VRP solver.
+    *   `pandas`: For efficient data manipulation and the "passenger unit" transformation.
+    *   `numpy`: For numerical operations, especially with matrices.
+    *   `folium`: For interactive map-based visualization.
+*   **Input Data:** The system will require the three CSV files (`buses.csv`, `stops.csv`, `time_matrix.csv`) to be placed in the `/data/raw/` directory with the schemas defined in Phase 1.
+* Environment Tool: uv

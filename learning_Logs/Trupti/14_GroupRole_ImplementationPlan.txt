@@ -1,0 +1,60 @@
+### **Phase 1: Project Setup & Data Loading**
+
+1.  **Create Directory Structure**:
+    *   Create an `algorithms` directory to store the Python module.
+
+2.  **Create Python Module**:
+    *   Inside `algorithms`, create a new file named `clarke_wright.py`.
+
+3.  **Define Data Structures**:
+    *   Inside `clarke_wright.py`, define data structures to hold the problem's data. This will involve:
+        *   A dictionary for student numbers per stop (from `09_students_each_stop.txt`).
+        *   A distance matrix (as a dictionary of dictionaries or a pandas DataFrame) to store travel times between all stops, including the "Terminus" (depot). This will be populated from `07_Permutaions_of_Stops.txt` and `08_GraphRepresntation.txt`.
+
+4.  **Add a Data Loading Function**:
+    *   Implement a helper function `load_data()` that reads from your text files (`07`, `09`, etc.) and populates the data structures defined above. This keeps the main algorithm clean.
+
+### **Phase 2: Time Savings Algorithm Specialist's Implementation**
+
+1.  **Implement Savings Calculation**:
+    *   Create a function `calculate_savings(dist_matrix, depot_name)`.
+    *   This function will iterate through all unique pairs of stops (excluding the depot).
+    *   For each pair `(i, j)`, it will calculate the saving: `S(i, j) = D(depot, i) + D(depot, j) - D(i, j)`.
+    *   It will store these savings in a list, for example: `savings_list = [(saving_value, stop_i, stop_j), ...]`.
+
+2.  **Implement Sorting**:
+    *   After the list is generated, sort it in descending order based on `saving_value`.
+    *   The function will return this sorted list.
+
+### **Phase 3: Route Merging Engineer's Implementation**
+
+1.  **Implement Initial Route Generation**:
+    *   Create a function `create_initial_routes(stops, depot_name)`.
+    *   This function will create a simple route for every stop, representing a trip from the depot to the stop and back: `[depot, stop_i, depot]`.
+    *   It will also store the current load (number of students) and travel time for each route.
+
+2.  **Develop Route Merging Logic**:
+    *   This is the core of the merging process. Create a function `merge_routes(sorted_savings, initial_routes, demands, capacity)`.
+    *   The function will iterate through the `sorted_savings` list from top to bottom.
+    *   For each `(saving, i, j)` in the list, it must perform these checks:
+        a.  **Find Routes**: Identify which routes currently serve stops `i` and `j`.
+        b.  **Validity Check**:
+            *   Ensure `i` and `j` are not already part of the same route.
+            *   Verify that stop `i` is the *last* stop on its route (before returning to the depot) and stop `j` is the *first* stop on its route. This is a key rule of the basic algorithm.
+        c.  **Capacity Check**: Check if the combined student load of the two routes exceeds the bus capacity. **(Note: Bus capacity is a critical constraint we'll need to define)**.
+        d.  **Merge**: If all checks pass, combine the two routes. The new route will be `[depot, ..., i, j, ..., depot]`. Update the merged route's total load and travel time. The old, separate routes are discarded.
+
+### **Phase 4: Main Controller & Execution**
+
+1.  **Create the Main `clarke_wright` Function**:
+    *   This function will orchestrate the entire process from start to finish.
+    *   It will take `bus_capacity` as a key input.
+    *   **Call Order**:
+        1.  `stops, demands, dist_matrix = load_data()`
+        2.  `initial_routes = create_initial_routes(stops, "Terminus")`
+        3.  `sorted_savings = calculate_savings(dist_matrix, "Terminus")`
+        4.  `final_routes = merge_routes(sorted_savings, initial_routes, demands, bus_capacity)`
+        5.  `print_results(final_routes)`
+
+2.  **Implement a Results Printer**:
+    *   A simple function `print_results` that loops through the `final_routes` and prints each route, its total student count, and its total travel time in a clean, readable format.
