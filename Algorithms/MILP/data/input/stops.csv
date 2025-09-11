@@ -1,47 +1,47 @@
-node_id,stop_name,student_demand
-0,Uppal Depot,1
-1,Peerzadiguda,1
-2,Uppal Ring Road,3
-3,Ramanthapur,2
-4,Nallakunta,2
-5,Six Number Junction,2
-6,Shivam Road,1
-7,Vidhyanagar,1
-8,Ramnagar,4
-9,RTC X Road,1
-10,Narayanaguda,1
-11,Himayath Nagar,1
-12,Liberty,2
-13,Khairatabad X Road,2
-14,Punjagutta,1
-15,Ameerpet,2
-16,Mytrivanam / SR Nagar,4
-17,SR Nagar,2
-18,ESI,4
-19,Erragadda,3
-20,Bharath Nagar,1
-21,Moosapet signal,2
-22,Kukatpally,4
-23,VV Nagar,3
-24,JNTU,3
-25,Nizampet X Road,2
-26,Kalyan Nagar,2
-27,Rajiv Nagar,3
-28,Borabanda,1
-29,Moti Nagar,1
-30,KPHB Road No.1,4
-31,KPHB Temple Bus-stop,1
-32,SAGAR X ROAD,3
-33,L. B. Nagar,3
-34,LB Nagar X Road,3
-35,Astalaxmi Arch,1
-36,Dilsukhnagar,4
-37,Kothapet X Road,1
-38,Musharambagh,4
-39,Nalgonda X Road,1
-40,King Koti X Road,3
-41,Greenland Hotel,3
-42,Balkampet,2
-43,Sanath Nagar,1
-44,Sanath Nagar – Challa Apartments,1
-45,College Campus,0
+node_id,stop_name,student_demand,earliest_arrival,latest_arrival
+0,Uppal Depot,1,INF,455
+1,Peerzadiguda,1,INF,460
+2,Uppal Ring Road,3,INF,464
+3,Ramanthapur,2,INF,467
+4,Nallakunta,2,INF,470
+5,Six Number Junction,2,INF,470
+6,Shivam Road,1,INF,475
+7,Vidhyanagar,1,INF,480
+8,Ramnagar,4,INF,485
+9,RTC X Road,1,INF,495
+10,Narayanaguda,1,INF,500
+11,Himayath Nagar,1,INF,509
+12,Liberty,2,INF,515
+13,Khairatabad X Road,2,INF,515
+14,Punjagutta,1,INF,530
+15,Ameerpet,2,INF,540
+16,Mytrivanam / SR Nagar,4,INF,543
+17,SR Nagar,2,INF,545
+18,ESI,4,INF,549
+19,Erragadda,3,INF,540
+20,Bharath Nagar,1,INF,545
+21,Moosapet signal,2,INF,507
+22,Kukatpally,4,INF,550
+23,VV Nagar,3,INF,565
+24,JNTU,3,15,555
+25,Nizampet X Road,2,5,575
+26,Kalyan Nagar,2,INF,490
+27,Rajiv Nagar,3,INF,493
+28,Borabanda,1,INF,495
+29,Moti Nagar,1,INF,500
+30,KPHB Road No.1,4,INF,525
+31,KPHB Temple Bus-stop,1,INF,530
+32,SAGAR X ROAD,3,INF,475
+33,L. B. Nagar,3,INF,477
+34,LB Nagar X Road,3,INF,480
+35,Astalaxmi Arch,1,INF,485
+36,Dilsukhnagar,4,INF,490
+37,Kothapet X Road,1,INF,493
+38,Musharambagh,4,INF,495
+39,Nalgonda X Road,1,INF,500
+40,King Koti X Road,3,INF,505
+41,Greenland Hotel,3,INF,525
+42,Balkampet,2,INF,530
+43,Sanath Nagar,1,INF,533
+44,"Sanath Nagar – Challa Apartments",1,INF,534
+45,College Campus,0,0,0
