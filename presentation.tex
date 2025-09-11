@@ -1,0 +1,217 @@
+\documentclass{beamer}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+
+% Theme choice
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\setbeamertemplate{caption}[numbered]
+\setbeameroption{show notes}
+
+\title[Bus Route Optimization]{Project Implementation Strategy}
+\author{Durga}
+\institute{Bus Optimization Team}
+\date{\today}
+
+\begin{document}
+
+% 
+% SLIDE 1: Durga's Role
+% 
+\begin{frame}
+  \frametitle{Slide 1: Durga's Role in This Project}
+  \framesubtitle{OR-Tools Optimization Controller}
+
+  My primary responsibility is to serve as the \textbf{Optimization Controller}, orchestrating the end-to-end process using Google OR-Tools.
+  \vfill
+  \begin{block}{Key Responsibilities}
+    \begin{itemize}
+      
+      item \textbf{Design High-Level Structure:} Create the main function or class that manages the entire optimization workflow.
+      \vfill
+      
+      item \textbf{Implement Core Solver Logic:}
+      \begin{itemize}
+        
+        item Build the routing model in OR-Tools.
+        
+        item Add critical "Dimensions" like \texttt{Capacity} and \texttt{Time}.
+        
+        item Implement all hard and soft constraints.
+      \end{itemize}
+      \vfill
+      
+      item \textbf{Manage Data Flow:} Integrate data (stops, buses, time windows) from the Data Foundation team and prepare it for the solver.
+      \vfill
+      
+      item \textbf{Parse and Validate Solutions:} Translate the solver's output into a human-readable format and write functions to validate that no constraints were violated.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% 
+% SLIDE 2: Why OR-Tools
+% 
+\begin{frame}
+  \frametitle{Slide 2: Why Google OR-Tools is Preferred}
+  \framesubtitle{A Declarative vs. Prescriptive Approach}
+  
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Traditional Algorithms}
+      \begin{itemize}
+        
+        item You write code that follows a \textbf{specific, step-by-step process} (prescriptive).
+        
+        item \textit{Example: ``Find the best saving, merge two routes, then check if capacity is okay.''} 
+        
+        item Becomes extremely complex to add new rules like time windows or fairness objectives.
+        
+        item Rigid and hard to adapt.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Google OR-Tools (Our Choice)}
+      \begin{itemize}
+        
+        item You \textbf{declare the rules and goals} of the problem (declarative).
+        
+        item \textit{Example: ``Rule: Capacity must be < 30. Goal: Make all routes as short as possible.''} 
+        
+        item The solver uses powerful, general-purpose search algorithms to find the best solution that fits all rules.
+        
+        item Flexible and powerful for real-world complexity.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{block}{Conclusion}
+    OR-Tools lets us focus on \textbf{defining the problem}, not on coding the complex logic to solve it.
+  \end{block}
+\end{frame}
+
+% 
+% SLIDE 3: Constraints
+% 
+\begin{frame}
+  \frametitle{Slide 3: Constraints Discovered for the Project}
+  
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Hard Constraints}
+        (Rules that cannot be broken)
+        \begin{itemize}
+          
+          item \textbf{Capacity:} Total students on a bus must not exceed its seating capacity.
+          \vfill
+          
+          item \textbf{Time Window:} A bus must arrive at each stop within its specified time window.
+          \vfill
+          
+          item \textbf{Coverage:} Every stop with students must be visited by a bus.
+          \vfill
+          
+          item \textbf{Depot:} All routes must start and end at the depot.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Soft Constraints}
+        (Goals for the solver to optimize)
+        \begin{itemize}
+          
+          item \textbf{Minimize Total Time:} Reduce the sum of travel times for the entire fleet. (Efficiency)
+          \vfill
+          
+          item \textbf{Minimize Longest Route:} Make all route durations as balanced as possible. (Fairness)
+        \end{itemize}
+      \end{block}
+      \vfill
+      \begin{exampleblock}{Modeling Constraint}
+        \textbf{Split Deliveries:} Allow a single stop to be served by multiple buses. This is achieved by modeling each student as a separate ``passenger unit'' with a demand of 1.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 
+% SLIDE 4: Code Sample
+% 
+\begin{frame}[fragile]
+  \frametitle{Slide 4: Sample Python File Main Part}
+  \framesubtitle{Defining Constraints in Code}
+  
+\begin{lstlisting}[language=Python, basicstyle=\tiny\ttfamily, breaklines=true]
+# 1. Define the Transit Callback (Primary Objective: Total Time)
+def time_callback(from_index, to_index):
+    # ... returns travel time from matrix ...
+routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
+
+# 2. Add Capacity Constraint (Hard Constraint)
+def demand_callback(from_index):
+    # ... returns student demand at a stop ...
+routing.AddDimensionWithVehicleCapacity(
+    demand_callback_index,
+    0,  # No slack
+    data['vehicle_capacities'],
+    True, # Start cumul to zero
+    'Capacity')
+
+# 3. Add Time Window Constraint (Hard Constraint)
+routing.AddDimension(
+    transit_callback_index,
+    slack_max=60, # waiting time
+    capacity=720, # max route time
+    fix_start_cumul_to_zero=False,
+    name='Time')
+time_dimension = routing.GetDimensionOrDie('Time')
+# ... loop to set time_dimension.CumulVar(index).SetRange(min, max) ...
+
+# 4. Add Fairness Objective (Soft Constraint)
+# Penalizes imbalanced solutions to minimize the longest route.
+time_dimension.SetGlobalSpanCostCoefficient(100)
+\end{lstlisting}
+\end{frame}
+
+% 
+% SLIDE 5: Next Plan
+% 
+\begin{frame}
+  \frametitle{Slide 5: Next Plan}
+  \framesubtitle{A 3-Day Implementation Strategy}
+  
+  \begin{block}{Day 1: Design & Data Integration}
+    \begin{itemize}
+        
+        item Finalize data models for stops, buses, and time windows with the Data Foundation team.
+        
+        item Define the main `VRPSolver` class structure and the high-level sequence of operations (load, prepare, build, execute, parse).
+    \end{itemize}
+  \end{block}
+  \vfill
+  \begin{block}{Day 2: Core Solver Implementation}
+    \begin{itemize}
+        
+        item Implement the `VRPSolver` class to encapsulate all `ortools` logic.
+        
+        item Add the Time and Capacity dimensions and enforce all hard constraints.
+        
+        item Set the primary (total time) and secondary (fairness) optimization objectives.
+    \end{itemize}
+  \end{block}
+  \vfill
+  \begin{block}{Day 3: Validation & Finalization}
+    \begin{itemize}
+        
+        item Implement a `SolutionParser` class to translate the solver's output into a clean, usable format.
+        
+        item Create a `validate_solution()` function to check the final routes against all project constraints.
+        
+        item Calculate and log key performance metrics (e.g., bus utilization, max ride time).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,5 @@
+stop_id,student_count,time_window_start_minutes,time_window_end_minutes
+0,0,0,0
+1,10,480,510
+2,15,540,570
+3,8,600,630

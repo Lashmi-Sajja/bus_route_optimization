@@ -1,0 +1,1 @@
+# This script will contain functions to read data from the .csv files (including time window data) and load them into data structures for the solver.

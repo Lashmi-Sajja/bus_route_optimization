@@ -1,0 +1,604 @@
+{
+  "0": [
+    {
+      "destination": 1,
+      "destination_name": "Peerzadiguda",
+      "travel_time": 5
+    }
+  ],
+  "1": [
+    {
+      "destination": 0,
+      "destination_name": "Uppal Depot",
+      "travel_time": 5
+    },
+    {
+      "destination": 2,
+      "destination_name": "Uppal Ring Road",
+      "travel_time": 4
+    }
+  ],
+  "2": [
+    {
+      "destination": 1,
+      "destination_name": "Peerzadiguda",
+      "travel_time": 4
+    },
+    {
+      "destination": 3,
+      "destination_name": "Ramanthapur",
+      "travel_time": 3
+    }
+  ],
+  "3": [
+    {
+      "destination": 2,
+      "destination_name": "Uppal Ring Road",
+      "travel_time": 3
+    },
+    {
+      "destination": 4,
+      "destination_name": "Nallakunta",
+      "travel_time": 3
+    }
+  ],
+  "4": [
+    {
+      "destination": 3,
+      "destination_name": "Ramanthapur",
+      "travel_time": 3
+    },
+    {
+      "destination": 5,
+      "destination_name": "Six Number Junction",
+      "travel_time": 0
+    }
+  ],
+  "5": [
+    {
+      "destination": 4,
+      "destination_name": "Nallakunta",
+      "travel_time": 0
+    },
+    {
+      "destination": 6,
+      "destination_name": "Shivam Road",
+      "travel_time": 5
+    }
+  ],
+  "6": [
+    {
+      "destination": 5,
+      "destination_name": "Six Number Junction",
+      "travel_time": 5
+    },
+    {
+      "destination": 7,
+      "destination_name": "Vidhyanagar",
+      "travel_time": 5
+    }
+  ],
+  "7": [
+    {
+      "destination": 6,
+      "destination_name": "Shivam Road",
+      "travel_time": 5
+    },
+    {
+      "destination": 8,
+      "destination_name": "Ramnagar",
+      "travel_time": 5
+    }
+  ],
+  "8": [
+    {
+      "destination": 7,
+      "destination_name": "Vidhyanagar",
+      "travel_time": 5
+    },
+    {
+      "destination": 9,
+      "destination_name": "RTC X Road",
+      "travel_time": 10
+    }
+  ],
+  "9": [
+    {
+      "destination": 8,
+      "destination_name": "Ramnagar",
+      "travel_time": 10
+    },
+    {
+      "destination": 10,
+      "destination_name": "Narayanaguda",
+      "travel_time": 5
+    }
+  ],
+  "10": [
+    {
+      "destination": 9,
+      "destination_name": "RTC X Road",
+      "travel_time": 5
+    },
+    {
+      "destination": 11,
+      "destination_name": "Himayath Nagar",
+      "travel_time": 9
+    }
+  ],
+  "11": [
+    {
+      "destination": 10,
+      "destination_name": "Narayanaguda",
+      "travel_time": 9
+    },
+    {
+      "destination": 12,
+      "destination_name": "Liberty",
+      "travel_time": 6
+    }
+  ],
+  "12": [
+    {
+      "destination": 11,
+      "destination_name": "Himayath Nagar",
+      "travel_time": 6
+    },
+    {
+      "destination": 13,
+      "destination_name": "Khairatabad X Road",
+      "travel_time": 10
+    }
+  ],
+  "13": [
+    {
+      "destination": 12,
+      "destination_name": "Liberty",
+      "travel_time": 10
+    },
+    {
+      "destination": 14,
+      "destination_name": "Punjagutta",
+      "travel_time": 5
+    },
+    {
+      "destination": 40,
+      "destination_name": "King Koti X Road",
+      "travel_time": 10
+    },
+    {
+      "destination": 41,
+      "destination_name": "Greenland Hotel",
+      "travel_time": 10
+    }
+  ],
+  "14": [
+    {
+      "destination": 13,
+      "destination_name": "Khairatabad X Road",
+      "travel_time": 5
+    },
+    {
+      "destination": 15,
+      "destination_name": "Ameerpet",
+      "travel_time": 10
+    }
+  ],
+  "15": [
+    {
+      "destination": 14,
+      "destination_name": "Punjagutta",
+      "travel_time": 10
+    },
+    {
+      "destination": 16,
+      "destination_name": "Mytrivanam / SR Nagar",
+      "travel_time": 3
+    },
+    {
+      "destination": 17,
+      "destination_name": "SR Nagar",
+      "travel_time": 5
+    }
+  ],
+  "16": [
+    {
+      "destination": 15,
+      "destination_name": "Ameerpet",
+      "travel_time": 3
+    },
+    {
+      "destination": 17,
+      "destination_name": "SR Nagar",
+      "travel_time": 2
+    }
+  ],
+  "17": [
+    {
+      "destination": 15,
+      "destination_name": "Ameerpet",
+      "travel_time": 5
+    },
+    {
+      "destination": 16,
+      "destination_name": "Mytrivanam / SR Nagar",
+      "travel_time": 2
+    },
+    {
+      "destination": 18,
+      "destination_name": "ESI",
+      "travel_time": 4
+    }
+  ],
+  "18": [
+    {
+      "destination": 17,
+      "destination_name": "SR Nagar",
+      "travel_time": 4
+    },
+    {
+      "destination": 19,
+      "destination_name": "Erragadda",
+      "travel_time": 3
+    }
+  ],
+  "19": [
+    {
+      "destination": 18,
+      "destination_name": "ESI",
+      "travel_time": 3
+    },
+    {
+      "destination": 20,
+      "destination_name": "Bharath Nagar",
+      "travel_time": 2
+    },
+    {
+      "destination": 29,
+      "destination_name": "Moti Nagar",
+      "travel_time": 2
+    },
+    {
+      "destination": 44,
+      "destination_name": "Sanath Nagar \u2013 Challa Apartments",
+      "travel_time": 6
+    }
+  ],
+  "20": [
+    {
+      "destination": 19,
+      "destination_name": "Erragadda",
+      "travel_time": 2
+    },
+    {
+      "destination": 21,
+      "destination_name": "Moosapet signal",
+      "travel_time": 2
+    },
+    {
+      "destination": 22,
+      "destination_name": "Kukatpally",
+      "travel_time": 5
+    }
+  ],
+  "21": [
+    {
+      "destination": 20,
+      "destination_name": "Bharath Nagar",
+      "travel_time": 2
+    },
+    {
+      "destination": 22,
+      "destination_name": "Kukatpally",
+      "travel_time": 5
+    }
+  ],
+  "22": [
+    {
+      "destination": 20,
+      "destination_name": "Bharath Nagar",
+      "travel_time": 5
+    },
+    {
+      "destination": 21,
+      "destination_name": "Moosapet signal",
+      "travel_time": 5
+    },
+    {
+      "destination": 23,
+      "destination_name": "VV Nagar",
+      "travel_time": 5
+    },
+    {
+      "destination": 24,
+      "destination_name": "JNTU",
+      "travel_time": 5
+    },
+    {
+      "destination": 30,
+      "destination_name": "KPHB Road No.1",
+      "travel_time": 5
+    }
+  ],
+  "23": [
+    {
+      "destination": 22,
+      "destination_name": "Kukatpally",
+      "travel_time": 5
+    },
+    {
+      "destination": 24,
+      "destination_name": "JNTU",
+      "travel_time": 5
+    }
+  ],
+  "24": [
+    {
+      "destination": 22,
+      "destination_name": "Kukatpally",
+      "travel_time": 5
+    },
+    {
+      "destination": 23,
+      "destination_name": "VV Nagar",
+      "travel_time": 5
+    },
+    {
+      "destination": 25,
+      "destination_name": "Nizampet X Road",
+      "travel_time": 5
+    },
+    {
+      "destination": 31,
+      "destination_name": "KPHB Temple Bus-stop",
+      "travel_time": 10
+    },
+    {
+      "destination": 45,
+      "destination_name": "College Campus",
+      "travel_time": 15
+    }
+  ],
+  "25": [
+    {
+      "destination": 24,
+      "destination_name": "JNTU",
+      "travel_time": 5
+    },
+    {
+      "destination": 45,
+      "destination_name": "College Campus",
+      "travel_time": 5
+    }
+  ],
+  "26": [
+    {
+      "destination": 27,
+      "destination_name": "Rajiv Nagar",
+      "travel_time": 3
+    }
+  ],
+  "27": [
+    {
+      "destination": 26,
+      "destination_name": "Kalyan Nagar",
+      "travel_time": 3
+    },
+    {
+      "destination": 28,
+      "destination_name": "Borabanda",
+      "travel_time": 2
+    }
+  ],
+  "28": [
+    {
+      "destination": 27,
+      "destination_name": "Rajiv Nagar",
+      "travel_time": 2
+    },
+    {
+      "destination": 29,
+      "destination_name": "Moti Nagar",
+      "travel_time": 5
+    }
+  ],
+  "29": [
+    {
+      "destination": 19,
+      "destination_name": "Erragadda",
+      "travel_time": 2
+    },
+    {
+      "destination": 28,
+      "destination_name": "Borabanda",
+      "travel_time": 5
+    }
+  ],
+  "30": [
+    {
+      "destination": 22,
+      "destination_name": "Kukatpally",
+      "travel_time": 5
+    },
+    {
+      "destination": 31,
+      "destination_name": "KPHB Temple Bus-stop",
+      "travel_time": 5
+    }
+  ],
+  "31": [
+    {
+      "destination": 24,
+      "destination_name": "JNTU",
+      "travel_time": 10
+    },
+    {
+      "destination": 30,
+      "destination_name": "KPHB Road No.1",
+      "travel_time": 5
+    }
+  ],
+  "32": [
+    {
+      "destination": 33,
+      "destination_name": "L. B. Nagar",
+      "travel_time": 2
+    }
+  ],
+  "33": [
+    {
+      "destination": 32,
+      "destination_name": "SAGAR X ROAD",
+      "travel_time": 2
+    },
+    {
+      "destination": 34,
+      "destination_name": "LB Nagar X Road",
+      "travel_time": 3
+    }
+  ],
+  "34": [
+    {
+      "destination": 33,
+      "destination_name": "L. B. Nagar",
+      "travel_time": 3
+    },
+    {
+      "destination": 35,
+      "destination_name": "Astalaxmi Arch",
+      "travel_time": 5
+    }
+  ],
+  "35": [
+    {
+      "destination": 34,
+      "destination_name": "LB Nagar X Road",
+      "travel_time": 5
+    },
+    {
+      "destination": 36,
+      "destination_name": "Dilsukhnagar",
+      "travel_time": 5
+    }
+  ],
+  "36": [
+    {
+      "destination": 35,
+      "destination_name": "Astalaxmi Arch",
+      "travel_time": 5
+    },
+    {
+      "destination": 37,
+      "destination_name": "Kothapet X Road",
+      "travel_time": 3
+    }
+  ],
+  "37": [
+    {
+      "destination": 36,
+      "destination_name": "Dilsukhnagar",
+      "travel_time": 3
+    },
+    {
+      "destination": 38,
+      "destination_name": "Musharambagh",
+      "travel_time": 2
+    }
+  ],
+  "38": [
+    {
+      "destination": 37,
+      "destination_name": "Kothapet X Road",
+      "travel_time": 2
+    },
+    {
+      "destination": 39,
+      "destination_name": "Nalgonda X Road",
+      "travel_time": 5
+    }
+  ],
+  "39": [
+    {
+      "destination": 38,
+      "destination_name": "Musharambagh",
+      "travel_time": 5
+    },
+    {
+      "destination": 40,
+      "destination_name": "King Koti X Road",
+      "travel_time": 5
+    }
+  ],
+  "40": [
+    {
+      "destination": 13,
+      "destination_name": "Khairatabad X Road",
+      "travel_time": 10
+    },
+    {
+      "destination": 39,
+      "destination_name": "Nalgonda X Road",
+      "travel_time": 5
+    }
+  ],
+  "41": [
+    {
+      "destination": 13,
+      "destination_name": "Khairatabad X Road",
+      "travel_time": 10
+    },
+    {
+      "destination": 42,
+      "destination_name": "Balkampet",
+      "travel_time": 5
+    }
+  ],
+  "42": [
+    {
+      "destination": 41,
+      "destination_name": "Greenland Hotel",
+      "travel_time": 5
+    },
+    {
+      "destination": 43,
+      "destination_name": "Sanath Nagar",
+      "travel_time": 3
+    }
+  ],
+  "43": [
+    {
+      "destination": 42,
+      "destination_name": "Balkampet",
+      "travel_time": 3
+    },
+    {
+      "destination": 44,
+      "destination_name": "Sanath Nagar \u2013 Challa Apartments",
+      "travel_time": 1
+    }
+  ],
+  "44": [
+    {
+      "destination": 19,
+      "destination_name": "Erragadda",
+      "travel_time": 6
+    },
+    {
+      "destination": 43,
+      "destination_name": "Sanath Nagar",
+      "travel_time": 1
+    }
+  ],
+  "45": [
+    {
+      "destination": 24,
+      "destination_name": "JNTU",
+      "travel_time": 15
+    },
+    {
+      "destination": 25,
+      "destination_name": "Nizampet X Road",
+      "travel_time": 5
+    }
+  ]
+}
