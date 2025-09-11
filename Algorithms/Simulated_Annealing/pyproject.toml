@@ -1,0 +1,13 @@
+[project]
+name = "sa_solver"
+version = "0.1.0"
+description = "Simulated Annealing solver for the Bus Route Optimization problem."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.20.0",
+    "streamlit>=1.20.0",
+    "networkx>=3.0",
+    "matplotlib>=3.7.0",
+]

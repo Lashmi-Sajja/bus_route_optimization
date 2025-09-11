@@ -1,0 +1,38 @@
+# General ignores
+*:Zone.Identifier
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+bdist.win-amd64/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE/Editor-specific
+.vscode/
+.idea/
+*.sublime-workspace
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
