@@ -1,1 +1,1 @@
-# This script will define the mathematical MILP model using a library like ortools or pulp.
+# This script will define the mathematical CVRPTW model using a library like ortools or pulp.
