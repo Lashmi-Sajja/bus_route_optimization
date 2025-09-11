@@ -1,0 +1,29 @@
+# Critique and Suggestions for MILP Model
+
+This document outlines critical suggestions for improving the MILP formulation based on the project requirements.
+
+### 2. Clarify and Enforce Depot Return
+
+**Issue:** There is a contradiction between the GA documentation ("All routes end at campus depot") and the MILP problem description ("A bus does not need to return"). Complete, closed-loop routes are standard for VRP problems.
+
+**Suggestion:**
+To ensure any bus that leaves the depot also returns, add the following constraint:
+- `Σᵢ (x_i0k) = Σⱼ (x_0jk)` for each bus `k`.
+
+This enforces that the flow into the depot equals the flow out of the depot for each bus, creating complete routes.
+
+### 3. Incorporate Time Windows (Critical for Realism)
+
+**Issue:** The problem is defined as a CVRPTW (Capacitated Vehicle Routing Problem with Time Windows) in the core problem statement, but the current MILP formulation omits time window constraints. This is a major gap for creating practical and realistic routes.
+
+**Suggestion:**
+To add time windows, the model requires the following enhancements:
+
+-   **Data Needed**: The `stops` data must be updated to include `earliest_arrival` and `latest_arrival` for each stop.
+-   **New Variable**: Introduce a continuous variable `t_ik` to represent the arrival time of bus `k` at stop `i`.
+-   **New Constraints**:
+    1.  **Time Progression**: Link the arrival times between consecutive stops.
+        - `t_ik + travel_time_ij - M*(1-x_ijk) <= t_jk`
+        - (Where `M` is a large constant, like the total possible route duration).
+    2.  **Window Enforcement**: Ensure the arrival at each stop is within its allowed window.
+        - `earliest_arrival_i <= t_ik <= latest_arrival_i`
