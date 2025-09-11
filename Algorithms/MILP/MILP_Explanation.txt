@@ -1,0 +1,50 @@
+How the MILP Approach Solves the Bus Route Problem
+
+This document explains the fundamentals of the Mixed-Integer Linear Programming (MILP) approach, which is used to find the optimal solution for the bus route optimization problem.
+
+---
+
+### What is MILP?
+
+MILP stands for **Mixed-Integer Linear Programming**. It is a powerful mathematical optimization technique used to find the best possible outcome in a model where the requirements are represented by linear relationships.
+
+The "Mixed-Integer" part is key: it means some decision variables must be whole numbers (integers), like 0, 1, 2, etc. This is perfect for making "yes/no" decisions (like `1` if a bus takes a route, `0` if not) or assigning a whole number of items (like assigning a stop to exactly one bus).
+
+### The Core Components of a MILP Model
+
+Every MILP model has three main parts:
+
+1.  **Objective Function:**
+    - This is a single, clear goal that you want to achieve, expressed as a mathematical formula.
+    - The goal is always to either **minimize** (like total travel time, cost, or distance) or **maximize** (like profit or efficiency).
+    - Example: `Minimize: 5*x + 4*y`
+
+2.  **Decision Variables:**
+    - These are the unknown quantities that the model needs to figure out. They represent the choices that can be made.
+    - In our bus problem, a variable could be `x_ijk`, which is `1` if bus `k` travels from stop `i` to `j`, and `0` otherwise.
+    - The solver's job is to find the optimal values for these variables.
+
+3.  **Constraints:**
+    - These are the rules, limitations, and requirements of the system, also expressed as mathematical formulas (equations or inequalities).
+    - They define the "feasible region," which is the set of all possible solutions that are valid.
+    - Examples of constraints:
+        - A bus's capacity cannot be exceeded.
+        - Every student stop must be visited exactly once.
+        - If a bus enters a stop, it must also leave it.
+
+### How Does the MILP "Algorithm" Work?
+
+Unlike a step-by-step algorithm like a Genetic Algorithm, MILP is more of a descriptive method. You *describe* the problem to a specialized **MILP Solver** (like Google OR-Tools, Gurobi, or CPLEX), and it does the work.
+
+The process is as follows:
+
+1.  **Formulation:** You provide the solver with the complete mathematical model (objective function, variables, and constraints).
+2.  **Search:** The solver uses highly advanced internal algorithms (like the **Branch and Bound** method combined with the **Simplex algorithm**) to intelligently search through the vast space of possible solutions.
+3.  **Pruning:** The "Branch and Bound" method is crucial. It explores a tree of possible integer solutions. If it determines that a whole branch of solutions cannot possibly contain a better result than one it has already found, it "prunes" that entire branch, saving an enormous amount of computation time.
+4.  **Optimality:** The solver continues this process until it finds a solution and can **mathematically prove** that no better solution exists.
+
+### Why Choose MILP?
+
+-   **Guaranteed Optimality:** Its biggest strength. When the solver finds a solution, it is guaranteed to be the true, mathematically best possible answer. Heuristics like Genetic Algorithms find very good solutions, but they can't provide this guarantee.
+-   **Clarity:** The model is explicitly defined by its mathematical constraints, making it clear what rules the final solution must follow.
+-   **Effectiveness:** For problems that fit the linear model (like many routing, scheduling, and logistics challenges), it is extremely effective.
