@@ -17,7 +17,7 @@ This module finds the optimal bus routes using a Mixed-Integer Linear Programmin
     python3 src/main_solver.py
     ```
 3.  **View Results**: The optimal routes will be saved in `output/optimal_routes.json`.
-4.  **Visualize**: Run the visualizer application to see the process.
+4.  **Visualize**: Run the standalone visualizer application to see the problem and solution rendered as a graph using NetworkX.
     ```bash
     streamlit run visualizer/visualizer_app.py
     ```
