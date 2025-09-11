@@ -1,6 +1,8 @@
 # Solver Visualizer
 
-This application visualizes the results and progress of the MILP solver.
+This standalone application visualizes the bus route optimization problem and its solution using NetworkX.
+
+It will render a graph where stops are nodes and the final optimal routes are displayed as color-coded paths. It is also designed to parse solver logs to show a step-by-step view of how the solution improves over time.
 
 ## How to Run
 
