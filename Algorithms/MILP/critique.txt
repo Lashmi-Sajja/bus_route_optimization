@@ -27,3 +27,16 @@ To add time windows, the model requires the following enhancements:
         - (Where `M` is a large constant, like the total possible route duration).
     2.  **Window Enforcement**: Ensure the arrival at each stop is within its allowed window.
         - `earliest_arrival_i <= t_ik <= latest_arrival_i`
+
+### 4. Analysis: Justification for Adopting the CVRPTW Model
+
+**Decision**: The MILP model will be expanded from a simple CVRP to a full CVRPTW (Capacitated Vehicle Routing Problem with Time Windows).
+
+**Justification**:
+While adding time windows increases the model's complexity and the time required to find a solution, it is the correct decision for this project for the following reasons:
+
+1.  **Aligns with Core Requirements**: The project's foundational documents (`01_ProblemStatement.md` and `Fundamentals.txt`) explicitly define the problem as a CVRPTW and prioritize solution **accuracy and realism** over raw computation speed. A simple CVRP model fails to meet this core requirement.
+2.  **Ensures Operational Feasibility**: A solution without time windows is not practical. It might generate routes that are mathematically shortest but operationally impossible (e.g., dropping students off in the middle of the night). The CVRPTW model guarantees that the resulting schedules are viable.
+3.  **Improves Solution Quality**: Time window constraints guide the solver towards more efficient and practical solutions by naturally penalizing routes with excessive idle time. This results in a higher-quality schedule that is efficient in both distance and time.
+
+**Conclusion**: Given the project's emphasis on accuracy, the trade-off of longer solver time is acceptable. The CVRPTW model is essential for producing a meaningful and actionable result.
