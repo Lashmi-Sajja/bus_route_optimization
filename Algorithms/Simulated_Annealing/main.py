@@ -5,7 +5,10 @@ import json
 def run():
     """Main function to run the SA solver and save the results."""
     # 1. Load Data
-    data_loader = DataLoader('data_foundation/unified_bus_network.json')
+    data_loader = DataLoader(
+        network_file_path='data_foundation/unified_bus_network.json',
+        stops_file_path='Algorithms/MILP/data/input/stops.csv'
+    )
     network_data = data_loader.get_network_data()
 
     if not network_data:
