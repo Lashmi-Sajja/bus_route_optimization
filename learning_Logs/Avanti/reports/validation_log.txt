@@ -68,3 +68,13 @@ Validation checks:
 ✔ All checks passed
 
 ==============================
+
+Dataset: Route_6.xlsx
+Initial routes: 12
+After Clarke-Wright merging: 7
+After Local Search: 6 (time improved 10 → 8)
+
+Validation checks:
+✔ All checks passed
+
+==============================
