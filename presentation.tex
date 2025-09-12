@@ -7,211 +7,140 @@
 \usetheme{Madrid}
 \usecolortheme{default}
 
-\setbeamertemplate{caption}[numbered]
-\setbeameroption{show notes}
-
-\title[Bus Route Optimization]{Project Implementation Strategy}
-\author{Durga}
-\institute{Bus Optimization Team}
+\title[Bus Route Optimization]{Bus Route Optimization: Project Rationale & Process}
+\author{Durga's Learning Log Summary}
+\institute{Gemini CLI}
 \date{\today}
 
 \begin{document}
 
 % 
-% SLIDE 1: Durga's Role
+% SLIDE 1: Title
 % 
 \begin{frame}
-  \frametitle{Slide 1: Durga's Role in This Project}
-  \framesubtitle{OR-Tools Optimization Controller}
+  \titlepage
+\end{frame}
 
-  My primary responsibility is to serve as the \textbf{Optimization Controller}, orchestrating the end-to-end process using Google OR-Tools.
-  \vfill
-  \begin{block}{Key Responsibilities}
+% 
+% SLIDE 2: The "Why": Rationale for Optimization
+% 
+\begin{frame}
+  \frametitle{The "Why": Rationale for Optimization}
+  
+  \begin{block}{Why Optimize an Infrequently Run System?}
     \begin{itemize}
-      
-      item \textbf{Design High-Level Structure:} Create the main function or class that manages the entire optimization workflow.
-      \vfill
-      
-      item \textbf{Implement Core Solver Logic:}
-      \begin{itemize}
-        
-        item Build the routing model in OR-Tools.
-        
-        item Add critical "Dimensions" like \texttt{Capacity} and \texttt{Time}.
-        
-        item Implement all hard and soft constraints.
-      \end{itemize}
-      \vfill
-      
-      item \textbf{Manage Data Flow:} Integrate data (stops, buses, time windows) from the Data Foundation team and prepare it for the solver.
-      \vfill
-      
-      item \textbf{Parse and Validate Solutions:} Translate the solver's output into a human-readable format and write functions to validate that no constraints were violated.
+        \item \textbf{Long-Term Impact:} Sets the master plan for an entire year; small inefficiencies multiply into significant costs.
+        \item \textbf{Strategic Resource Allocation:} Determines the minimum number of buses needed, a major capital decision.
+        \item \textbf{Fairness & Complexity:} Ensures student equity by minimizing the longest ride times, a task impossible to do manually.
     \end{itemize}
   \end{block}
-\end{frame}
-
-% 
-% SLIDE 2: Why OR-Tools
-% 
-\begin{frame}
-  \frametitle{Slide 2: Why Google OR-Tools is Preferred}
-  \framesubtitle{A Declarative vs. Prescriptive Approach}
-  
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \textbf{Traditional Algorithms}
-      \begin{itemize}
-        
-        item You write code that follows a \textbf{specific, step-by-step process} (prescriptive).
-        
-        item \textit{Example: ``Find the best saving, merge two routes, then check if capacity is okay.''} 
-        
-        item Becomes extremely complex to add new rules like time windows or fairness objectives.
-        
-        item Rigid and hard to adapt.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \textbf{Google OR-Tools (Our Choice)}
-      \begin{itemize}
-        
-        item You \textbf{declare the rules and goals} of the problem (declarative).
-        
-        item \textit{Example: ``Rule: Capacity must be < 30. Goal: Make all routes as short as possible.''} 
-        
-        item The solver uses powerful, general-purpose search algorithms to find the best solution that fits all rules.
-        
-        item Flexible and powerful for real-world complexity.
-      \end{itemize}
-    \end{column}
-  \end{columns}
   \vfill
-  \begin{block}{Conclusion}
-    OR-Tools lets us focus on \textbf{defining the problem}, not on coding the complex logic to solve it.
-  \end{block}
-\end{frame}
-
-% 
-% SLIDE 3: Constraints
-% 
-\begin{frame}
-  \frametitle{Slide 3: Constraints Discovered for the Project}
-  
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
-      \begin{alertblock}{Hard Constraints}
-        (Rules that cannot be broken)
+      \begin{block}{Operational Frequency}
         \begin{itemize}
-          
-          item \textbf{Capacity:} Total students on a bus must not exceed its seating capacity.
-          \vfill
-          
-          item \textbf{Time Window:} A bus must arrive at each stop within its specified time window.
-          \vfill
-          
-          item \textbf{Coverage:} Every stop with students must be visited by a bus.
-          \vfill
-          
-          item \textbf{Depot:} All routes must start and end at the depot.
-        \end{itemize}
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Soft Constraints}
-        (Goals for the solver to optimize)
-        \begin{itemize}
-          
-          item \textbf{Minimize Total Time:} Reduce the sum of travel times for the entire fleet. (Efficiency)
-          \vfill
-          
-          item \textbf{Minimize Longest Route:} Make all route durations as balanced as possible. (Fairness)
+            \item \textbf{Annual Run:} For major strategic planning.
+            \item \textbf{Monthly Updates:} To fine-tune routes based on minor changes.
         \end{itemize}
       \end{block}
-      \vfill
-      \begin{exampleblock}{Modeling Constraint}
-        \textbf{Split Deliveries:} Allow a single stop to be served by multiple buses. This is achieved by modeling each student as a separate ``passenger unit'' with a demand of 1.
-      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{The Chosen Tool: Google OR-Tools}
+        A declarative, metaheuristic-based solver with support for custom objectives (efficiency and fairness).
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
 % 
-% SLIDE 4: Code Sample
+% SLIDE 3: The "How": VRP Solution Process
 % 
-\begin{frame}[fragile]
-  \frametitle{Slide 4: Sample Python File Main Part}
-  \framesubtitle{Defining Constraints in Code}
-  
-\begin{lstlisting}[language=Python, basicstyle=\tiny\ttfamily, breaklines=true]
-# 1. Define the Transit Callback (Primary Objective: Total Time)
-def time_callback(from_index, to_index):
-    # ... returns travel time from matrix ...
-routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
+\begin{frame}
+  \frametitle{The "How": VRP Solution Process}
+  \framesubtitle{Using a Declarative MILP Approach}
 
-# 2. Add Capacity Constraint (Hard Constraint)
-def demand_callback(from_index):
-    # ... returns student demand at a stop ...
-routing.AddDimensionWithVehicleCapacity(
-    demand_callback_index,
-    0,  # No slack
-    data['vehicle_capacities'],
-    True, # Start cumul to zero
-    'Capacity')
-
-# 3. Add Time Window Constraint (Hard Constraint)
-routing.AddDimension(
-    transit_callback_index,
-    slack_max=60, # waiting time
-    capacity=720, # max route time
-    fix_start_cumul_to_zero=False,
-    name='Time')
-time_dimension = routing.GetDimensionOrDie('Time')
-# ... loop to set time_dimension.CumulVar(index).SetRange(min, max) ...
-
-# 4. Add Fairness Objective (Soft Constraint)
-# Penalizes imbalanced solutions to minimize the longest route.
-time_dimension.SetGlobalSpanCostCoefficient(100)
-\end{lstlisting}
+  \begin{alertblock}{The Core Concept: Mixed-Integer Linear Programming (MILP)}
+    We don't code the steps. We model the problem with an objective (minimize cost) and constraints (rules), and use integer variables for yes/no decisions (e.g., `is_bus_A_assigned_to_stop_5?`).
+  \end{alertblock}
+  \vfill
+  \begin{block}{Our VRP Solution Process}
+    \begin{enumerate}
+        \item \textbf{Model Data:} Consolidate all inputs (stops, demands, time matrix) into a single JSON file.
+        \item \textbf{Define Constraints:} Programmatically add rules like bus capacity using OR-Tools' "Dimensions".
+        \item \textbf{Define Objective:} Set the primary goal to minimize the total travel time of the entire fleet.
+        \item \textbf{Execute Solver:} Call the OR-Tools engine to find the optimal solution that honors all rules.
+    \end{enumerate}
+  \end{block}
 \end{frame}
 
 % 
-% SLIDE 5: Next Plan
+% SLIDE 4: Challenges & Key Learnings
 % 
 \begin{frame}
-  \frametitle{Slide 5: Next Plan}
-  \framesubtitle{A 3-Day Implementation Strategy}
+  \frametitle{Challenges & Key Learnings}
   
-  \begin{block}{Day 1: Design & Data Integration}
-    \begin{itemize}
-        
-        item Finalize data models for stops, buses, and time windows with the Data Foundation team.
-        
-        item Define the main `VRPSolver` class structure and the high-level sequence of operations (load, prepare, build, execute, parse).
-    \end{itemize}
-  \end{block}
+  \begin{beamercolorbox}[sep=1em]{alertblock} % Using a beamercolorbox for more emphasis
+    \centering
+    \Huge \textbf{Challenge: No solution found!}
+  \end{beamercolorbox}
   \vfill
-  \begin{block}{Day 2: Core Solver Implementation}
-    \begin{itemize}
-        
-        item Implement the `VRPSolver` class to encapsulate all `ortools` logic.
-        
-        item Add the Time and Capacity dimensions and enforce all hard constraints.
-        
-        item Set the primary (total time) and secondary (fairness) optimization objectives.
-    \end{itemize}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Diagnosis}
+        The problem was mathematically impossible to solve because the data constraints were too strict (e.g., narrow time windows combined with a sparse time matrix).
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Resolution & Lesson}
+        \textbf{Resolution:} We temporarily disabled the time window constraints to allow the solver to find a feasible solution.
+        \vfill
+        \textbf{Lesson:} The quality of the output is \textit{entirely dependent} on the accuracy and feasibility of the input data.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 
+% SLIDE 5: The Result: An Actionable Route Plan
+% 
+\begin{frame}[fragile]
+  \frametitle{The Result: An Actionable Route Plan}
+  \framesubtitle{The `routes.json` Output}
+  
+  \begin{block}{Final Output}
+    The solver produces a JSON file detailing the optimized plan for each bus.
   \end{block}
-  \vfill
-  \begin{block}{Day 3: Validation & Finalization}
-    \begin{itemize}
-        
-        item Implement a `SolutionParser` class to translate the solver's output into a clean, usable format.
-        
-        item Create a `validate_solution()` function to check the final routes against all project constraints.
-        
-        item Calculate and log key performance metrics (e.g., bus utilization, max ride time).
-    \end{itemize}
-  \end{block}
+  
+\begin{lstlisting}[language=json, basicstyle=\tiny\ttfamily, breaklines=true]
+{
+    "objective_value_minutes": 2252, // Total combined travel time for all buses
+    "routes": [
+        {
+            "vehicle_id": 0,
+            "total_load": 53,
+            "stops": [ // The optimized sequence of stops
+                {
+                    "stop_name": "Kukatpally",
+                    "students_picked_up": 4 // Example of a split delivery
+                },
+                // ... more stops
+            ]
+        },
+        {
+            "vehicle_id": 2,
+            "total_load": 44,
+            "stops": [
+                {
+                    "stop_name": "Kukatpally",
+                    "students_picked_up": 1 // The other part of the split
+                },
+                // ... more stops
+            ]
+        }
+    ]
+}
+\end{lstlisting}
+
 \end{frame}
 
 \end{document}
