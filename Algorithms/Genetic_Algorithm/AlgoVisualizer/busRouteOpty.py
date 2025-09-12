@@ -309,7 +309,7 @@ with st.expander("🤔 So, what's a Genetic Algorithm?"):
 
         * **🧬 Chromosomes:** Each "creature" is a single solution to our problem. In our case, a chromosome is a complete set of bus routes for all the buses.
         * **💪 Fitness:** We give each creature a "fitness score." The better the solution (e.g., lower travel time, all stops served), the higher its score! The fittest solutions are most likely to survive.
-        * **❤️ Crossover:** Two fit parent solutions "mate" and combine parts of their "DNA" (their routes) to create a new, hopefully even better child solution.
+        * **❤️ Crossover:** Two fit parent solutions  combine parts of their "DNA" (their routes) to create a new, hopefully even better child solution.
         * **🌀 Mutation:** Sometimes, a small, random change happens in a child's "DNA." For us, this might be swapping two stops on a route. This helps the algorithm explore new possibilities!
         
         Over many generations, the population gets better and better, leading to a super-fit, optimal solution!
