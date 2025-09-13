@@ -10,6 +10,7 @@ import RouteSelection from './pages/RouteSelection';
 import Profile from './pages/Profile';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import TravelCalculator from './pages/TravelCalculator';
 
 const App = () => {
   return (
@@ -23,6 +24,7 @@ const App = () => {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/routes" element={<RouteSelection />} />
+                <Route path="/calculator" element={<TravelCalculator />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />

@@ -16,20 +16,25 @@ def filter_bus_route_pairs(input_file="locations_with_coords.csv", output_file="
     K_NEIGHBORS = 5  # Number of neighbors for each regular stop
     M_NEIGHBORS_CRITICAL = 20  # Number of neighbors for critical nodes (school/depots)
     CRITICAL_NODE_IDS = {
-        "school": [29],
-        "depots": [57, 76, 141]
+        "school": [29],  # College Campus
+        "depots": [57, 76, 141]  # JEEDIMETLA BUS DEPO, KUSHAY GUDA BUS DEPOT, UPPAL depot
     }
 
     # --- Load Data ---
     try:
-        df = pd.read_csv(input_file)
+        # Read CSV with proper handling of commas in names
+        df = pd.read_csv(input_file, sep=',', quotechar='"', quoting=1)
         # Ensure latitude and longitude are numeric
         df['latitude'] = pd.to_numeric(df['latitude'], errors='coerce')
         df['longitude'] = pd.to_numeric(df['longitude'], errors='coerce')
         # Drop rows with invalid coordinates
         df.dropna(subset=['latitude', 'longitude'], inplace=True)
+        print(f"Loaded {len(df)} locations successfully")
     except FileNotFoundError:
         print(f"Error: Input file not found at {input_file}")
+        return
+    except Exception as e:
+        print(f"Error reading CSV: {e}")
         return
 
     all_critical_ids = CRITICAL_NODE_IDS["school"] + CRITICAL_NODE_IDS["depots"]

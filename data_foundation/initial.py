@@ -7,27 +7,29 @@ from collections import defaultdict
 random.seed(42)
 np.random.seed(42)
 
-# All unique stops from the 3 routes
-all_stops = [
-    # Route 1 stops
-    "Uppal Depot", "Peerzadiguda", "Uppal Ring Road", "Ramanthapur", "Nallakunta", 
-    "Six Number Junction", "Shivam Road", "Vidhyanagar", "Ramnagar", "RTC X Road", 
-    "Narayanaguda", "Himayath Nagar", "Liberty", "Khairatabad X Road", "Punjagutta", 
-    "Ameerpet", "Mytrivanam / SR Nagar", "SR Nagar", "ESI", "Erragadda", "Bharath Nagar", 
-    "Moosapet signal", "Kukatpally", "VV Nagar", "JNTU", "Nizampet X Road",
+import csv
+
+def load_student_data(file_path):
+    """Load student data and extract stops and demand"""
+    student_demand = defaultdict(int)
+    all_stops = set()
+
+    with open(file_path, 'r') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            stop_name = row['halt'].strip()
+            if stop_name:
+                student_demand[stop_name] += 1
+                all_stops.add(stop_name)
     
-    # Route 2 stops (some overlap with Route 1)
-    "Kalyan Nagar", "Rajiv Nagar", "Borabanda", "Moti Nagar", "KPHB Road No.1", 
-    "KPHB Temple Bus-stop",
-    
-    # Route 3 stops
-    "SAGAR X ROAD", "L. B. Nagar", "LB Nagar X Road", "Astalaxmi Arch", "Dilsukhnagar", 
-    "Kothapet X Road", "Musharambagh", "Nalgonda X Road", "King Koti X Road", 
-    "Greenland Hotel", "Balkampet", "Sanath Nagar", "Sanath Nagar – Challa Apartments",
-    
-    # Common destination
-    "College Campus"
-]
+    # Add the common destination
+    all_stops.add("College Campus")
+    return list(all_stops), student_demand
+
+# Load data from the real dataset
+file_path = '/home/aps/bus_optimisation/data_foundation/student_data.csv'
+all_stops, student_demand = load_student_data(file_path)
+
 
 # Remove duplicates while preserving order
 unique_stops = []
@@ -144,18 +146,9 @@ for stop1, stop2, time_cost in cross_connections:
             time_matrix[idx1][idx2] = time_cost
             time_matrix[idx2][idx1] = time_cost
 
-# Generate student demand for each stop (1-4 students, excluding College Campus)
-student_demand = {}
 college_idx = node_mapping["College Campus"]
-total_students = 0
-
-for i, stop in enumerate(unique_stops):
-    if i != college_idx:  # Don't assign students to destination
-        demand = random.randint(1, 4)
-        student_demand[stop] = demand
-        total_students += demand
-    else:
-        student_demand[stop] = 0
+total_students = sum(student_demand.values())
+student_demand["College Campus"] = 0
 
 print(f"Total students to transport: {total_students}")
 

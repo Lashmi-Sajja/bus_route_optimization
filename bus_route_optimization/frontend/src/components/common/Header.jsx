@@ -34,6 +34,7 @@ const Header = () => {
         </div>
         <div className="hidden md:flex items-center space-x-2 md:space-x-4">
           <NavButton to="/" icon={Home} label="Home" />
+          <NavButton to="/calculator" icon={Clock} label="Calculator" />
           {user && (
             <>
               <NavButton to="/dashboard" icon={LayoutDashboard} label="Dashboard" />
@@ -69,6 +70,7 @@ const Header = () => {
         <div className="md:hidden" id="mobile-menu">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             <NavButton to="/" icon={Home} label="Home" onClick={() => setIsMenuOpen(false)} />
+            <NavButton to="/calculator" icon={Clock} label="Calculator" onClick={() => setIsMenuOpen(false)} />
             {user && (
               <>
                 <NavButton to="/dashboard" icon={LayoutDashboard} label="Dashboard" onClick={() => setIsMenuOpen(false)} />
