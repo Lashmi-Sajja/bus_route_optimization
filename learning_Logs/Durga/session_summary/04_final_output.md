@@ -4,7 +4,7 @@ This file contains the formatted JSON output from the successful run of the `mil
 
 ```json
 {
-    "objective_value_minutes": 2252,
+    "objective_value_minutes": 334,
     "routes": [
         {
             "vehicle_id": 0,
