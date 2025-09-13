@@ -1,0 +1,46 @@
+[project]
+name = "bus_optimisation"
+version = "0.1.0"
+description = "Bus route optimization using Clark-Wright algorithm."
+authors = [
+  { name = "Gemini", email = "gemini@google.com" }
+]
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pandas",
+    "openpyxl",
+    "networkx",
+    "matplotlib",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/gemini/bus_optimisation"
+"Bug Tracker" = "https://github.com/gemini/bus_optimisation/issues"
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
+
+[project.scripts]
+bus_optimisation = "bus_optimisation.main:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+]
+
+[tool.uv]
+package = true
