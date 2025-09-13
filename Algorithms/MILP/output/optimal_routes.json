@@ -1,251 +1,164 @@
 {
-    "objective_value_minutes": 226,
+    "total_objective_minutes": 129,
     "routes": {
         "bus_0": {
             "stops": [
                 {
                     "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 0,
-                    "arrival_time": 0,
-                    "departure_time": 0
+                    "load_at_stop": 0
                 },
                 {
-                    "stop_name": "MIYAPUR",
-                    "load_at_stop": 2,
-                    "arrival_time": 17,
-                    "departure_time": 17
+                    "stop_name": "BHASHYAM SCHOOL",
+                    "load_at_stop": 1
                 },
                 {
                     "stop_name": "KOTHAGUDA X ROAD",
-                    "load_at_stop": 4,
-                    "arrival_time": 19,
-                    "departure_time": 19
+                    "load_at_stop": 3
                 },
                 {
                     "stop_name": "KALIMANDIR",
-                    "load_at_stop": 6,
-                    "arrival_time": 22,
-                    "departure_time": 22
+                    "load_at_stop": 5
+                },
+                {
+                    "stop_name": "MIYAPUR ALLWYN COLONY 'X' ROAD",
+                    "load_at_stop": 8
                 },
                 {
                     "stop_name": "KONDAPUR -RTO",
-                    "load_at_stop": 9,
-                    "arrival_time": 29,
-                    "departure_time": 29
+                    "load_at_stop": 11
                 },
                 {
                     "stop_name": "KONDAPUR",
-                    "load_at_stop": 14,
-                    "arrival_time": 33,
-                    "departure_time": 33
+                    "load_at_stop": 16
                 },
                 {
                     "stop_name": "SUNCITY",
-                    "load_at_stop": 16,
-                    "arrival_time": 34,
-                    "departure_time": 34
-                },
-                {
-                    "stop_name": "HYDERNAGAR",
-                    "load_at_stop": 17,
-                    "arrival_time": 41,
-                    "departure_time": 41
-                },
-                {
-                    "stop_name": "HAFEEZPET",
-                    "load_at_stop": 22,
-                    "arrival_time": 46,
-                    "departure_time": 46
-                },
-                {
-                    "stop_name": "CALAVARY TEMPLE",
-                    "load_at_stop": 28,
-                    "arrival_time": 52,
-                    "departure_time": 52
+                    "load_at_stop": 18
                 },
                 {
                     "stop_name": "MIYAPUR X ROAD",
-                    "load_at_stop": 33,
-                    "arrival_time": 53,
-                    "departure_time": 53
+                    "load_at_stop": 23
                 },
                 {
-                    "stop_name": "DMART",
-                    "load_at_stop": 35,
-                    "arrival_time": 67,
-                    "departure_time": 67
+                    "stop_name": "CALAVARY TEMPLE",
+                    "load_at_stop": 29
                 },
                 {
-                    "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 35,
-                    "arrival_time": 81,
-                    "departure_time": 81
+                    "stop_name": "HYDERNAGAR",
+                    "load_at_stop": 30
+                },
+                {
+                    "stop_name": "HAFEEZPET",
+                    "load_at_stop": 35
                 }
             ],
             "total_load": 35,
-            "total_time_minutes": 81
+            "total_time_minutes": 46
         },
         "bus_1": {
             "stops": [
                 {
                     "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 0,
-                    "arrival_time": 0,
-                    "departure_time": 0
+                    "load_at_stop": 0
                 },
                 {
-                    "stop_name": "MIYAPUR ALLWYN COLONY 'X' ROAD",
-                    "load_at_stop": 3,
-                    "arrival_time": 16,
-                    "departure_time": 16
+                    "stop_name": "DMART",
+                    "load_at_stop": 2
                 },
                 {
                     "stop_name": "BEERAMGUDA",
-                    "load_at_stop": 5,
-                    "arrival_time": 21,
-                    "departure_time": 21
+                    "load_at_stop": 4
                 },
                 {
                     "stop_name": "COCOCOLA",
-                    "load_at_stop": 7,
-                    "arrival_time": 24,
-                    "departure_time": 24
+                    "load_at_stop": 6
                 },
                 {
                     "stop_name": "PATANCHERU",
-                    "load_at_stop": 9,
-                    "arrival_time": 26,
-                    "departure_time": 26
+                    "load_at_stop": 8
                 },
                 {
                     "stop_name": "ASHOK NAGAR",
-                    "load_at_stop": 13,
-                    "arrival_time": 29,
-                    "departure_time": 29
+                    "load_at_stop": 12
                 },
                 {
                     "stop_name": "MUTHANGI",
-                    "load_at_stop": 15,
-                    "arrival_time": 34,
-                    "departure_time": 34
+                    "load_at_stop": 14
                 },
                 {
                     "stop_name": "SANGAREDDY",
-                    "load_at_stop": 23,
-                    "arrival_time": 37,
-                    "departure_time": 37
+                    "load_at_stop": 22
                 },
                 {
                     "stop_name": "SANGAREDDY X ROAD",
-                    "load_at_stop": 32,
-                    "arrival_time": 38,
-                    "departure_time": 38
+                    "load_at_stop": 31
                 },
                 {
-                    "stop_name": "BHASHYAM SCHOOL",
-                    "load_at_stop": 33,
-                    "arrival_time": 44,
-                    "departure_time": 44
-                },
-                {
-                    "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 33,
-                    "arrival_time": 59,
-                    "departure_time": 59
+                    "stop_name": "MIYAPUR",
+                    "load_at_stop": 33
                 }
             ],
             "total_load": 33,
-            "total_time_minutes": 59
+            "total_time_minutes": 41
         },
         "bus_2": {
             "stops": [
                 {
                     "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 0,
-                    "arrival_time": 0,
-                    "departure_time": 0
-                },
-                {
-                    "stop_name": "BOWENPALLY",
-                    "load_at_stop": 4,
-                    "arrival_time": 18,
-                    "departure_time": 18
-                },
-                {
-                    "stop_name": "BOWENPALLY MARKET",
-                    "load_at_stop": 7,
-                    "arrival_time": 20,
-                    "departure_time": 20
-                },
-                {
-                    "stop_name": "BAHADOORPALLY",
-                    "load_at_stop": 9,
-                    "arrival_time": 26,
-                    "departure_time": 26
-                },
-                {
-                    "stop_name": "KOMPALLY",
-                    "load_at_stop": 21,
-                    "arrival_time": 27,
-                    "departure_time": 27
-                },
-                {
-                    "stop_name": "NCL NORTH",
-                    "load_at_stop": 28,
-                    "arrival_time": 31,
-                    "departure_time": 31
-                },
-                {
-                    "stop_name": "AS RAO NAGAR",
-                    "load_at_stop": 33,
-                    "arrival_time": 40,
-                    "departure_time": 40
-                },
-                {
-                    "stop_name": "KUSHAY GUDA \u2013 CHARLLA PALLI 'X' ROAD",
-                    "load_at_stop": 35,
-                    "arrival_time": 44,
-                    "departure_time": 44
-                },
-                {
-                    "stop_name": "NAGARAM",
-                    "load_at_stop": 39,
-                    "arrival_time": 51,
-                    "departure_time": 51
-                },
-                {
-                    "stop_name": "SUCHITHRA",
-                    "load_at_stop": 46,
-                    "arrival_time": 53,
-                    "departure_time": 53
-                },
-                {
-                    "stop_name": "DAMMAIGUDA",
-                    "load_at_stop": 48,
-                    "arrival_time": 57,
-                    "departure_time": 57
-                },
-                {
-                    "stop_name": "JEEDIMETLA BUS DEPO",
-                    "load_at_stop": 49,
-                    "arrival_time": 63,
-                    "departure_time": 63
+                    "load_at_stop": 0
                 },
                 {
                     "stop_name": "RADHIKA",
-                    "load_at_stop": 51,
-                    "arrival_time": 73,
-                    "departure_time": 73
+                    "load_at_stop": 2
                 },
                 {
-                    "stop_name": "COLLEGE CAMPUS",
-                    "load_at_stop": 51,
-                    "arrival_time": 86,
-                    "departure_time": 86
+                    "stop_name": "BOWENPALLY",
+                    "load_at_stop": 6
+                },
+                {
+                    "stop_name": "BOWENPALLY MARKET",
+                    "load_at_stop": 9
+                },
+                {
+                    "stop_name": "JEEDIMETLA BUS DEPO",
+                    "load_at_stop": 10
+                },
+                {
+                    "stop_name": "BAHADOORPALLY",
+                    "load_at_stop": 12
+                },
+                {
+                    "stop_name": "KOMPALLY",
+                    "load_at_stop": 24
+                },
+                {
+                    "stop_name": "DAMMAIGUDA",
+                    "load_at_stop": 26
+                },
+                {
+                    "stop_name": "NCL NORTH",
+                    "load_at_stop": 33
+                },
+                {
+                    "stop_name": "SUCHITHRA",
+                    "load_at_stop": 40
+                },
+                {
+                    "stop_name": "NAGARAM",
+                    "load_at_stop": 44
+                },
+                {
+                    "stop_name": "AS RAO NAGAR",
+                    "load_at_stop": 49
+                },
+                {
+                    "stop_name": "KUSHAY GUDA \u2013 CHARLLA PALLI 'X' ROAD",
+                    "load_at_stop": 51
                 }
             ],
             "total_load": 51,
-            "total_time_minutes": 86
+            "total_time_minutes": 42
         }
-    }
+    },
+    "calculated_total_time": 129
 }
