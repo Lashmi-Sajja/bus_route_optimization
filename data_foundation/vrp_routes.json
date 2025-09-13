@@ -72,7 +72,33 @@
   },
   {
     "route_id": 4,
-    "locations": []
+    "locations": [
+      "LANGAR HOUSE",
+      "NARSINGI",
+      "Attapur pillar 117",
+      "DARGA",
+      "Attapur Pillar 143",
+      "DARGA (Sunshine hospitals)",
+      "Attapur pillar 67",
+      "Tolichowki",
+      "BIODIVERSITY",
+      "HITECHCITY",
+      "MADHAPUR",
+      "YSR STATUE (AYYAPPA SOCIETY)",
+      "KRISHNA NAGAR",
+      "KAVURI HILLS",
+      "USAV RESTAURANT",
+      "MALAYSIAN TOWNSHIP",
+      "HYDERNAGAR",
+      "KPHB 8th Phase (ANKUR HOSPITAL)",
+      "KPHB 6TH PHASE",
+      "KPHB 9 PHASE",
+      "VASANTH NAGAR",
+      "Gokul Plots",
+      "Forum Mall",
+      "RYTHU BAZAR",
+      "JNTU"
+    ]
   },
   {
     "route_id": 5,
