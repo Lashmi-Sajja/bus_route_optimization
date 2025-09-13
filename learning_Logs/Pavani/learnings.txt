@@ -54,3 +54,48 @@
 
     Learned the value of clear communication of results for stakeholder understanding.
 
+8. MILP Formulation
+
+    Learned to translate the CVRP into a formal mathematical model with a clear objective function, decision variables, and constraints.
+
+    Differentiated the model for a "drop-off" scenario versus a "pick-up" scenario, particularly in how capacity constraints are handled.
+
+    Understood that this formal definition is the essential first step for using exact solvers to guarantee optimality.
+
+9. Advanced Project Architecture
+
+    Designed a highly modular project structure that strictly separates data (input/processed), source code (solver/loader), outputs, and the visualizer.
+
+    This architecture improves scalability, maintainability, and allows for independent development and testing of each component.
+
+10. Insightful Visualization Strategy
+
+    Planned a standalone visualizer using NetworkX to decouple visualization logic from the core solver.
+
+    Designed a "visual debugging" feature to step through the solver's progress by parsing log files, providing deeper insight into the optimization process.
+
+    This approach moves beyond showing just the final result to explaining *how* the result was achieved.
+
+11. Algorithm Selection Rationale
+
+    Deepened understanding of the trade-offs between exact solvers (MILP) and heuristics (Genetic Algorithms).
+
+    Learned to prioritize the algorithm choice based on the primary project goal—in this case, selecting MILP for its unparalleled accuracy.
+
+12. Practical Data Wrangling and Aggregation
+
+    Learned to ingest raw, real-world data and process it into a clean, structured format suitable for the solver.
+
+    Developed skills in standardizing stop names, aggregating student counts per stop, and calculating total route demand to define accurate bus capacities.
+
+13. Graph-Based Network Modeling for Realistic Estimations
+
+    When precise travel times were unavailable, learned to model the bus routes as a graph using `networkx`.
+
+    Gained experience in assigning weights (estimated travel times) to edges and using Dijkstra's algorithm to compute the shortest path between all pairs of stops, creating a realistic time matrix.
+
+14. Iterative Refinement of Model Inputs
+
+    Understood that the quality of the optimization output is directly tied to the quality of the input data.
+
+    Practiced iterating on model inputs, moving from simple placeholders to more realistic, graph-based estimations to generate a more meaningful and practical solution.

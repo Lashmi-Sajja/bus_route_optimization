@@ -11,7 +11,7 @@ __pycache__/
 
 # Virtual Environments
 .venv/
-venv/
+virtualenv/
 env/
 
 # Build artifacts
@@ -36,3 +36,7 @@ Thumbs.db
 # Temporary files
 *.log
 *.tmp
+
+# SA Specific Ignores
+output/
+uv.lock

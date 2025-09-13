@@ -44,54 +44,51 @@ class SASolver:
         return best_solution
 
     def _generate_initial_solution(self) -> Solution:
-        """Generates a valid initial solution using a greedy nearest-neighbor heuristic."""
-        print("Generating initial solution using greedy heuristic...")
+        """Generates a valid initial solution where buses start at random stops."""
+        print("Generating initial solution with random start points...")
         buses = self.network_data['buses']
-        # Create a list of all stops that need to be visited (excluding the depot)
-        stops_to_visit = [node['node_id'] for node in self.nodes.values() if node['node_id'] != 0]
+        destination_node = self.network_data['destination_node_id']
+        stops_to_visit = [node['node_id'] for node in self.nodes.values() if node['node_id'] != destination_node]
         random.shuffle(stops_to_visit)
 
         routes = []
         for bus in buses:
+            if not stops_to_visit: break
+            
+            start_stop = stops_to_visit.pop()
             route = Route(bus_id=bus['bus_id'], capacity=bus['capacity'])
-            route.stops = [0] # Start at depot
-            current_load = 0
+            route.stops = [start_stop] # Start at a random, unvisited stop
+            current_load = self.nodes[start_stop]['student_demand']
 
             while True:
+                if not stops_to_visit: break
                 last_stop_on_route = route.stops[-1]
                 closest_stop = None
                 min_dist = float('inf')
 
-                # Find the nearest, unvisited stop
                 for stop_id in stops_to_visit:
                     dist = self.time_matrix[last_stop_on_route][stop_id]
-                    if dist < min_dist:
-                        min_dist = dist
-                        closest_stop = stop_id
+                    if dist != -1 and dist < min_dist:
+                        demand = self.nodes[stop_id]['student_demand']
+                        if current_load + demand <= route.capacity:
+                            min_dist = dist
+                            closest_stop = stop_id
                 
                 if closest_stop is not None:
-                    demand = self.nodes[closest_stop]['student_demand']
-                    if current_load + demand <= route.capacity:
-                        route.stops.append(closest_stop)
-                        current_load += demand
-                        stops_to_visit.remove(closest_stop)
-                    else:
-                        # Bus is full or no stop fits, break to finalize route
-                        break 
+                    route.stops.append(closest_stop)
+                    current_load += self.nodes[closest_stop]['student_demand']
+                    stops_to_visit.remove(closest_stop)
                 else:
-                    # No more stops to visit
-                    break
+                    break # No valid stop can be added
             
-            route.stops.append(0) # Return to depot
+            route.stops.append(destination_node) # End at the college campus
             routes.append(route)
 
-        # If any stops are still unvisited (e.g., due to capacity), force-assign them.
+        # Assign any remaining stops
         if stops_to_visit:
-            print(f"Warning: {len(stops_to_visit)} stops could not be assigned initially. Force-assigning.")
             for stop_id in stops_to_visit:
-                # Add to the route with the fewest stops
                 routes.sort(key=lambda r: len(r.stops))
-                routes[0].stops.insert(-1, stop_id) # Insert before the last depot visit
+                routes[0].stops.insert(-1, stop_id)
 
         return Solution(routes=routes)
 
@@ -143,34 +140,54 @@ class SASolver:
         return neighbor
 
     def calculate_cost(self, solution: Solution) -> float:
-        """Calculates the total cost of a solution (time + penalties)."""
+        """Calculates the total cost of a solution, assuming routes end at the destination."""
         total_cost = 0.0
+        destination_node = self.network_data['destination_node_id']
+
         for route in solution.routes:
             route_time = 0
             route_load = 0
-            for i in range(len(route.stops) - 1):
-                from_node = route.stops[i]
-                to_node = route.stops[i+1]
-                
-                time = self.time_matrix[from_node][to_node]
-                if time == -1: # Invalid path
-                    route_time += 10000  # Large penalty for broken path
-                else:
-                    route_time += time
+            current_time = 0
 
-                # Load is only added for actual stops, not the depot
-                if to_node != 0:
-                    route_load += self.nodes[to_node]['student_demand']
-            
+            # Calculate cost for the sequence of stops
+            for i in range(len(route.stops) - 1):
+                from_node_id = route.stops[i]
+                to_node_id = route.stops[i+1]
+                
+                travel_time = self.time_matrix[from_node_id][to_node_id]
+                if travel_time == -1:
+                    route_time += 10000
+                else:
+                    route_time += travel_time
+                
+                current_time += travel_time
+
+                node = self.nodes[to_node_id]
+                route_load += node['student_demand']
+
+                # Time Window Penalty
+                earliest = node.get('earliest_arrival', 0)
+                latest = node.get('latest_arrival', float('inf'))
+                if current_time < earliest:
+                    total_cost += (earliest - current_time) * 500
+                elif current_time > latest:
+                    total_cost += (current_time - latest) * 1500
+
+            # Add cost to return to the final destination from the last stop
+            last_stop = route.stops[-1]
+            if last_stop != destination_node:
+                return_time = self.time_matrix[last_stop][destination_node]
+                if return_time == -1:
+                    route_time += 10000
+                else:
+                    route_time += return_time
+
             route.travel_time = route_time
             route.load = route_load
             total_cost += route_time
 
-            # Add penalty for capacity violation
+            # Capacity Penalty
             if route_load > route.capacity:
-                total_cost += (route_load - route.capacity) * 1000 # Penalty weight
-
-            # Placeholder for Time Window Penalty
-            # As noted, time window data is missing from the current JSON.
+                total_cost += (route_load - route.capacity) * 1000
 
         return total_cost
