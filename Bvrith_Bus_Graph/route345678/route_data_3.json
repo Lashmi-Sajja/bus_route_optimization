@@ -1,0 +1,31 @@
+{
+  "routes": {
+    "route_3": {
+      "stops": [
+        "COLLEGE CAMPUS",
+        "BACHUPALLY",
+        "BAHADOORPALLY",
+        "FOREST ACADEMY",
+        "KOMPALLY",
+        "NCL NORTH",
+        "JEEDIMETLA",
+        "SUCHITHRA",
+        "BAPUJI NAGAR PETROL PUMP",
+        "BOWENPALLY MARKET",
+        "BOWENPALLY",
+        "TIRUMALGIRI",
+        "NEREDMET OLD POLICE STN",
+        "SAINIKPURI",
+        "AS RAO NAGAR",
+        "RADHIKA",
+        "DAMMAIGUDA",
+        "KUSHAY GUDA BUS DEPOT",
+        "NAGARAM",
+        "KUSHAY GUDA CHARLLA PALLI X ROAD"
+      ]
+    }
+  },
+  "summary": {
+    "total_stops_route_3": 20
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "distances": {
+    "COLLEGE CAMPUS": {
+      "BHASHYAM SCHOOL": 8.5,
+      "KONDAPUR": 12.3,
+      "MIYAPUR": 15.2,
+      "SANGAREDDY": 25.4
+    },
+    "BHASHYAM SCHOOL": {
+      "KONDAPUR": 6.7,
+      "MIYAPUR": 9.8
+    },
+    "KONDAPUR": {
+      "MIYAPUR": 4.2,
+      "HAFEEZPET": 7.1
+    },
+    "MIYAPUR": {
+      "MIYAPUR X ROAD": 1.2,
+      "HAFEEZPET": 3.5,
+      "SANGAREDDY X ROAD": 8.9
+    },
+    "SANGAREDDY X ROAD": {
+      "SANGAREDDY": 4.3,
+      "MUTHANGI": 6.1
+    }
+  },
+  "travel_times": {
+    "COLLEGE CAMPUS": {
+      "BHASHYAM SCHOOL": 12,
+      "KONDAPUR": 18,
+      "MIYAPUR": 22,
+      "SANGAREDDY": 35
+    },
+    "BHASHYAM SCHOOL": {
+      "KONDAPUR": 10,
+      "MIYAPUR": 14
+    },
+    "KONDAPUR": {
+      "MIYAPUR": 6,
+      "HAFEEZPET": 10
+    },
+    "MIYAPUR": {
+      "MIYAPUR X ROAD": 2,
+      "HAFEEZPET": 5,
+      "SANGAREDDY X ROAD": 12
+    },
+    "SANGAREDDY X ROAD": {
+      "SANGAREDDY": 6,
+      "MUTHANGI": 8
+    }
+  }
+}

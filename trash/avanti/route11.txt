@@ -1,0 +1,219 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+import pandas as pd
+from collections import Counter
+import numpy as np
+
+# Student data from the CSV
+student_data = [
+    {"name": "PRATAPAGIRI SRI PREGNA SARMA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "Jangili Sri Ranga Jahnavi", "halt": "CHINTAL"},
+    {"name": "Tandra Pooja Sresta", "halt": "GAJULARAMARAM"},
+    {"name": "BANKAPALLI AKSHAYA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "Chigullarevu Chaitra Lakshmi", "halt": "LEVEN PHARMACY(pragathi ngr)"},
+    {"name": "UPPU SAI MAHI VARSHITHA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "VADTHYA ANUSHA", "halt": "GAJULARAMARAM"},
+    {"name": "Cherukumalli Nikhitha", "halt": "PRAGATI NAGAR"},
+    {"name": "PENTA MOHANA", "halt": "elephant circle"},
+    {"name": "Ganta Divya Sri", "halt": "agra sweets gajularamaram"},
+    {"name": "Urjitha Parvathi Koppada", "halt": "LEVEN PHARMACY(pragathi ngr)"},
+    {"name": "ADAPA KAVYA SREE", "halt": "agra sweets gajularamaram"},
+    {"name": "DURGAPOLU SHRAVANI", "halt": "CHINTAL"},
+    {"name": "BAILKAMMARA PRANITHA", "halt": "agra sweets gajularamaram"},
+    {"name": "ALAMURU SAI SUCHARITHA", "halt": "CHINTAL"},
+    {"name": "MULUKURU DHEDEEPYA KEERTHANA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "GORLA MADHAVI", "halt": "GAJULARAMARAM"},
+    {"name": "GANGUMOLU KALYANI", "halt": "agra sweets gajularamaram"},
+    {"name": "REDDIBATHUNI MEENAKSHI REDDY", "halt": "elephant circle"},
+    {"name": "MURAPAKA HIRANMAI AKSHARA", "halt": "agra sweets gajularamaram"},
+    {"name": "YEROLU SHERLY LEONA", "halt": "CHINTAL"},
+    {"name": "ADAPA SREE VARSHITHA", "halt": "HMT Hills"},
+    {"name": "VADDUL RAMYA", "halt": "GAJULARAMARAM"},
+    {"name": "MEKALA SOWJANYA", "halt": "agra sweets gajularamaram"},
+    {"name": "ABBURI NISHA CHOWDARY", "halt": "LEVEN PHARMACY(pragathi ngr)"},
+    {"name": "KURUSETTI VENNELA", "halt": "agra sweets gajularamaram"},
+    {"name": "DEVULAPALLI SHREYA KASHYAP", "halt": "elephant circle"},
+    {"name": "JANGA AASHIKA", "halt": "HMT Hills"},
+    {"name": "SAJJA PALLAVI SHRUTHI", "halt": "PRAGATI NAGAR"},
+    {"name": "V. SHAKUNTALA", "halt": "CHINTAL"},
+    {"name": "MANTRI HASINI", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "MANGAPURAM VEEKSHA REDDY", "halt": "HMT Hills"},
+    {"name": "BUDITHI SRI SAI MADHULALITHA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "AANANDHARAJ KIRUTHIKA", "halt": "GANESH NAGAR (CHINTAL)"},
+    {"name": "D S K MANOGNYA", "halt": "GAJULARAMARAM"},
+    {"name": "KSHEERASAGAR BASHITHA", "halt": "agra sweets gajularamaram"},
+    {"name": "BOPPANA SRI NEHA", "halt": "LEVEN PHARMACY(pragathi ngr)"},
+    {"name": "KATRAVULAPALI SANTOSHI NAGA SRUTHI", "halt": "kakatiya hills"},
+    {"name": "KODALI PAVANI", "halt": "LEVEN PHARMACY(pragathi ngr)"},
+    {"name": "Guduru Sri sai dhathri SRI SAI DHATHRI GUDURU", "halt": "Bharat petrolbunk(pragathi Ngr)"},
+    {"name": "JAMI LEIGHNA", "halt": "HMT Hills"},
+    {"name": "ADIFA SANIYA", "halt": "GAJULARAMARAM"},
+    {"name": "MANTRAMURTHY SAI NEHAL", "halt": "elephant circle"},
+    {"name": "Paturi Deekshitha Sai", "halt": "3 Monkeys circle (pragathi nagar)"},
+    {"name": "Anshu Bonagiri", "halt": "GAJULARAMARAM"},
+    {"name": "Maryam Fatima", "halt": "GAJULARAMARAM"},
+    {"name": "KHANDAVALLI Pranathi", "halt": "elephant circle"},
+    {"name": "Baddi Thanaswi", "halt": "GAJULARAMARAM"},
+    {"name": "Sania Iqbal", "halt": "GAJULARAMARAM"},
+    {"name": "Gadiraju Rishitha", "halt": "chef bakers(pragathi nagar)"},
+    {"name": "JILLELA SRINIDHI", "halt": "GANESH NAGAR (CHINTAL)"}
+]
+
+# Bus route stops in order (from BVRITH to terminus)
+route_stops = [
+    "BVRITH",  # Starting point (College Campus)
+    "nizampet",
+    "HMT Hills",
+    "Bharat petrolbunk(pragathi Ngr)",
+    "samsung showroom",
+    "PRAGATI NAGAR",
+    "3 Monkeys circle (pragathi nagar)",
+    "elephant circle",
+    "kakatiya hills",
+    "chef bakers(pragathi nagar)",
+    "LEVEN PHARMACY(pragathi ngr)",
+    "DEVENDRA NAGAR",
+    "GAJULARAMARAM",
+    "agra sweets gajularamaram",
+    "USHA MULLAPUDI ARCH",
+    "SHAPUR(WATERTANK)",
+    "QUTHBULLAPUR X ROAD",
+    "CHINTAL",
+    "GANESH NAGAR (CHINTAL)"  # Terminus
+]
+
+# Create NetworkX graph
+G = nx.Graph()
+
+# Add route nodes
+for i, stop in enumerate(route_stops):
+    G.add_node(stop, node_type='route_stop', position=i)
+
+# Add route edges (connecting consecutive stops)
+for i in range(len(route_stops) - 1):
+    G.add_edge(route_stops[i], route_stops[i + 1], edge_type='route')
+
+# Count students per halt
+halt_counts = Counter([student['halt'] for student in student_data])
+
+# Add student nodes and connect them to their respective halts
+for i, student in enumerate(student_data):
+    student_id = f"S_{i+1}_{student['name'].split()[0]}"  # Shortened student ID
+    halt = student['halt']
+    
+    # Only add student if their halt is in our route
+    if halt in route_stops:
+        G.add_node(student_id, node_type='student', halt=halt, full_name=student['name'])
+        G.add_edge(student_id, halt, edge_type='student_to_halt')
+
+# Print graph statistics
+print("=== BUS ROUTE 11 NETWORK ANALYSIS ===\n")
+print(f"Total nodes in graph: {G.number_of_nodes()}")
+print(f"Total edges in graph: {G.number_of_edges()}")
+print(f"Route stops: {len([n for n in G.nodes() if G.nodes[n]['node_type'] == 'route_stop'])}")
+print(f"Students: {len([n for n in G.nodes() if G.nodes[n]['node_type'] == 'student'])}")
+
+print(f"\n=== ROUTE PATH (BVRITH → TERMINUS) ===")
+for i, stop in enumerate(route_stops):
+    student_count = halt_counts.get(stop, 0)
+    print(f"{i+1:2d}. {stop:<35} ({student_count} students)")
+
+print(f"\n=== BUSIEST STOPS ===")
+for halt, count in halt_counts.most_common(5):
+    if halt in route_stops:
+        print(f"{halt:<35}: {count} students")
+
+# Create visualization
+plt.figure(figsize=(20, 12))
+
+# Separate nodes by type
+route_nodes = [n for n in G.nodes() if G.nodes[n]['node_type'] == 'route_stop']
+student_nodes = [n for n in G.nodes() if G.nodes[n]['node_type'] == 'student']
+
+# Create layout
+pos = {}
+
+# Position route stops in a curved path
+route_positions = []
+for i, stop in enumerate(route_stops):
+    # Create a curved path
+    angle = i * (np.pi / (len(route_stops) - 1))
+    x = 10 * np.cos(angle)
+    y = 5 * np.sin(angle) + i * 0.5
+    pos[stop] = (x, y)
+    route_positions.append((x, y))
+
+# Position students around their respective halts
+for student in student_nodes:
+    halt = G.nodes[student]['halt']
+    halt_pos = pos[halt]
+    
+    # Count how many students are already positioned around this halt
+    students_at_halt = [s for s in student_nodes if G.nodes[s]['halt'] == halt]
+    student_index = students_at_halt.index(student)
+    
+    # Arrange students in a circle around the halt
+    angle_offset = 2 * np.pi * student_index / len(students_at_halt)
+    radius = 1.5
+    student_x = halt_pos[0] + radius * np.cos(angle_offset)
+    student_y = halt_pos[1] + radius * np.sin(angle_offset)
+    pos[student] = (student_x, student_y)
+
+# Draw route edges (main bus path)
+route_edges = [(u, v) for u, v in G.edges() if G.edges[u, v]['edge_type'] == 'route']
+nx.draw_networkx_edges(G, pos, edgelist=route_edges, edge_color='red', width=4, alpha=0.8)
+
+# Draw student-to-halt edges
+student_edges = [(u, v) for u, v in G.edges() if G.edges[u, v]['edge_type'] == 'student_to_halt']
+nx.draw_networkx_edges(G, pos, edgelist=student_edges, edge_color='lightblue', width=1, alpha=0.5)
+
+# Draw route stop nodes
+route_node_sizes = [500 + halt_counts.get(node, 0) * 100 for node in route_nodes]
+nx.draw_networkx_nodes(G, pos, nodelist=route_nodes, node_color='orange', 
+                      node_size=route_node_sizes, alpha=0.9)
+
+# Draw student nodes
+nx.draw_networkx_nodes(G, pos, nodelist=student_nodes, node_color='lightblue', 
+                      node_size=100, alpha=0.7)
+
+# Draw labels for route stops only
+route_labels = {node: node.replace('(', '\n(') if len(node) > 15 else node for node in route_nodes}
+nx.draw_networkx_labels(G, pos, labels=route_labels, font_size=8, font_weight='bold')
+
+plt.title("Bus Route 11: BVRITH → GANESH NAGAR (CHINTAL)\nNetworkX Graph Representation", 
+          fontsize=16, fontweight='bold', pad=20)
+
+# Add legend
+legend_elements = [
+    plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='orange', markersize=15, 
+               label='Bus Stops (size = student count)'),
+    plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='lightblue', markersize=8, 
+               label='Students'),
+    plt.Line2D([0], [0], color='red', linewidth=4, label='Bus Route Path'),
+    plt.Line2D([0], [0], color='lightblue', linewidth=2, label='Student → Stop')
+]
+plt.legend(handles=legend_elements, loc='upper left', bbox_to_anchor=(0.02, 0.98))
+
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+
+# Network properties analysis
+print(f"\n=== NETWORK PROPERTIES ===")
+print(f"Graph density: {nx.density(G):.4f}")
+print(f"Number of connected components: {nx.number_connected_components(G)}")
+print(f"Average degree: {sum(dict(G.degree()).values()) / len(G.nodes()):.2f}")
+
+# Find most central stops (by degree centrality)
+degree_centrality = nx.degree_centrality(G)
+route_centrality = {stop: degree_centrality[stop] for stop in route_stops}
+print(f"\n=== MOST CENTRAL STOPS (by connections) ===")
+for stop, centrality in sorted(route_centrality.items(), key=lambda x: x[1], reverse=True)[:5]:
+    print(f"{stop:<35}: {centrality:.4f}")
+
+# Shortest path from BVRITH to terminus
+path = nx.shortest_path(G, "BVRITH", "GANESH NAGAR (CHINTAL)")
+print(f"\n=== SHORTEST ROUTE PATH ===")
+print(" → ".join(path))
+print(f"Total stops: {len(path)}")

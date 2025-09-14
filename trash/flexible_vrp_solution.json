@@ -1,0 +1,1115 @@
+{
+  "routes": [
+    {
+      "bus_id": "1A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "V V NAGAR ARCH",
+          "students": 17
+        },
+        {
+          "location": "LEVEN PHARMACY(pragathi ngr)",
+          "students": 5
+        },
+        {
+          "location": "BALKAMPET",
+          "students": 5
+        },
+        {
+          "location": "BHEL (LIG)",
+          "students": 3
+        },
+        {
+          "location": "BHEL MIG",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 33,
+      "estimated_time_minutes": 51.0,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "1B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "KALIMANDIR",
+          "students": 2
+        },
+        {
+          "location": "BAHADOORPALLY",
+          "students": 2
+        },
+        {
+          "location": "ANANDBAGH",
+          "students": 1
+        },
+        {
+          "location": "Bharat petrolbunk(pragathi Ngr)",
+          "students": 1
+        },
+        {
+          "location": "KUSHAY GUDA BUS DEPOT",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 7,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "2A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MOTI NAGAR",
+          "students": 12
+        },
+        {
+          "location": "CHIREC",
+          "students": 6
+        },
+        {
+          "location": "KPHB 9 PHASE",
+          "students": 5
+        },
+        {
+          "location": "YASHODA HOSPITALS",
+          "students": 4
+        },
+        {
+          "location": "JEEDIMETLA BUS DEPO",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "2B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "astalakshmi arch",
+          "students": 3
+        },
+        {
+          "location": "BEERAMGUDA",
+          "students": 2
+        },
+        {
+          "location": "Neredmet X Roads",
+          "students": 2
+        },
+        {
+          "location": "MALAYSIAN TOWNSHIP",
+          "students": 1
+        },
+        {
+          "location": "SECRETARIAT",
+          "students": 1
+        },
+        {
+          "location": "MASIDBANDA",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 10,
+      "estimated_time_minutes": 63,
+      "num_pickup_stops": 6
+    },
+    {
+      "bus_id": "3A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "KOMPALLY",
+          "students": 12
+        },
+        {
+          "location": "CALAVARY TEMPLE",
+          "students": 6
+        },
+        {
+          "location": "AS RAO NAGAR",
+          "students": 5
+        },
+        {
+          "location": "Papi Reddy Nagar(Jagathgiri Gutta)",
+          "students": 4
+        },
+        {
+          "location": "Sangeeth( Iskon temple)",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "3B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "KONDAPUR -RTO",
+          "students": 3
+        },
+        {
+          "location": "RADHIKA",
+          "students": 2
+        },
+        {
+          "location": "DARGA",
+          "students": 2
+        },
+        {
+          "location": "PUNJAGUTTA",
+          "students": 1
+        },
+        {
+          "location": "SANATH NAGAR - CHALLA APARTMENTS",
+          "students": 1
+        },
+        {
+          "location": "BORABANDA",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 10,
+      "estimated_time_minutes": 66.15,
+      "num_pickup_stops": 6
+    },
+    {
+      "bus_id": "4A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "LINGAMPALLY(vijetha)",
+          "students": 11
+        },
+        {
+          "location": "ERRAGADDA",
+          "students": 6
+        },
+        {
+          "location": "elephant circle",
+          "students": 5
+        },
+        {
+          "location": "Trends(Beeramguda)",
+          "students": 5
+        },
+        {
+          "location": "YSR STATUE (AYYAPPA SOCIETY)",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "4B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "Tolichowki bus stop",
+          "students": 3
+        },
+        {
+          "location": "Greenland hotel",
+          "students": 2
+        },
+        {
+          "location": "Godavari cuts(Ayyappa society)",
+          "students": 2
+        },
+        {
+          "location": "TIRUMALGIRI",
+          "students": 1
+        },
+        {
+          "location": "SHAPUR VEGETABLE MARKET",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "5A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "GAJULARAMARAM",
+          "students": 10
+        },
+        {
+          "location": "NCL NORTH",
+          "students": 7
+        },
+        {
+          "location": "APHB Colony Arch,IDPL Cross Roads",
+          "students": 5
+        },
+        {
+          "location": "KONDAPUR",
+          "students": 5
+        },
+        {
+          "location": "Musharambagh",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "5B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MOULALI",
+          "students": 3
+        },
+        {
+          "location": "Vani nagar",
+          "students": 2
+        },
+        {
+          "location": "HAL",
+          "students": 2
+        },
+        {
+          "location": "GANDHI NAGAR(IDPL)",
+          "students": 1
+        },
+        {
+          "location": "NIZAMPET X ROAD",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "6A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MOOSAPET SIGNAL",
+          "students": 10
+        },
+        {
+          "location": "MADINAGUDA(Deepthisrinagar)",
+          "students": 7
+        },
+        {
+          "location": "CHINTAL",
+          "students": 5
+        },
+        {
+          "location": "MIYAPUR X ROAD",
+          "students": 5
+        },
+        {
+          "location": "OLD ALWAL",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "6B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "YOUSUF GUDA CHECKPOST",
+          "students": 3
+        },
+        {
+          "location": "MEHADIPATNAM",
+          "students": 2
+        },
+        {
+          "location": "KING KOTI X ROAD",
+          "students": 2
+        },
+        {
+          "location": "Sanjaypuri Colony,JAGADGIRIGUTTA",
+          "students": 1
+        },
+        {
+          "location": "VENKATAPURAM MAIN ROAD",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "7A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "BHASHYAM SCHOOL",
+          "students": 10
+        },
+        {
+          "location": "DILSUKHNAGAR",
+          "students": 7
+        },
+        {
+          "location": "GANGARAM",
+          "students": 5
+        },
+        {
+          "location": "MADINAGUDA (Mythrinagar)",
+          "students": 4
+        },
+        {
+          "location": "ASHOK NAGAR",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 51.0,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "7B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MADINAGUDA",
+          "students": 3
+        },
+        {
+          "location": "cococola",
+          "students": 2
+        },
+        {
+          "location": "Anutex",
+          "students": 2
+        },
+        {
+          "location": "SAGAR \u2018X\u2019 ROAD",
+          "students": 1
+        },
+        {
+          "location": "kakatiya hills",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "8A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "CHANDANAGAR",
+          "students": 9
+        },
+        {
+          "location": "Sangareddy",
+          "students": 8
+        },
+        {
+          "location": "HAFEEZPET",
+          "students": 5
+        },
+        {
+          "location": "SURARAM COLONY MAIN ROAD",
+          "students": 4
+        },
+        {
+          "location": "KRISHNA NAGAR",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "8B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "Y JUNCTION & KUKATPALLY METRO",
+          "students": 3
+        },
+        {
+          "location": "KOTHAGUDA X ROAD",
+          "students": 2
+        },
+        {
+          "location": "REHMATH NAGAR",
+          "students": 2
+        },
+        {
+          "location": "Banjara hills (Road no:12)",
+          "students": 1
+        },
+        {
+          "location": "USHA MULLAPUDI ARCH",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 58.41,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "9A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
+          "students": 9
+        },
+        {
+          "location": "GANESH NAGAR (CHINTAL)",
+          "students": 8
+        },
+        {
+          "location": "L.B.Nagar",
+          "students": 5
+        },
+        {
+          "location": "SANATH NAGAR",
+          "students": 4
+        },
+        {
+          "location": "Vijetha (Beeramguda)",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "9B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "KPHB 6TH PHASE( Telugu Aromas)",
+          "students": 3
+        },
+        {
+          "location": "PRAGATI NAGAR",
+          "students": 2
+        },
+        {
+          "location": "AMEERPET",
+          "students": 2
+        },
+        {
+          "location": "NARAYANAGUDA",
+          "students": 1
+        },
+        {
+          "location": "JNTU",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "10A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "I.G.Statue",
+          "students": 9
+        },
+        {
+          "location": "GODAVARI HOME",
+          "students": 8
+        },
+        {
+          "location": "BOWENPALLY",
+          "students": 5
+        },
+        {
+          "location": "MALKAJGIRI",
+          "students": 4
+        },
+        {
+          "location": "Tarnaka",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 59.05,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "10B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
+          "students": 3
+        },
+        {
+          "location": "PATANCHERU",
+          "students": 2
+        },
+        {
+          "location": "R C PURAM",
+          "students": 2
+        },
+        {
+          "location": "Girinagar(IDPL)",
+          "students": 1
+        },
+        {
+          "location": "3 Monkeys circle (pragathi nagar)",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 65.71000000000001,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "11A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "SANGAREDDY X ROAD",
+          "students": 9
+        },
+        {
+          "location": "KPHB TEMPLE BUSSTOP",
+          "students": 7
+        },
+        {
+          "location": "BEERAMMAGUDA-bus 15",
+          "students": 6
+        },
+        {
+          "location": "BOWENPALLY MARKET",
+          "students": 4
+        },
+        {
+          "location": "St. Anns school",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "11B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "Lingampally (BHEL GATE)",
+          "students": 3
+        },
+        {
+          "location": "Lakdawala",
+          "students": 2
+        },
+        {
+          "location": "Dmart",
+          "students": 2
+        },
+        {
+          "location": "KS Bakers",
+          "students": 1
+        },
+        {
+          "location": "KHAIRATHABAD X ROAD",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 52.96,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "12A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "HUDA PARK",
+          "students": 9
+        },
+        {
+          "location": "SR NAGAR",
+          "students": 7
+        },
+        {
+          "location": "QUTHBULLAPUR X ROAD",
+          "students": 6
+        },
+        {
+          "location": "BACHUPALLY",
+          "students": 4
+        },
+        {
+          "location": "MADINAGUDA (MYHOME)",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "12B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "KUSHAY GUDA \u2013 CHARLLA PALLI \u2018X\u2019 ROAD",
+          "students": 2
+        },
+        {
+          "location": "PJR Statue(Jagathgiri Gutta)",
+          "students": 2
+        },
+        {
+          "location": "BHEL Metro enclave(Beeramguda)",
+          "students": 2
+        },
+        {
+          "location": "HYDERNAGAR",
+          "students": 1
+        },
+        {
+          "location": "KPHB 8th Phase (ANKUR HOSPITAL)",
+          "students": 1
+        },
+        {
+          "location": "BALANAGAR(FEROZGUDA)",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 63,
+      "num_pickup_stops": 6
+    },
+    {
+      "bus_id": "13A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "SUCHITHRA",
+          "students": 9
+        },
+        {
+          "location": "GSM Mall(Madinaguda)",
+          "students": 7
+        },
+        {
+          "location": "RAMANTHAAPUR",
+          "students": 6
+        },
+        {
+          "location": "SHIVAM ROAD",
+          "students": 4
+        },
+        {
+          "location": "HMT Hills",
+          "students": 4
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 30,
+      "estimated_time_minutes": 61.87,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "13B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "JUBLI HILLS CHECK POST",
+          "students": 2
+        },
+        {
+          "location": "Suncity",
+          "students": 2
+        },
+        {
+          "location": "UPPAL depot",
+          "students": 2
+        },
+        {
+          "location": "EENADU COLONY",
+          "students": 1
+        },
+        {
+          "location": "ISNAPUR \u2018X\u2019 ROAD",
+          "students": 1
+        },
+        {
+          "location": "RTC X ROAD",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 9,
+      "estimated_time_minutes": 63,
+      "num_pickup_stops": 6
+    },
+    {
+      "bus_id": "14A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "VASANTH NAGAR BUS STOP",
+          "students": 8
+        },
+        {
+          "location": "agra sweets gajularamaram",
+          "students": 8
+        },
+        {
+          "location": "Forum Mall",
+          "students": 6
+        },
+        {
+          "location": "NAGARAM",
+          "students": 4
+        },
+        {
+          "location": "Ramnagar",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 29,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "14B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "ESI",
+          "students": 3
+        },
+        {
+          "location": "MUTHANGI",
+          "students": 2
+        },
+        {
+          "location": "PRAGATHI NAGAR KAMAN",
+          "students": 2
+        },
+        {
+          "location": "GACHIBOWLI",
+          "students": 1
+        },
+        {
+          "location": "BOLLARAM MAIN ROAD",
+          "students": 1
+        },
+        {
+          "location": "KALYAN NAGAR",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 10,
+      "estimated_time_minutes": 63,
+      "num_pickup_stops": 6
+    },
+    {
+      "bus_id": "15A",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "Rainbow vistas",
+          "students": 8
+        },
+        {
+          "location": "KUKATPALLY",
+          "students": 8
+        },
+        {
+          "location": "Gokul Plots",
+          "students": 5
+        },
+        {
+          "location": "ODF (ending)",
+          "students": 5
+        },
+        {
+          "location": "MIYAPUR",
+          "students": 3
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 29,
+      "estimated_time_minutes": 54,
+      "num_pickup_stops": 5
+    },
+    {
+      "bus_id": "15B",
+      "stops": [
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "location": "MONTESSORI SCHOOL",
+          "students": 3
+        },
+        {
+          "location": "IDPL (NTR statue)",
+          "students": 2
+        },
+        {
+          "location": "DAMMAIGUDA",
+          "students": 2
+        },
+        {
+          "location": "Lodha Apartment",
+          "students": 1
+        },
+        {
+          "location": "JP NAGAR",
+          "students": 1
+        },
+        {
+          "location": "chef bakers(pragathi nagar)",
+          "students": 1
+        },
+        {
+          "location": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_students": 10,
+      "estimated_time_minutes": 63,
+      "num_pickup_stops": 6
+    }
+  ],
+  "summary": {
+    "total_routes": 30,
+    "total_students_served": 588,
+    "total_time_minutes": 1699.1499999999999,
+    "avg_route_time_minutes": 56.63833333333333,
+    "buses_used": 30
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "total_time": 370,
+  "routes": [
+    {
+      "bus_id": 1,
+      "total_students": 50,
+      "total_time": 205,
+      "capacity": "50/52",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0,
+          "cumulative_load": 0
+        },
+        {
+          "stop": "MIYAPUR BUS DEPOT",
+          "students": 0,
+          "cumulative_load": 0
+        },
+        {
+          "stop": "JP NAGAR",
+          "students": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop": "ALLWYN COLONYROAD",
+          "students": 0,
+          "cumulative_load": 1
+        },
+        {
+          "stop": "MADINAGUDA",
+          "students": 3,
+          "cumulative_load": 4
+        },
+        {
+          "stop": "CHANDANAGAR",
+          "students": 9,
+          "cumulative_load": 13
+        },
+        {
+          "stop": "LINGAMPALLY X ROADS",
+          "students": 0,
+          "cumulative_load": 13
+        },
+        {
+          "stop": "JYOTHI THEATRE",
+          "students": 0,
+          "cumulative_load": 13
+        },
+        {
+          "stop": "ASHOK NAGAR",
+          "students": 4,
+          "cumulative_load": 17
+        },
+        {
+          "stop": "BEERAMGUDA",
+          "students": 2,
+          "cumulative_load": 19
+        },
+        {
+          "stop": "R C PURAM",
+          "students": 2,
+          "cumulative_load": 21
+        },
+        {
+          "stop": "MUTHANGI",
+          "students": 2,
+          "cumulative_load": 23
+        },
+        {
+          "stop": "PATANCHERU",
+          "students": 2,
+          "cumulative_load": 25
+        },
+        {
+          "stop": "ISNAPUR  ROAD",
+          "students": 0,
+          "cumulative_load": 25
+        },
+        {
+          "stop": "ISNAPUR",
+          "students": 0,
+          "cumulative_load": 25
+        },
+        {
+          "stop": "SANGAREDDY X ROAD",
+          "students": 9,
+          "cumulative_load": 34
+        },
+        {
+          "stop": "Sangareddy",
+          "students": 8,
+          "cumulative_load": 42
+        },
+        {
+          "stop": "NIZAMPET X ROAD",
+          "students": 1,
+          "cumulative_load": 43
+        },
+        {
+          "stop": "HYDERNAGAR",
+          "students": 1,
+          "cumulative_load": 44
+        },
+        {
+          "stop": "CALAVARY TEMPLE",
+          "students": 6,
+          "cumulative_load": 50
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0,
+          "cumulative_load": 50
+        }
+      ]
+    },
+    {
+      "bus_id": 2,
+      "total_students": 44,
+      "total_time": 165,
+      "capacity": "44/49",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0,
+          "cumulative_load": 0
+        },
+        {
+          "stop": "BHASHYAM SCHOOL",
+          "students": 10,
+          "cumulative_load": 10
+        },
+        {
+          "stop": "MIYAPUR X ROAD",
+          "students": 5,
+          "cumulative_load": 15
+        },
+        {
+          "stop": "MIYAPUR",
+          "students": 3,
+          "cumulative_load": 18
+        },
+        {
+          "stop": "ALLWYN COLONY X  ROAD",
+          "students": 0,
+          "cumulative_load": 18
+        },
+        {
+          "stop": "KONDAPUR -RTO",
+          "students": 3,
+          "cumulative_load": 21
+        },
+        {
+          "stop": "HAFEEZPET",
+          "students": 5,
+          "cumulative_load": 26
+        },
+        {
+          "stop": "KONDAPUR",
+          "students": 5,
+          "cumulative_load": 31
+        },
+        {
+          "stop": "KOTHAGUDA X ROAD",
+          "students": 2,
+          "cumulative_load": 33
+        },
+        {
+          "stop": "CHIREC",
+          "students": 6,
+          "cumulative_load": 39
+        },
+        {
+          "stop": "GACHIBOWLI",
+          "students": 1,
+          "cumulative_load": 40
+        },
+        {
+          "stop": "KALIMANDIR",
+          "students": 2,
+          "cumulative_load": 42
+        },
+        {
+          "stop": "Suncity",
+          "students": 2,
+          "cumulative_load": 44
+        },
+        {
+          "stop": "LANGAR HOUSE",
+          "students": 0,
+          "cumulative_load": 44
+        },
+        {
+          "stop": "Upperpally Pillar no 175",
+          "students": 0,
+          "cumulative_load": 44
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0,
+          "cumulative_load": 44
+        }
+      ]
+    }
+  ]
+}

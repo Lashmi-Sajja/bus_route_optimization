@@ -1,0 +1,38 @@
+{
+  "routes": {
+    "route_4": {
+      "stops": [
+        "COLLEGE CAMPUS",
+        "NIZAMPET X ROAD",
+        "JNTU",
+        "RYTHU BAZAR",
+        "Forum Mall",
+        "Gokul Plots",
+        "VASANTH NAGAR",
+        "KPHB 9 PHASE",
+        "KPHB 6TH PHASE",
+        "KPHB 8th Phase (ANKUR HOSPITAL)",
+        "HYDERNAGAR",
+        "MALAYSIAN TOWNSHIP",
+        "USAV RESTAURENT",
+        "KAVURI HILLS",
+        "KRISHNA NAGAR",
+        "YSR STATUE (AYYAPPA SOCIETY)",
+        "MADHAPUR",
+        "HITECHCITY",
+        "BIODIVERSITY",
+        "Tolichowki",
+        "Attapur pillar 67",
+        "DARGA (Sunshine hospitals)",
+        "Attapur Pillar 143",
+        "DARGA",
+        "Attapur pillar 117",
+        "NARSINGI",
+        "LANGAR HOUSE"
+      ]
+    }
+  },
+  "summary": {
+    "total_stops_route_4": 27
+  }
+}

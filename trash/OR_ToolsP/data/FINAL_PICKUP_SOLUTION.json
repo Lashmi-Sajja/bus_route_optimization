@@ -1,0 +1,279 @@
+{
+  "optimization_type": "FINAL_PICKUP_SOLUTION",
+  "description": "Pickup routes using main time_matrix.json with real travel times",
+  "total_students": 97,
+  "routes": [
+    {
+      "bus_id": 1,
+      "route_name": "Route 1",
+      "total_students": 52,
+      "total_time": 209.8,
+      "start_point": "Upperpally Pillar no 175",
+      "end_point": "COLLEGE CAMPUS",
+      "sequence": [
+        {
+          "stop": "Upperpally Pillar no 175",
+          "students_picked": 0,
+          "students_onboard": 0,
+          "cumulative_time": 0,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "LANGAR HOUSE",
+          "students_picked": 0,
+          "students_onboard": 0,
+          "cumulative_time": 6.3,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "Suncity",
+          "students_picked": 2,
+          "students_onboard": 2,
+          "cumulative_time": 14.6,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "KALIMANDIR",
+          "students_picked": 2,
+          "students_onboard": 4,
+          "cumulative_time": 35.1,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "GACHIBOWLI",
+          "students_picked": 1,
+          "students_onboard": 5,
+          "cumulative_time": 69.2,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "CHIREC",
+          "students_picked": 6,
+          "students_onboard": 11,
+          "cumulative_time": 75.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "KOTHAGUDA X ROAD",
+          "students_picked": 2,
+          "students_onboard": 13,
+          "cumulative_time": 82.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "KONDAPUR",
+          "students_picked": 5,
+          "students_onboard": 18,
+          "cumulative_time": 85.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "HAFEEZPET",
+          "students_picked": 5,
+          "students_onboard": 23,
+          "cumulative_time": 96.1,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "KONDAPUR -RTO",
+          "students_picked": 3,
+          "students_onboard": 26,
+          "cumulative_time": 106.2,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "ALLWYN COLONY X  ROAD",
+          "students_picked": 0,
+          "students_onboard": 26,
+          "cumulative_time": 116.8,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "MIYAPUR",
+          "students_picked": 3,
+          "students_onboard": 29,
+          "cumulative_time": 119.7,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "MIYAPUR X ROAD",
+          "students_picked": 5,
+          "students_onboard": 34,
+          "cumulative_time": 124.7,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "CALAVARY TEMPLE",
+          "students_picked": 6,
+          "students_onboard": 40,
+          "cumulative_time": 157.4,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "HYDERNAGAR",
+          "students_picked": 1,
+          "students_onboard": 41,
+          "cumulative_time": 187.1,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "NIZAMPET X ROAD",
+          "students_picked": 1,
+          "students_onboard": 42,
+          "cumulative_time": 191.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "BHASHYAM SCHOOL",
+          "students_picked": 10,
+          "students_onboard": 52,
+          "cumulative_time": 198.1,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students_picked": 0,
+          "students_onboard": 52,
+          "cumulative_time": 209.8,
+          "action": "ARRIVE"
+        }
+      ]
+    },
+    {
+      "bus_id": 2,
+      "route_name": "Route 2",
+      "total_students": 45,
+      "total_time": 299.7,
+      "start_point": "Sangareddy",
+      "end_point": "COLLEGE CAMPUS",
+      "sequence": [
+        {
+          "stop": "Sangareddy",
+          "students_picked": 8,
+          "students_onboard": 8,
+          "cumulative_time": 0,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "SANGAREDDY X ROAD",
+          "students_picked": 9,
+          "students_onboard": 17,
+          "cumulative_time": 0.2,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "ISNAPUR",
+          "students_picked": 0,
+          "students_onboard": 17,
+          "cumulative_time": 36.1,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "ISNAPUR  ROAD",
+          "students_picked": 0,
+          "students_onboard": 17,
+          "cumulative_time": 43.6,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "PATANCHERU",
+          "students_picked": 2,
+          "students_onboard": 19,
+          "cumulative_time": 59.8,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "MUTHANGI",
+          "students_picked": 2,
+          "students_onboard": 21,
+          "cumulative_time": 70.0,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "R C PURAM",
+          "students_picked": 2,
+          "students_onboard": 23,
+          "cumulative_time": 97.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "BEERAMGUDA",
+          "students_picked": 2,
+          "students_onboard": 25,
+          "cumulative_time": 101.4,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "ASHOK NAGAR",
+          "students_picked": 4,
+          "students_onboard": 29,
+          "cumulative_time": 154.5,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "JYOTHI THEATRE",
+          "students_picked": 0,
+          "students_onboard": 29,
+          "cumulative_time": 205.8,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "LINGAMPALLY X ROADS",
+          "students_picked": 0,
+          "students_onboard": 29,
+          "cumulative_time": 211.2,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "CHANDANAGAR",
+          "students_picked": 9,
+          "students_onboard": 38,
+          "cumulative_time": 214.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "MADINAGUDA",
+          "students_picked": 3,
+          "students_onboard": 41,
+          "cumulative_time": 219.9,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "ALLWYN COLONYROAD",
+          "students_picked": 0,
+          "students_onboard": 41,
+          "cumulative_time": 242.8,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "MIYAPUR",
+          "students_picked": 3,
+          "students_onboard": 44,
+          "cumulative_time": 258.1,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "JP NAGAR",
+          "students_picked": 1,
+          "students_onboard": 45,
+          "cumulative_time": 272.6,
+          "action": "PICKUP"
+        },
+        {
+          "stop": "MIYAPUR BUS DEPOT",
+          "students_picked": 0,
+          "students_onboard": 45,
+          "cumulative_time": 288.2,
+          "action": "PASS_THROUGH"
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students_picked": 0,
+          "students_onboard": 45,
+          "cumulative_time": 299.7,
+          "action": "ARRIVE"
+        }
+      ]
+    }
+  ]
+}

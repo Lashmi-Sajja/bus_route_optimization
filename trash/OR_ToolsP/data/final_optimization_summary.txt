@@ -1,0 +1,16 @@
+FINAL PICKUP ROUTE OPTIMIZATION
+===============================
+Bus 1: BHASHYAM SCHOOL → COLLEGE CAMPUS
+       52 students in 488 minutes
+
+Bus 2: JP NAGAR → COLLEGE CAMPUS
+       45 students in 320 minutes
+
+TOTAL COVERAGE: 97 students
+MAX ROUTE TIME: 488 minutes
+
+OPTIMIZATION BENEFITS:
+✓ Efficient pickup sequence (farthest to nearest)
+✓ All students delivered to college
+✓ Optimized travel times
+✓ Clear route planning for drivers
