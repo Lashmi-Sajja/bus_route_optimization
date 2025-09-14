@@ -1,47 +1,55 @@
 # Bus Route Optimization Implementation Plan
 
-## URGENT: Same-Day Team Division (4 Members)
+## URGENT: Same-Day Team Division (5 Members)
 
-### Member 1: Data Processing (2 hours)
+### Member 1: Data Extraction (1.5 hours)
 **Tasks:**
-- Extract Routes 1 & 2 data from `route_stops_with_students.csv`
-- Count students per stop from `student_data.csv`
-- Create simple time matrix from `filtered_edge_costs.csv`
-- Output: `routes_1_2_data.json`
+- Extract Routes 1 & 2 from `route_stops_with_students.csv`
+- Parse student counts from `student_data.csv`
+- Create stop coordinates mapping
+- Output: `route_data.json`
 
-### Member 2: OR-Tools Basic Solver (3 hours)
+### Member 2: Time Matrix Builder (1.5 hours)
 **Tasks:**
-- Simple VRP setup for 2 buses, Routes 1 & 2
-- Capacity constraint: 35 students (Bus 1), 33 students (Bus 2)
-- Basic depot constraint (COLLEGE CAMPUS start/end)
-- Output: `optimized_routes.json`
+- Process `filtered_edge_costs.csv`
+- Build distance/time matrix for Routes 1 & 2 stops
+- Handle missing connections
+- Output: `time_matrix.json`
 
-### Member 3: Metro Visualization (2 hours)
+### Member 3: OR-Tools Solver (2.5 hours)
 **Tasks:**
-- Create simple HTML route map
+- VRP setup for 2 buses (Routes 1 & 2)
+- Capacity: Bus 1 (35 students), Bus 2 (33 students)
+- Depot constraint (COLLEGE CAMPUS)
+- Output: `optimized_solution.json`
+
+### Member 4: Metro Visualization (2 hours)
+**Tasks:**
+- HTML metro-style map
 - Blue line (Route 1), Red line (Route 2)
-- Mark common stops: MIYAPUR, MIYAPUR ALLWYN COLONY
-- Output: `metro_map.html`
+- Mark shared stops and student counts
+- Output: `metro_routes.html`
 
-### Member 4: Results & Report (1 hour)
+### Member 5: Integration & Reporting (1 hour)
 **Tasks:**
-- Parse OR-Tools output
-- Generate text summary
-- Create final presentation format
-- Output: `final_summary.txt`
+- Combine all outputs
+- Generate final summary report
+- Create presentation format
+- Output: `final_report.md`
 
-## TODAY'S TIMELINE
+## TODAY'S PARALLEL TIMELINE
 
-**10:00 AM - 12:00 PM**: Members 1 & 3 work (data + visualization)
-**12:00 PM - 3:00 PM**: Member 2 works (OR-Tools solver)
-**3:00 PM - 4:00 PM**: Member 4 integrates results
-**4:00 PM - 5:00 PM**: Team review and final output
+**10:00 AM - 11:30 AM**: Members 1 & 2 (data processing)
+**10:00 AM - 12:00 PM**: Member 4 (visualization design)
+**11:30 AM - 2:00 PM**: Member 3 (OR-Tools implementation)
+**2:00 PM - 3:00 PM**: Member 5 (integration)
+**3:00 PM - 4:00 PM**: All members (testing & validation)
 
-## Minimal Deliverables for Today
-1. Working 2-bus solution for Routes 1 & 2
-2. Basic metro-style visualization
-3. Text summary with student assignments
-4. Proof of concept demonstration
+## Deliverables by 4:00 PM
+1. Optimized 2-bus routes (Routes 1 & 2)
+2. Metro-style interactive map
+3. Complete student assignments
+4. Performance metrics report
 
 ## Project Overview
 Transform the existing 15-bus route system into an optimized 2-bus solution using OR-Tools, with London Underground/Hyderabad Metro style visualization.
