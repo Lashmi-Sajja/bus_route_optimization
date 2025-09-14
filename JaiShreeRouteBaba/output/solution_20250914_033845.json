@@ -1,0 +1,1220 @@
+{
+  "metadata": {
+    "timestamp": "2025-09-14T03:38:45.487985",
+    "total_buses_used": 15,
+    "total_distance_km": 629688
+  },
+  "routes": [
+    {
+      "bus_id": 0,
+      "total_distance_km": 117325,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 24,
+          "name": "BOLLARAM",
+          "demand": 1,
+          "latitude": 17.5552,
+          "longitude": 78.4079
+        },
+        {
+          "id": 15,
+          "name": "BAHADOORPALLY",
+          "demand": 2,
+          "latitude": 17.5917,
+          "longitude": 78.4247
+        },
+        {
+          "id": 14,
+          "name": "BACHUPALLY",
+          "demand": 12,
+          "latitude": 17.5543,
+          "longitude": 78.3635
+        },
+        {
+          "id": 128,
+          "name": "R C PURAM",
+          "demand": 4,
+          "latitude": 17.5311,
+          "longitude": 78.3074
+        },
+        {
+          "id": 65,
+          "name": "ISNAPUR",
+          "demand": 1,
+          "latitude": 17.5611,
+          "longitude": 78.2648
+        },
+        {
+          "id": 114,
+          "name": "MUTHANGI",
+          "demand": 4,
+          "latitude": 17.5696,
+          "longitude": 78.262
+        },
+        {
+          "id": 137,
+          "name": "SANGAREDDY X ROAD",
+          "demand": 9,
+          "latitude": 17.6143,
+          "longitude": 78.0812
+        },
+        {
+          "id": 123,
+          "name": "PATANCHERU",
+          "demand": 4,
+          "latitude": 17.5315,
+          "longitude": 78.2645
+        },
+        {
+          "id": 94,
+          "name": "Lakdawala",
+          "demand": 2,
+          "latitude": 17.5002,
+          "longitude": 78.307
+        },
+        {
+          "id": 19,
+          "name": "BHEL MIG",
+          "demand": 3,
+          "latitude": 17.4988,
+          "longitude": 78.3064
+        },
+        {
+          "id": 18,
+          "name": "BHEL (LIG)",
+          "demand": 3,
+          "latitude": 17.4975,
+          "longitude": 78.3076
+        },
+        {
+          "id": 95,
+          "name": "Lingampally (BHEL GATE)",
+          "demand": 3,
+          "latitude": 17.4947,
+          "longitude": 78.321
+        },
+        {
+          "id": 50,
+          "name": "GACHIBOWLI",
+          "demand": 2,
+          "latitude": 17.4401,
+          "longitude": 78.3489
+        }
+      ]
+    },
+    {
+      "bus_id": 1,
+      "total_distance_km": 59432,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 68,
+          "name": "JP NAGAR",
+          "demand": 1,
+          "latitude": 17.5,
+          "longitude": 78.42
+        },
+        {
+          "id": 120,
+          "name": "Nizampet",
+          "demand": 1,
+          "latitude": 17.5271,
+          "longitude": 78.3848
+        },
+        {
+          "id": 118,
+          "name": "NIZAMPET X ROAD",
+          "demand": 5,
+          "latitude": 17.5271,
+          "longitude": 78.3848
+        },
+        {
+          "id": 116,
+          "name": "NCL NORTH",
+          "demand": 7,
+          "latitude": 17.5722,
+          "longitude": 78.3997
+        },
+        {
+          "id": 155,
+          "name": "Vijetha (Beeramguda)",
+          "demand": 4,
+          "latitude": 17.5227,
+          "longitude": 78.317
+        },
+        {
+          "id": 148,
+          "name": "Trends (Beeramguda)",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 134,
+          "name": "Ratnadeep (Beeramguda)",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 33,
+          "name": "Boskin and Robins (Beeramguda)",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 26,
+          "name": "BOSKIN AND ROBINS (BEERAMGUDA)",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 20,
+          "name": "BHEL Metro enclave (Beeramguda)",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 17,
+          "name": "BEERAMGUDA",
+          "demand": 2,
+          "latitude": 17.5208,
+          "longitude": 78.316
+        },
+        {
+          "id": 110,
+          "name": "MONTESSORI SCHOOL",
+          "demand": 3,
+          "latitude": 17.5011,
+          "longitude": 78.3198
+        },
+        {
+          "id": 54,
+          "name": "GODAVARI HOME",
+          "demand": 8,
+          "latitude": 17.4935,
+          "longitude": 78.3262
+        },
+        {
+          "id": 29,
+          "name": "Bajaj Electronics (Chandanagar)",
+          "demand": 9,
+          "latitude": 17.4932,
+          "longitude": 78.3266
+        }
+      ]
+    },
+    {
+      "bus_id": 2,
+      "total_distance_km": 42696,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 109,
+          "name": "MIYAPUR X ROAD",
+          "demand": 5,
+          "latitude": 17.493,
+          "longitude": 78.3694
+        },
+        {
+          "id": 107,
+          "name": "MIYAPUR ALLYWYN X ROAD",
+          "demand": 3,
+          "latitude": 17.4933,
+          "longitude": 78.3635
+        },
+        {
+          "id": 108,
+          "name": "MIYAPUR BUS DEPOT",
+          "demand": 6,
+          "latitude": 17.4933,
+          "longitude": 78.3635
+        },
+        {
+          "id": 106,
+          "name": "MIYAPUR",
+          "demand": 9,
+          "latitude": 17.4933,
+          "longitude": 78.3635
+        },
+        {
+          "id": 99,
+          "name": "MADINAGUDA (MYHOME)",
+          "demand": 8,
+          "latitude": 17.4955,
+          "longitude": 78.3337
+        },
+        {
+          "id": 35,
+          "name": "CHANDANAGAR",
+          "demand": 18,
+          "latitude": 17.4932,
+          "longitude": 78.3266
+        }
+      ]
+    },
+    {
+      "bus_id": 3,
+      "total_distance_km": 47171,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 62,
+          "name": "HYDERNAGAR",
+          "demand": 2,
+          "latitude": 17.5119,
+          "longitude": 78.3944
+        },
+        {
+          "id": 101,
+          "name": "MALAYSIAN TOWNSHIP",
+          "demand": 1,
+          "latitude": 17.4973,
+          "longitude": 78.3577
+        },
+        {
+          "id": 52,
+          "name": "GANGARAM",
+          "demand": 5,
+          "latitude": 17.496,
+          "longitude": 78.332
+        },
+        {
+          "id": 98,
+          "name": "MADINAGUDA (Deepthisrinagar)",
+          "demand": 6,
+          "latitude": 17.4931,
+          "longitude": 78.3332
+        },
+        {
+          "id": 97,
+          "name": "MADINAGUDA",
+          "demand": 6,
+          "latitude": 17.4931,
+          "longitude": 78.3332
+        },
+        {
+          "id": 100,
+          "name": "MADINAGUDA (Mythrinagar)",
+          "demand": 8,
+          "latitude": 17.4922,
+          "longitude": 78.3355
+        },
+        {
+          "id": 104,
+          "name": "MASIDBANDA",
+          "demand": 1,
+          "latitude": 17.4744,
+          "longitude": 78.3651
+        },
+        {
+          "id": 79,
+          "name": "KOTHAGUDA X ROAD",
+          "demand": 4,
+          "latitude": 17.4695,
+          "longitude": 78.373
+        },
+        {
+          "id": 37,
+          "name": "CHIREC",
+          "demand": 12,
+          "latitude": 17.4634,
+          "longitude": 78.3591
+        },
+        {
+          "id": 78,
+          "name": "KONDAPUR -RTO",
+          "demand": 3,
+          "latitude": 17.4573,
+          "longitude": 78.3672
+        },
+        {
+          "id": 88,
+          "name": "Kakatiya hills",
+          "demand": 1,
+          "latitude": 17.4487,
+          "longitude": 78.3792
+        }
+      ]
+    },
+    {
+      "bus_id": 4,
+      "total_distance_km": 34224,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 82,
+          "name": "KPHB 8th Phase (ANKUR HOSPITAL)",
+          "demand": 1,
+          "latitude": 17.5022,
+          "longitude": 78.3964
+        },
+        {
+          "id": 83,
+          "name": "KPHB 9 PHASE",
+          "demand": 5,
+          "latitude": 17.5047,
+          "longitude": 78.3936
+        },
+        {
+          "id": 22,
+          "name": "BHASHYAM SCHOOL",
+          "demand": 20,
+          "latitude": 17.5059,
+          "longitude": 78.3952
+        },
+        {
+          "id": 121,
+          "name": "ODF (ending)",
+          "demand": 5,
+          "latitude": 17.51,
+          "longitude": 78.399
+        },
+        {
+          "id": 61,
+          "name": "HUDA Park",
+          "demand": 9,
+          "latitude": 17.5034,
+          "longitude": 78.401
+        },
+        {
+          "id": 152,
+          "name": "VASANTH NAGAR",
+          "demand": 8,
+          "latitude": 17.5001,
+          "longitude": 78.4065
+        },
+        {
+          "id": 4,
+          "name": "AMEERPET",
+          "demand": 2,
+          "latitude": 17.4375,
+          "longitude": 78.4483
+        }
+      ]
+    },
+    {
+      "bus_id": 5,
+      "total_distance_km": 39218,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 127,
+          "name": "QUTHBULLAPUR X ROAD",
+          "demand": 12,
+          "latitude": 17.5172,
+          "longitude": 78.4518
+        },
+        {
+          "id": 51,
+          "name": "GAJULARAMARAM",
+          "demand": 10,
+          "latitude": 17.5228,
+          "longitude": 78.4345
+        },
+        {
+          "id": 7,
+          "name": "Agra sweets Gajularamaram",
+          "demand": 18,
+          "latitude": 17.5235,
+          "longitude": 78.4317
+        },
+        {
+          "id": 124,
+          "name": "PRAGATHI NAGAR KAMAN",
+          "demand": 2,
+          "latitude": 17.5202,
+          "longitude": 78.3955
+        },
+        {
+          "id": 1,
+          "name": "3 Monkeys circle (Pragathi Nagar)",
+          "demand": 1,
+          "latitude": 17.5189,
+          "longitude": 78.3964
+        },
+        {
+          "id": 125,
+          "name": "PRAGATI NAGAR",
+          "demand": 2,
+          "latitude": 17.5184,
+          "longitude": 78.3979
+        },
+        {
+          "id": 48,
+          "name": "Elephant circle",
+          "demand": 5,
+          "latitude": 17.5172,
+          "longitude": 78.3975
+        }
+      ]
+    },
+    {
+      "bus_id": 6,
+      "total_distance_km": 33214,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 126,
+          "name": "PUNJAGUTTA",
+          "demand": 1,
+          "latitude": 17.4239,
+          "longitude": 78.4524
+        },
+        {
+          "id": 55,
+          "name": "Gokul Plots",
+          "demand": 5,
+          "latitude": 17.4924,
+          "longitude": 78.3909
+        },
+        {
+          "id": 67,
+          "name": "JNTU",
+          "demand": 6,
+          "latitude": 17.4933,
+          "longitude": 78.3915
+        },
+        {
+          "id": 60,
+          "name": "HMT Hills",
+          "demand": 4,
+          "latitude": 17.5016,
+          "longitude": 78.3907
+        },
+        {
+          "id": 56,
+          "name": "Greenland hotel",
+          "demand": 2,
+          "latitude": 17.493,
+          "longitude": 78.3986
+        },
+        {
+          "id": 86,
+          "name": "KUKATPALLY",
+          "demand": 32,
+          "latitude": 17.4922,
+          "longitude": 78.3996
+        }
+      ]
+    },
+    {
+      "bus_id": 7,
+      "total_distance_km": 42524,
+      "total_demand": 50,
+      "stops": [
+        {
+          "id": 132,
+          "name": "RTC X ROAD",
+          "demand": 1,
+          "latitude": 17.4064,
+          "longitude": 78.4906
+        },
+        {
+          "id": 154,
+          "name": "Vani nagar",
+          "demand": 2,
+          "latitude": 17.4762,
+          "longitude": 78.5284
+        },
+        {
+          "id": 122,
+          "name": "OLD ALWAL",
+          "demand": 3,
+          "latitude": 17.5097,
+          "longitude": 78.5132
+        },
+        {
+          "id": 153,
+          "name": "VENKATAPURAM",
+          "demand": 1,
+          "latitude": 17.5186,
+          "longitude": 78.5178
+        },
+        {
+          "id": 75,
+          "name": "KOMPALLY",
+          "demand": 12,
+          "latitude": 17.5377,
+          "longitude": 78.4912
+        },
+        {
+          "id": 142,
+          "name": "SUCHITHRA",
+          "demand": 18,
+          "latitude": 17.5258,
+          "longitude": 78.4783
+        },
+        {
+          "id": 143,
+          "name": "SURARAM COLONY",
+          "demand": 4,
+          "latitude": 17.528,
+          "longitude": 78.4568
+        },
+        {
+          "id": 138,
+          "name": "SHAPUR",
+          "demand": 1,
+          "latitude": 17.5292,
+          "longitude": 78.4481
+        },
+        {
+          "id": 150,
+          "name": "USHA MULLAPUDI ARCH",
+          "demand": 2,
+          "latitude": 17.5159,
+          "longitude": 78.4505
+        },
+        {
+          "id": 66,
+          "name": "JEEDIMETLA",
+          "demand": 6,
+          "latitude": 17.5176,
+          "longitude": 78.4602
+        }
+      ]
+    },
+    {
+      "bus_id": 8,
+      "total_distance_km": 26132,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 151,
+          "name": "V V NAGAR",
+          "demand": 34,
+          "latitude": 17.4789,
+          "longitude": 78.4508
+        },
+        {
+          "id": 36,
+          "name": "CHINTAL",
+          "demand": 5,
+          "latitude": 17.4909,
+          "longitude": 78.4488
+        },
+        {
+          "id": 53,
+          "name": "GANESH NAGAR (CHINTAL)",
+          "demand": 8,
+          "latitude": 17.4965,
+          "longitude": 78.452
+        },
+        {
+          "id": 64,
+          "name": "IDPL (NTR statue)",
+          "demand": 2,
+          "latitude": 17.4873,
+          "longitude": 78.4527
+        }
+      ]
+    },
+    {
+      "bus_id": 9,
+      "total_distance_km": 31004,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 157,
+          "name": "YOUSUF GUDA CHECKPOST",
+          "demand": 3,
+          "latitude": 17.4359,
+          "longitude": 78.4296
+        },
+        {
+          "id": 25,
+          "name": "BORABANDA",
+          "demand": 1,
+          "latitude": 17.4582,
+          "longitude": 78.4201
+        },
+        {
+          "id": 156,
+          "name": "Y JUNCTION & KUKATPALLY METRO",
+          "demand": 3,
+          "latitude": 17.4937,
+          "longitude": 78.3994
+        },
+        {
+          "id": 81,
+          "name": "KPHB 6TH PHASE",
+          "demand": 3,
+          "latitude": 17.4944,
+          "longitude": 78.3998
+        },
+        {
+          "id": 84,
+          "name": "KPHB TEMPLE BUSSTOP",
+          "demand": 7,
+          "latitude": 17.4948,
+          "longitude": 78.4025
+        },
+        {
+          "id": 40,
+          "name": "Cococola",
+          "demand": 2,
+          "latitude": 17.493,
+          "longitude": 78.4032
+        },
+        {
+          "id": 111,
+          "name": "MOOSAPET SIGNAL",
+          "demand": 30,
+          "latitude": 17.4635,
+          "longitude": 78.4232
+        }
+      ]
+    },
+    {
+      "bus_id": 10,
+      "total_distance_km": 37286,
+      "total_demand": 47,
+      "stops": [
+        {
+          "id": 144,
+          "name": "Suncity",
+          "demand": 2,
+          "latitude": 17.3533,
+          "longitude": 78.4014
+        },
+        {
+          "id": 44,
+          "name": "DARGA (Sunshine hospitals)",
+          "demand": 2,
+          "latitude": 17.4202,
+          "longitude": 78.3847
+        },
+        {
+          "id": 43,
+          "name": "DARGA",
+          "demand": 4,
+          "latitude": 17.4202,
+          "longitude": 78.3847
+        },
+        {
+          "id": 49,
+          "name": "Forum Mall",
+          "demand": 6,
+          "latitude": 17.4468,
+          "longitude": 78.3774
+        },
+        {
+          "id": 76,
+          "name": "KONDAPUR",
+          "demand": 10,
+          "latitude": 17.4584,
+          "longitude": 78.3729
+        },
+        {
+          "id": 77,
+          "name": "KONDAPUR - RTO",
+          "demand": 5,
+          "latitude": 17.4584,
+          "longitude": 78.3729
+        },
+        {
+          "id": 158,
+          "name": "YSR STATUE (AYYAPPA SOCIETY)",
+          "demand": 3,
+          "latitude": 17.4507,
+          "longitude": 78.3815
+        },
+        {
+          "id": 136,
+          "name": "SANATH NAGAR \u2013 CHALLA APARTMENTS",
+          "demand": 6,
+          "latitude": 17.4496,
+          "longitude": 78.3811
+        },
+        {
+          "id": 57,
+          "name": "HAL",
+          "demand": 2,
+          "latitude": 17.4496,
+          "longitude": 78.3811
+        },
+        {
+          "id": 147,
+          "name": "Tolichowki",
+          "demand": 3,
+          "latitude": 17.3987,
+          "longitude": 78.4239
+        },
+        {
+          "id": 105,
+          "name": "MEHADIPATNAM",
+          "demand": 2,
+          "latitude": 17.395,
+          "longitude": 78.4401
+        },
+        {
+          "id": 70,
+          "name": "KALIMANDIR",
+          "demand": 2,
+          "latitude": 17.3902,
+          "longitude": 78.4721
+        }
+      ]
+    },
+    {
+      "bus_id": 11,
+      "total_distance_km": 24182,
+      "total_demand": 41,
+      "stops": [
+        {
+          "id": 140,
+          "name": "SR NAGAR",
+          "demand": 7,
+          "latitude": 17.4429,
+          "longitude": 78.4489
+        },
+        {
+          "id": 16,
+          "name": "BALKAMPET",
+          "demand": 5,
+          "latitude": 17.4464,
+          "longitude": 78.4447
+        },
+        {
+          "id": 135,
+          "name": "SANATH NAGAR",
+          "demand": 4,
+          "latitude": 17.4566,
+          "longitude": 78.4455
+        },
+        {
+          "id": 112,
+          "name": "MOTI NAGAR",
+          "demand": 12,
+          "latitude": 17.4569,
+          "longitude": 78.4208
+        },
+        {
+          "id": 131,
+          "name": "REHMATH NAGAR",
+          "demand": 2,
+          "latitude": 17.4312,
+          "longitude": 78.4143
+        },
+        {
+          "id": 69,
+          "name": "JUBLI HILLS CHECK POST",
+          "demand": 2,
+          "latitude": 17.4235,
+          "longitude": 78.4205
+        },
+        {
+          "id": 31,
+          "name": "Banjara hills (Road no:12)",
+          "demand": 1,
+          "latitude": 17.414,
+          "longitude": 78.4344
+        },
+        {
+          "id": 85,
+          "name": "KRISHNA NAGAR",
+          "demand": 8,
+          "latitude": 17.4137,
+          "longitude": 78.435
+        }
+      ]
+    },
+    {
+      "bus_id": 12,
+      "total_distance_km": 17627,
+      "total_demand": 36,
+      "stops": [
+        {
+          "id": 73,
+          "name": "KHAIRATHABAD X ROAD",
+          "demand": 3,
+          "latitude": 17.4124,
+          "longitude": 78.46
+        },
+        {
+          "id": 47,
+          "name": "ESI",
+          "demand": 9,
+          "latitude": 17.4434,
+          "longitude": 78.4369
+        },
+        {
+          "id": 46,
+          "name": "ERRAGADDA",
+          "demand": 24,
+          "latitude": 17.4477,
+          "longitude": 78.4367
+        }
+      ]
+    },
+    {
+      "bus_id": 13,
+      "total_distance_km": 25628,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 117,
+          "name": "NEREDMET OLD POLICE STN",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 103,
+          "name": "MANIKONDA",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 96,
+          "name": "MADHAPUR",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 93,
+          "name": "LINGAMPALLY X ROADS",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 92,
+          "name": "LINGAMPALLY (vijetha)",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 91,
+          "name": "LIBERTY",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 89,
+          "name": "Krupa complex",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 80,
+          "name": "KOTHAPET X ROAD",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 59,
+          "name": "HITECHCITY",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 58,
+          "name": "HCU DEPOT",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 45,
+          "name": "DEVENDRA NAGAR",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 39,
+          "name": "Chef Bakers (Pragathi Nagar)",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 38,
+          "name": "CHITTARAMMA TEMPLE",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 32,
+          "name": "Bharat petrol bunk (Pragathi Ngr)",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 30,
+          "name": "Balanagar (Ferozguda)",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 23,
+          "name": "BIODIVERSITY",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 21,
+          "name": "BHARATH NAGAR",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 13,
+          "name": "Attapur pillar 67",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 12,
+          "name": "Attapur pillar 117",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 11,
+          "name": "Attapur Pillar 143",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 10,
+          "name": "Astalaxmi arch",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 8,
+          "name": "Allwyn colony Phase 1 (JAGATHGIRI GUTTA)",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 5,
+          "name": "ANANDBHAG",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 3,
+          "name": "ALLWYN COLONY X ROAD",
+          "demand": 0,
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        {
+          "id": 74,
+          "name": "KING KOTI X ROAD",
+          "demand": 2,
+          "latitude": 17.4004,
+          "longitude": 78.4878
+        },
+        {
+          "id": 63,
+          "name": "I.G.Statue",
+          "demand": 9,
+          "latitude": 17.4007,
+          "longitude": 78.4866
+        },
+        {
+          "id": 6,
+          "name": "ASHOK NAGAR",
+          "demand": 4,
+          "latitude": 17.406,
+          "longitude": 78.4863
+        },
+        {
+          "id": 34,
+          "name": "CALAVARY TEMPLE",
+          "demand": 6,
+          "latitude": 17.4439,
+          "longitude": 78.487
+        },
+        {
+          "id": 27,
+          "name": "BOWENPALLY",
+          "demand": 10,
+          "latitude": 17.4737,
+          "longitude": 78.4781
+        },
+        {
+          "id": 28,
+          "name": "BOWENPALLY MARKET",
+          "demand": 4,
+          "latitude": 17.4756,
+          "longitude": 78.4822
+        },
+        {
+          "id": 145,
+          "name": "TIRUMALGIRI",
+          "demand": 2,
+          "latitude": 17.4773,
+          "longitude": 78.51
+        },
+        {
+          "id": 71,
+          "name": "KALYAN NAGAR",
+          "demand": 1,
+          "latitude": 17.4469,
+          "longitude": 78.4967
+        },
+        {
+          "id": 72,
+          "name": "KALYAN NAGAR ROAD",
+          "demand": 1,
+          "latitude": 17.4469,
+          "longitude": 78.4967
+        },
+        {
+          "id": 139,
+          "name": "SHIVAM ROAD",
+          "demand": 4,
+          "latitude": 17.4071,
+          "longitude": 78.511
+        },
+        {
+          "id": 133,
+          "name": "Ramnagar",
+          "demand": 3,
+          "latitude": 17.4067,
+          "longitude": 78.5045
+        },
+        {
+          "id": 141,
+          "name": "SRIRAMNAGAR HOSPITAL",
+          "demand": 3,
+          "latitude": 17.4067,
+          "longitude": 78.5045
+        }
+      ]
+    },
+    {
+      "bus_id": 14,
+      "total_distance_km": 52025,
+      "total_demand": 49,
+      "stops": [
+        {
+          "id": 115,
+          "name": "Musharambagh",
+          "demand": 3,
+          "latitude": 17.3846,
+          "longitude": 78.5134
+        },
+        {
+          "id": 41,
+          "name": "DILSUKHNAGAR",
+          "demand": 7,
+          "latitude": 17.3685,
+          "longitude": 78.5247
+        },
+        {
+          "id": 90,
+          "name": "L.B.Nagar",
+          "demand": 5,
+          "latitude": 17.355,
+          "longitude": 78.5521
+        },
+        {
+          "id": 130,
+          "name": "RAMANTHAAPUR",
+          "demand": 6,
+          "latitude": 17.4014,
+          "longitude": 78.545
+        },
+        {
+          "id": 149,
+          "name": "UPPAL depot",
+          "demand": 2,
+          "latitude": 17.4039,
+          "longitude": 78.5597
+        },
+        {
+          "id": 113,
+          "name": "MOULALI",
+          "demand": 3,
+          "latitude": 17.456,
+          "longitude": 78.5646
+        },
+        {
+          "id": 42,
+          "name": "DAMMAIGUDA",
+          "demand": 2,
+          "latitude": 17.5283,
+          "longitude": 78.61
+        },
+        {
+          "id": 87,
+          "name": "KUSHAY GUDA BUS DEPOT",
+          "demand": 2,
+          "latitude": 17.4849,
+          "longitude": 78.5618
+        },
+        {
+          "id": 2,
+          "name": "AS RAO NAGAR",
+          "demand": 5,
+          "latitude": 17.4792,
+          "longitude": 78.5596
+        },
+        {
+          "id": 119,
+          "name": "Neredmet X Roads",
+          "demand": 2,
+          "latitude": 17.4656,
+          "longitude": 78.5551
+        },
+        {
+          "id": 129,
+          "name": "RADHIKA",
+          "demand": 2,
+          "latitude": 17.4648,
+          "longitude": 78.5453
+        },
+        {
+          "id": 102,
+          "name": "MALKAJGIRI",
+          "demand": 4,
+          "latitude": 17.4562,
+          "longitude": 78.537
+        },
+        {
+          "id": 146,
+          "name": "Tarnaka",
+          "demand": 4,
+          "latitude": 17.4295,
+          "longitude": 78.5323
+        },
+        {
+          "id": 9,
+          "name": "Anutex",
+          "demand": 2,
+          "latitude": 17.423,
+          "longitude": 78.5154
+        }
+      ]
+    }
+  ]
+}

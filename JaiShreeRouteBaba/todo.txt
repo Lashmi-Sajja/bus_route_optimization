@@ -1,0 +1,37 @@
+ Of course. Here is a prioritized TODO list to address potential errors and improve the codebase:
+
+  High Priority: Bug Fixes & Robustness
+
+   * [x] Fix Brittle Imports: The use of sys.path.append() in ortools_solver.py and data_loader.py is fragile and
+     should be replaced. The project should be structured as a proper Python package to allow for relative imports
+      (e.g., from ..models.models import Stop).
+   * [x] Add File Loading Error Handling: The DataLoader will crash with an unhandled FileNotFoundError if the
+     foundation data files are missing. Add try...except blocks to provide a user-friendly error message.
+   * [x] Improve Solver Failure Diagnosis: In ortools_solver.py, if the solver fails to find a solution (solution
+     is None), the program just returns an empty result. It should print the solver's status to help diagnose the
+     failure (e.g., "Infeasible" or "Timeout").
+   * [x] Remove Redundant `main.py`: The main.py in the project root is a simple placeholder and creates
+     confusion. It should be deleted to ensure src/main.py is the single, clear entry point.
+
+  Medium Priority: Code Health & Best Practices
+
+   * [ ] Centralize Depot Index Logic: The depot index (0) is hardcoded or assumed in multiple places (CVRPSolver,
+      DataLoader). This should be loaded from the data (data["depot_index"]) and passed explicitly as a parameter
+     where needed.
+   * [x] Eliminate Magic Numbers: In CVRPSolver, the distance matrix values are multiplied and divided by 1000.
+     This "magic number" should be defined as a constant in config.py (e.g., DISTANCE_PRECISION_FACTOR) to
+     improve readability and maintainability.
+   * [x] Add Data Integrity Checks: Add validation in DataLoader to ensure the dimensions of the distance matrix
+     match the number of locations (stops + depot).
+   * [x] Standardize Test Execution: The tests in test_data_loader.py are run via an if __name__ == "__main__"
+     block. The project should be configured to use pytest to discover and run tests automatically.
+
+  Low Priority: Features & Enhancements
+
+   * [x] Implement Solver Unit Tests: The CVRPSolver is the most critical component but has no tests. Create a
+     small, well-defined test case (e.g., 2 stops, 1 bus) to verify that the solver produces a valid route that
+     respects capacity constraints.
+   * [x] Implement Solution Output File: As planned in implementationPlan.md, create a utility to serialize the
+     final Solution object to a JSON file in the output/ directory.
+   * [x] Validate Stop Demand vs. Bus Capacity: Add a check to ensure that no single stop's demand exceeds the
+     maximum bus capacity, which would be an invalid scenario.
