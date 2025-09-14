@@ -4,19 +4,18 @@ Objective:
 To design a system that determines an optimal set of routes for a fleet of school buses to efficiently
 transport students from a central location to their designated stops.
 
-Scenario:
-A fleet of school buses, each with a defined passenger capacity, is dispatched from a central depot. The
-system must assign a route to each bus to service a list of stops, each with a known number of students to be
-dropped off. The goal is to partition the stops among the buses and define the sequence of stops for each
-bus's route to achieve the most efficient transportation plan according to a specified objective.
-
 Given Inputs:
 * Depot: A single starting location for all buses.
 * Fleet: The number of available buses and the student capacity of each.
 * Stops: A list of all potential bus stops.
 * Demand: The number of students that must be dropped off at each stop.
-* Travel Matrix: A matrix defining the cost (e.g., travel time or distance) of traveling between any two
-    locations (depot and stops).
+* Travel Matrix: A matrix defining the cost (e.g., travel time or distance) of traveling between any two    locations (depot and stops).
+
+Scenario:
+A fleet of school buses, each with a defined passenger capacity, is dispatched from BVRITH. The
+system must assign a route to each bus to service a list of stops, each with a known number of students to be
+dropped off. The goal is to partition the stops among the buses and define the sequence of stops for each
+bus's route to achieve the most efficient transportation plan according to a specified objective.
 
 Required Output:
 * A set of optimized routes, with one route for each bus utilized.
@@ -40,7 +39,6 @@ Constraints & Assumptions
     (but is not limited to):
     * Minimizing the total travel time across all buses.
     * Minimizing the longest individual route time to ensure a balanced workload.
-    * Minimizing the number of buses used.
 7. Travel Cost: The cost of travel between locations is assumed to be static and symmetric (i.e., the cost from
     A to B is the same as from B to A).
 
