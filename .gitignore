@@ -4,3 +4,14 @@
 # Python virtual environment
 .venv/
 venv/
+bus_optimization_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated files
+*.png
+*.jpg
+*.svg
