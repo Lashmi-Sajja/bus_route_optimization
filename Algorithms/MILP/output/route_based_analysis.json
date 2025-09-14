@@ -1,0 +1,1016 @@
+{
+  "total_students": 588,
+  "total_routes": 15,
+  "routes": {
+    "route_1": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 35
+        },
+        {
+          "stop_name": "CALAVARY TEMPLE",
+          "students_dropped": 6,
+          "cumulative_load": 29
+        },
+        {
+          "stop_name": "HAFEEZPET",
+          "students_dropped": 5,
+          "cumulative_load": 24
+        },
+        {
+          "stop_name": "MIYAPUR X ROAD",
+          "students_dropped": 5,
+          "cumulative_load": 19
+        },
+        {
+          "stop_name": "KONDAPUR",
+          "students_dropped": 5,
+          "cumulative_load": 14
+        },
+        {
+          "stop_name": "KONDAPUR -RTO",
+          "students_dropped": 3,
+          "cumulative_load": 11
+        },
+        {
+          "stop_name": "KALIMANDIR",
+          "students_dropped": 2,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "KOTHAGUDA X ROAD",
+          "students_dropped": 2,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "Suncity",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
+          "students_dropped": 2,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "HYDERNAGAR",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "BHASHYAM SCHOOL",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "MIYAPUR",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 35,
+      "capacity_needed": 35
+    },
+    "route_2": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 33
+        },
+        {
+          "stop_name": "SANGAREDDY X ROAD",
+          "students_dropped": 9,
+          "cumulative_load": 24
+        },
+        {
+          "stop_name": "Sangareddy",
+          "students_dropped": 8,
+          "cumulative_load": 16
+        },
+        {
+          "stop_name": "ASHOK NAGAR",
+          "students_dropped": 4,
+          "cumulative_load": 12
+        },
+        {
+          "stop_name": "Dmart",
+          "students_dropped": 2,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "MUTHANGI",
+          "students_dropped": 2,
+          "cumulative_load": 8
+        },
+        {
+          "stop_name": "PATANCHERU",
+          "students_dropped": 2,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "BEERAMGUDA",
+          "students_dropped": 2,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "cococola",
+          "students_dropped": 2,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "MIYAPUR",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 33,
+      "capacity_needed": 33
+    },
+    "route_3": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 51
+        },
+        {
+          "stop_name": "KOMPALLY",
+          "students_dropped": 12,
+          "cumulative_load": 39
+        },
+        {
+          "stop_name": "SUCHITHRA",
+          "students_dropped": 7,
+          "cumulative_load": 32
+        },
+        {
+          "stop_name": "NCL NORTH",
+          "students_dropped": 7,
+          "cumulative_load": 25
+        },
+        {
+          "stop_name": "AS RAO NAGAR",
+          "students_dropped": 5,
+          "cumulative_load": 20
+        },
+        {
+          "stop_name": "BOWENPALLY",
+          "students_dropped": 4,
+          "cumulative_load": 16
+        },
+        {
+          "stop_name": "NAGARAM",
+          "students_dropped": 4,
+          "cumulative_load": 12
+        },
+        {
+          "stop_name": "BOWENPALLY MARKET",
+          "students_dropped": 3,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "KUSHAY GUDA \u2013 CHARLLA PALLI \u2018X\u2019 ROAD",
+          "students_dropped": 2,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "BAHADOORPALLY",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "DAMMAIGUDA",
+          "students_dropped": 2,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "RADHIKA",
+          "students_dropped": 2,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "JEEDIMETLA BUS DEPO",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 51,
+      "capacity_needed": 51
+    },
+    "route_4": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 43
+        },
+        {
+          "stop_name": "VASANTH NAGAR BUS STOP",
+          "students_dropped": 8,
+          "cumulative_load": 35
+        },
+        {
+          "stop_name": "Forum Mall",
+          "students_dropped": 6,
+          "cumulative_load": 29
+        },
+        {
+          "stop_name": "KPHB 9 PHASE",
+          "students_dropped": 5,
+          "cumulative_load": 24
+        },
+        {
+          "stop_name": "Gokul Plots",
+          "students_dropped": 5,
+          "cumulative_load": 19
+        },
+        {
+          "stop_name": "YASHODA HOSPITALS",
+          "students_dropped": 4,
+          "cumulative_load": 15
+        },
+        {
+          "stop_name": "YSR STATUE (AYYAPPA SOCIETY)",
+          "students_dropped": 3,
+          "cumulative_load": 12
+        },
+        {
+          "stop_name": "KPHB 6TH PHASE( Telugu Aromas)",
+          "students_dropped": 3,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "Tolichowki bus stop",
+          "students_dropped": 3,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "Godavari cuts(Ayyappa society)",
+          "students_dropped": 2,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "DARGA",
+          "students_dropped": 2,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "MALAYSIAN TOWNSHIP",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "KPHB 8th Phase (ANKUR HOSPITAL)",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 43,
+      "capacity_needed": 43
+    },
+    "route_5": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 51
+        },
+        {
+          "stop_name": "BHASHYAM SCHOOL",
+          "students_dropped": 9,
+          "cumulative_load": 42
+        },
+        {
+          "stop_name": "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
+          "students_dropped": 9,
+          "cumulative_load": 33
+        },
+        {
+          "stop_name": "APHB Colony Arch,IDPL Cross Roads",
+          "students_dropped": 5,
+          "cumulative_load": 28
+        },
+        {
+          "stop_name": "St. Anns school",
+          "students_dropped": 4,
+          "cumulative_load": 24
+        },
+        {
+          "stop_name": "Papi Reddy Nagar(Jagathgiri Gutta)",
+          "students_dropped": 4,
+          "cumulative_load": 20
+        },
+        {
+          "stop_name": "Tarnaka",
+          "students_dropped": 4,
+          "cumulative_load": 16
+        },
+        {
+          "stop_name": "Sangeeth( Iskon temple)",
+          "students_dropped": 3,
+          "cumulative_load": 13
+        },
+        {
+          "stop_name": "MOULALI",
+          "students_dropped": 3,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "IDPL (NTR statue)",
+          "students_dropped": 2,
+          "cumulative_load": 8
+        },
+        {
+          "stop_name": "PJR Statue(Jagathgiri Gutta)",
+          "students_dropped": 2,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "GANDHI NAGAR(IDPL)",
+          "students_dropped": 1,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "Sanjaypuri Colony,JAGADGIRIGUTTA",
+          "students_dropped": 1,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "BOWENPALLY",
+          "students_dropped": 1,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "Girinagar(IDPL)",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "HAL",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "KUSHAY GUDA BUS DEPOT",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 51,
+      "capacity_needed": 51
+    },
+    "route_6": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 34
+        },
+        {
+          "stop_name": "DILSUKHNAGAR",
+          "students_dropped": 7,
+          "cumulative_load": 27
+        },
+        {
+          "stop_name": "BALKAMPET",
+          "students_dropped": 5,
+          "cumulative_load": 22
+        },
+        {
+          "stop_name": "L.B.Nagar",
+          "students_dropped": 5,
+          "cumulative_load": 17
+        },
+        {
+          "stop_name": "SANATH NAGAR",
+          "students_dropped": 4,
+          "cumulative_load": 13
+        },
+        {
+          "stop_name": "astalakshmi arch",
+          "students_dropped": 3,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "Musharambagh",
+          "students_dropped": 3,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "KING KOTI X ROAD",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "Greenland hotel",
+          "students_dropped": 2,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "SAGAR \u2018X\u2019 ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "SANATH NAGAR - CHALLA APARTMENTS",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "KHAIRATHABAD X ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 34,
+      "capacity_needed": 34
+    },
+    "route_7": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 46
+        },
+        {
+          "stop_name": "CHANDANAGAR",
+          "students_dropped": 9,
+          "cumulative_load": 37
+        },
+        {
+          "stop_name": "MADINAGUDA(Deepthisrinagar)",
+          "students_dropped": 7,
+          "cumulative_load": 30
+        },
+        {
+          "stop_name": "GSM Mall(Madinaguda)",
+          "students_dropped": 7,
+          "cumulative_load": 23
+        },
+        {
+          "stop_name": "GANGARAM",
+          "students_dropped": 5,
+          "cumulative_load": 18
+        },
+        {
+          "stop_name": "ODF (ending)",
+          "students_dropped": 5,
+          "cumulative_load": 13
+        },
+        {
+          "stop_name": "MADINAGUDA (Mythrinagar)",
+          "students_dropped": 4,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "MADINAGUDA (MYHOME)",
+          "students_dropped": 4,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "MADINAGUDA",
+          "students_dropped": 3,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "ISNAPUR \u2018X\u2019 ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "MIYAPUR",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 46,
+      "capacity_needed": 46
+    },
+    "route_8": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 45
+        },
+        {
+          "stop_name": "I.G.Statue",
+          "students_dropped": 9,
+          "cumulative_load": 36
+        },
+        {
+          "stop_name": "GODAVARI HOME",
+          "students_dropped": 8,
+          "cumulative_load": 28
+        },
+        {
+          "stop_name": "QUTHBULLAPUR X ROAD",
+          "students_dropped": 6,
+          "cumulative_load": 22
+        },
+        {
+          "stop_name": "SURARAM COLONY MAIN ROAD",
+          "students_dropped": 4,
+          "cumulative_load": 18
+        },
+        {
+          "stop_name": "BACHUPALLY",
+          "students_dropped": 4,
+          "cumulative_load": 14
+        },
+        {
+          "stop_name": "OLD ALWAL",
+          "students_dropped": 3,
+          "cumulative_load": 11
+        },
+        {
+          "stop_name": "Lakdawala",
+          "students_dropped": 2,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "PRAGATHI NAGAR KAMAN",
+          "students_dropped": 2,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "SUCHITHRA",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "JEEDIMETLA BUS DEPO",
+          "students_dropped": 2,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "BOLLARAM MAIN ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "VENKATAPURAM MAIN ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "SHAPUR VEGETABLE MARKET",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 45,
+      "capacity_needed": 45
+    },
+    "route_9": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 29
+        },
+        {
+          "stop_name": "KUKATPALLY",
+          "students_dropped": 8,
+          "cumulative_load": 21
+        },
+        {
+          "stop_name": "KRISHNA NAGAR",
+          "students_dropped": 4,
+          "cumulative_load": 17
+        },
+        {
+          "stop_name": "ESI",
+          "students_dropped": 3,
+          "cumulative_load": 14
+        },
+        {
+          "stop_name": "YOUSUF GUDA CHECKPOST",
+          "students_dropped": 3,
+          "cumulative_load": 11
+        },
+        {
+          "stop_name": "MOOSAPET SIGNAL",
+          "students_dropped": 3,
+          "cumulative_load": 8
+        },
+        {
+          "stop_name": "Y JUNCTION & KUKATPALLY METRO",
+          "students_dropped": 2,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "MEHADIPATNAM",
+          "students_dropped": 2,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "JUBLI HILLS CHECK POST",
+          "students_dropped": 2,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "Banjara hills (Road no:12)",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "ERRAGADDA",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 29,
+      "capacity_needed": 29
+    },
+    "route_10": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 32
+        },
+        {
+          "stop_name": "SR NAGAR",
+          "students_dropped": 7,
+          "cumulative_load": 25
+        },
+        {
+          "stop_name": "RAMANTHAAPUR",
+          "students_dropped": 6,
+          "cumulative_load": 19
+        },
+        {
+          "stop_name": "SHIVAM ROAD",
+          "students_dropped": 4,
+          "cumulative_load": 15
+        },
+        {
+          "stop_name": "ERRAGADDA",
+          "students_dropped": 3,
+          "cumulative_load": 12
+        },
+        {
+          "stop_name": "Ramnagar",
+          "students_dropped": 3,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "UPPAL depot",
+          "students_dropped": 2,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "AMEERPET",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "PUNJAGUTTA",
+          "students_dropped": 1,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "NARAYANAGUDA",
+          "students_dropped": 1,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "SECRETARIAT",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "JNTU",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "RTC X ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 32,
+      "capacity_needed": 32
+    },
+    "route_11": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 51
+        },
+        {
+          "stop_name": "GAJULARAMARAM",
+          "students_dropped": 10,
+          "cumulative_load": 41
+        },
+        {
+          "stop_name": "GANESH NAGAR (CHINTAL)",
+          "students_dropped": 8,
+          "cumulative_load": 33
+        },
+        {
+          "stop_name": "agra sweets gajularamaram",
+          "students_dropped": 8,
+          "cumulative_load": 25
+        },
+        {
+          "stop_name": "CHINTAL",
+          "students_dropped": 5,
+          "cumulative_load": 20
+        },
+        {
+          "stop_name": "LEVEN PHARMACY(pragathi ngr)",
+          "students_dropped": 5,
+          "cumulative_load": 15
+        },
+        {
+          "stop_name": "elephant circle",
+          "students_dropped": 5,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "HMT Hills",
+          "students_dropped": 4,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "PRAGATI NAGAR",
+          "students_dropped": 2,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "kakatiya hills",
+          "students_dropped": 1,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "Bharat petrolbunk(pragathi Ngr)",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "3 Monkeys circle (pragathi nagar)",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "chef bakers(pragathi nagar)",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 51,
+      "capacity_needed": 51
+    },
+    "route_12": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 48
+        },
+        {
+          "stop_name": "V V NAGAR ARCH",
+          "students_dropped": 17,
+          "cumulative_load": 31
+        },
+        {
+          "stop_name": "HUDA PARK",
+          "students_dropped": 9,
+          "cumulative_load": 22
+        },
+        {
+          "stop_name": "MALKAJGIRI",
+          "students_dropped": 4,
+          "cumulative_load": 18
+        },
+        {
+          "stop_name": "MONTESSORI SCHOOL",
+          "students_dropped": 3,
+          "cumulative_load": 15
+        },
+        {
+          "stop_name": "Anutex",
+          "students_dropped": 2,
+          "cumulative_load": 13
+        },
+        {
+          "stop_name": "Vani nagar",
+          "students_dropped": 2,
+          "cumulative_load": 11
+        },
+        {
+          "stop_name": "Neredmet X Roads",
+          "students_dropped": 2,
+          "cumulative_load": 9
+        },
+        {
+          "stop_name": "EENADU COLONY",
+          "students_dropped": 1,
+          "cumulative_load": 8
+        },
+        {
+          "stop_name": "Y JUNCTION & KUKATPALLY METRO",
+          "students_dropped": 1,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "BOWENPALLY MARKET",
+          "students_dropped": 1,
+          "cumulative_load": 6
+        },
+        {
+          "stop_name": "ANANDBAGH",
+          "students_dropped": 1,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "TIRUMALGIRI",
+          "students_dropped": 1,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "HAL",
+          "students_dropped": 1,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "USHA MULLAPUDI ARCH",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "NIZAMPET X ROAD",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "BALANAGAR(FEROZGUDA)",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 48,
+      "capacity_needed": 48
+    },
+    "route_13": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 41
+        },
+        {
+          "stop_name": "MOTI NAGAR",
+          "students_dropped": 12,
+          "cumulative_load": 29
+        },
+        {
+          "stop_name": "Rainbow vistas",
+          "students_dropped": 8,
+          "cumulative_load": 21
+        },
+        {
+          "stop_name": "KPHB TEMPLE BUSSTOP",
+          "students_dropped": 7,
+          "cumulative_load": 14
+        },
+        {
+          "stop_name": "MOOSAPET SIGNAL",
+          "students_dropped": 7,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "REHMATH NAGAR",
+          "students_dropped": 2,
+          "cumulative_load": 5
+        },
+        {
+          "stop_name": "ERRAGADDA",
+          "students_dropped": 2,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "Lodha Apartment",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "KALYAN NAGAR",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "BORABANDA",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 41,
+      "capacity_needed": 41
+    },
+    "route_14": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "CHIREC",
+          "students_dropped": 6,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "GACHIBOWLI",
+          "students_dropped": 1,
+          "cumulative_load": 3
+        },
+        {
+          "stop_name": "KS Bakers",
+          "students_dropped": 1,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "JP NAGAR",
+          "students_dropped": 1,
+          "cumulative_load": 1
+        },
+        {
+          "stop_name": "MASIDBANDA",
+          "students_dropped": 1,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 10,
+      "capacity_needed": 10
+    },
+    "route_15": {
+      "stops": [
+        {
+          "stop_name": "College Campus",
+          "students_dropped": 0,
+          "cumulative_load": 39
+        },
+        {
+          "stop_name": "LINGAMPALLY(vijetha)",
+          "students_dropped": 11,
+          "cumulative_load": 28
+        },
+        {
+          "stop_name": "BEERAMMAGUDA-bus 15",
+          "students_dropped": 6,
+          "cumulative_load": 22
+        },
+        {
+          "stop_name": "Trends(Beeramguda)",
+          "students_dropped": 5,
+          "cumulative_load": 17
+        },
+        {
+          "stop_name": "Vijetha (Beeramguda)",
+          "students_dropped": 4,
+          "cumulative_load": 13
+        },
+        {
+          "stop_name": "BHEL MIG",
+          "students_dropped": 3,
+          "cumulative_load": 10
+        },
+        {
+          "stop_name": "Lingampally (BHEL GATE)",
+          "students_dropped": 3,
+          "cumulative_load": 7
+        },
+        {
+          "stop_name": "BHEL (LIG)",
+          "students_dropped": 3,
+          "cumulative_load": 4
+        },
+        {
+          "stop_name": "BHEL Metro enclave(Beeramguda)",
+          "students_dropped": 2,
+          "cumulative_load": 2
+        },
+        {
+          "stop_name": "R C PURAM",
+          "students_dropped": 2,
+          "cumulative_load": 0
+        }
+      ],
+      "total_students": 39,
+      "capacity_needed": 39
+    }
+  }
+}

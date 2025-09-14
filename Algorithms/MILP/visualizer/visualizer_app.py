@@ -7,7 +7,6 @@ import os
 
 def load_solution_data():
     """Loads the optimal routes and original stops data."""
-    # Paths are relative to the visualizer app's location
     solution_path = os.path.join(os.path.dirname(__file__), '..', 'output', 'optimal_routes.json')
     stops_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'input', 'stops.csv')
 
@@ -73,7 +72,9 @@ def main():
     try:
         solution_data, stops_df = load_solution_data()
         
-        st.success(f"Successfully loaded solution! Objective Value: **{solution_data['objective_value_minutes']} minutes**")
+        # Updated to use new JSON structure
+        objective_value = solution_data.get('total_objective_minutes', solution_data.get('objective_value_minutes', 'Unknown'))
+        st.success(f"Successfully loaded solution! Objective Value: **{objective_value} minutes**")
         
         visualize_routes(solution_data, stops_df)
         
