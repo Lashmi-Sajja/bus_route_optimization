@@ -1,0 +1,52 @@
+Bus Route Analysis Summary
+========================================
+Total Routes: 15
+Total Students: 588
+Average Students per Route: 39.2
+
+Route Details:
+----------------------------------------
+Route  1:  35 students, 12 stops
+         Stops: HAFEEZPET, HYDERNAGAR, CALAVARY TEMPLE, ... (+9 more)
+
+Route  2:  33 students, 10 stops
+         Stops: MIYAPUR, SANGAREDDY X ROAD, Sangareddy, ... (+7 more)
+
+Route  3:  51 students, 12 stops
+         Stops: KUSHAY GUDA – CHARLLA PALLI ‘X’ ROAD, AS RAO NAGAR, NAGARAM, ... (+9 more)
+
+Route  4:  43 students, 12 stops
+         Stops: YSR STATUE (AYYAPPA SOCIETY), VASANTH NAGAR BUS STOP, Godavari cuts(Ayyappa society), ... (+9 more)
+
+Route  5:  51 students, 16 stops
+         Stops: APHB Colony Arch,IDPL Cross Roads, BHASHYAM SCHOOL, PJR Statue(Jagathgiri Gutta), ... (+13 more)
+
+Route  6:  34 students, 11 stops
+         Stops: SANATH NAGAR, L.B.Nagar, astalakshmi arch, ... (+8 more)
+
+Route  7:  46 students, 10 stops
+         Stops: GANGARAM, CHANDANAGAR, MADINAGUDA(Deepthisrinagar), ... (+7 more)
+
+Route  8:  45 students, 13 stops
+         Stops: I.G.Statue, SURARAM COLONY MAIN ROAD, GODAVARI HOME, ... (+10 more)
+
+Route  9:  29 students, 10 stops
+         Stops: KUKATPALLY, ESI, Y JUNCTION & KUKATPALLY METRO, ... (+7 more)
+
+Route 10:  32 students, 12 stops
+         Stops: Ramnagar, ERRAGADDA, SR NAGAR, ... (+9 more)
+
+Route 11:  51 students, 12 stops
+         Stops: GANESH NAGAR (CHINTAL), CHINTAL, GAJULARAMARAM, ... (+9 more)
+
+Route 12:  48 students, 16 stops
+         Stops: HUDA PARK, V V NAGAR ARCH, EENADU COLONY, ... (+13 more)
+
+Route 13:  41 students,  9 stops
+         Stops: MOTI NAGAR, KPHB TEMPLE BUSSTOP, Lodha Apartment, ... (+6 more)
+
+Route 14:  10 students,  5 stops
+         Stops: CHIREC, GACHIBOWLI, KS Bakers, ... (+2 more)
+
+Route 15:  39 students,  9 stops
+         Stops: LINGAMPALLY(vijetha), BHEL MIG, BEERAMMAGUDA-bus 15, ... (+6 more)
