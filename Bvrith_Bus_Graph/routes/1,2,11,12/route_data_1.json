@@ -1,0 +1,29 @@
+{
+  "routes": {
+    "route_5": {
+      "stops": [
+        "COLLEGE CAMPUS",
+        "BHASHYAM SCHOOL",
+        "NIZAMPET X ROAD",
+        "HYDERNAGAR",
+        "CALAVARY TEMPLE",
+        "MIYAPUR X ROAD",
+        "MIYAPUR",
+        "ALLWYN COLONY X ROAD",
+        "KONDAPUR -RTO",
+        "HAFEEZPET",
+        "KONDAPUR",
+        "KOTHAGUDA X ROAD",
+        "CHIREC",
+        "GACHIBOWLI",
+        "KALIMANDIR",
+        "Suncity",
+        "LANGAR HOUSE",
+        "Upperpally Pillar no 175"
+      ]
+    }
+  },
+  "summary": {
+    "total_stops_route_5": 18
+  }
+}
