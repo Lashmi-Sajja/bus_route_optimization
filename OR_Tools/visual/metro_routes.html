@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Route Optimization - Metro Map</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .metro-map {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 40px;
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .route-line {
+            position: absolute;
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .route-1 { background: #0066cc; }
+        .route-2 { background: #cc0000; }
+        
+        .stop {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .stop.route-1 { border-color: #0066cc; }
+        .stop.route-2 { border-color: #cc0000; }
+        .stop.shared { border-color: #ffcc00; background: #ffcc00; }
+        .stop.depot { border-color: #00cc66; background: #00cc66; }
+        
+        .stop-label {
+            position: absolute;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            margin-top: 25px;
+            margin-left: -20px;
+        }
+        
+        .student-count {
+            position: absolute;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-top: -15px;
+            margin-left: -5px;
+        }
+        
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 8px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+        
+        .capacity-info {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        
+        .capacity-bar {
+            width: 200px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px auto;
+        }
+        
+        .capacity-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            display: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Bus Route Optimization System</h1>
+            <h2>Metro-Style Route Map</h2>
+        </div>
+        
+        <div class="metro-map" id="metroMap">
+            <div class="legend">
+                <h3>Route Legend</h3>
+                <div class="legend-item">
+                    <div class="legend-color route-1"></div>
+                    <span>Route 1 (35 students)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color route-2"></div>
+                    <span>Route 2 (33 students)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="stop depot" style="position: static; margin-right: 10px;"></div>
+                    <span>College Campus (Shared Depot)</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="capacity-info">
+            <div>
+                <h3>Bus 1 (Route 1)</h3>
+                <div class="capacity-bar">
+                    <div class="capacity-fill route-1" style="width: 64%;"></div>
+                </div>
+                <p>35/55 students (64% capacity)</p>
+            </div>
+            <div>
+                <h3>Bus 2 (Route 2)</h3>
+                <div class="capacity-bar">
+                    <div class="capacity-fill route-2" style="width: 60%;"></div>
+                </div>
+                <p>33/55 students (60% capacity)</p>
+            </div>
+        </div>
+        
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        let routeData = null;
+        let routeSequences = null;
+        
+        // Load route sequences first
+        fetch('route_sequences.json')
+            .then(response => response.json())
+            .then(sequences => {
+                routeSequences = sequences;
+                return fetch('sample_route_data.json');
+            })
+            .then(response => response.json())
+            .then(data => {
+                routeData = data;
+                // Update route data based on sequences
+                updateRouteDataFromSequences();
+                drawRoutes();
+            })
+            .catch(error => {
+                console.error('Error loading data:', error);
+                // Fallback data updated to match your sequences
+                routeData = {
+                    "route_1": {
+                        "name": "Route 1 (Blue Line)",
+                        "total_students": 35,
+                        "stops": [
+                            {"name": "COLLEGE CAMPUS", "students": 0, "type": "depot"},
+                            {"name": "BHASHYAM SCHOOL", "students": 10},
+                            {"name": "KONDAPUR", "students": 8},
+                            {"name": "MIYAPUR", "students": 3},
+                            {"name": "MIYAPUR X ROAD", "students": 5},
+                            {"name": "HAFEEZPET", "students": 6},
+                            {"name": "HYDERNAGAR", "students": 3}
+                        ]
+                    },
+                    "route_2": {
+                        "name": "Route 2 (Red Line)",
+                        "total_students": 33,
+                        "stops": [
+                            {"name": "COLLEGE CAMPUS", "students": 0, "type": "depot"},
+                            {"name": "SANGAREDDY X ROAD", "students": 7},
+                            {"name": "SANGAREDDY", "students": 8},
+                            {"name": "MUTHANGI", "students": 5},
+                            {"name": "ASHOK NAGAR", "students": 4},
+                            {"name": "PATANCHERU", "students": 3},
+                            {"name": "BEERAMGUDA", "students": 6}
+                        ]
+                    }
+                };
+                drawRoutes();
+            });
+        
+        function updateRouteDataFromSequences() {
+            if (!routeSequences) return;
+            
+            // Update Route 2 to remove MIYAPUR based on your sequences
+            routeData.route_2.stops = routeData.route_2.stops.filter(stop => 
+                routeSequences.route_2_sequence.path.includes(stop.name)
+            );
+            
+            // Adjust student count for removed MIYAPUR (add to BEERAMGUDA)
+            const beeramgudaStop = routeData.route_2.stops.find(stop => stop.name === "BEERAMGUDA");
+            if (beeramgudaStop) {
+                beeramgudaStop.students = 6; // Redistributed students
+            }
+        }
+        
+        function drawRoutes() {
+            const map = document.getElementById('metroMap');
+            
+            // Route 1 positions (horizontal path)
+            const route1Positions = [
+                {x: 100, y: 200}, // COLLEGE CAMPUS
+                {x: 200, y: 200}, // BHASHYAM SCHOOL
+                {x: 300, y: 200}, // KONDAPUR
+                {x: 400, y: 200}, // MIYAPUR
+                {x: 500, y: 200}, // MIYAPUR X ROAD
+                {x: 600, y: 200}, // HAFEEZPET
+                {x: 700, y: 200}  // HYDERNAGAR
+            ];
+            
+            // Route 2 positions (separate path - no MIYAPUR)
+            const route2Positions = [
+                {x: 100, y: 200}, // COLLEGE CAMPUS (shared depot)
+                {x: 200, y: 350}, // SANGAREDDY X ROAD
+                {x: 300, y: 380}, // SANGAREDDY
+                {x: 450, y: 400}, // MUTHANGI
+                {x: 600, y: 420}, // ASHOK NAGAR
+                {x: 750, y: 440}, // PATANCHERU
+                {x: 900, y: 460}  // BEERAMGUDA
+            ];
+            
+            // Draw Route 1 connections
+            drawConnections(route1Positions, 'route-1');
+            
+            // Draw Route 2 connections (starting from College Campus)
+            drawConnections(route2Positions, 'route-2');
+            
+            // Draw Route 1 stops
+            routeData.route_1.stops.forEach((stop, index) => {
+                createStop(stop, route1Positions[index].x, route1Positions[index].y, 'route-1', index + 1);
+            });
+            
+            // Draw Route 2 stops (all stops including depot)
+            routeData.route_2.stops.forEach((stop, index) => {
+                const pos = route2Positions[index];
+                createStop(stop, pos.x, pos.y, 'route-2', index + 1);
+            });
+        }
+        
+        function drawConnections(positions, routeClass) {
+            const map = document.getElementById('metroMap');
+            
+            for (let i = 0; i < positions.length - 1; i++) {
+                const start = positions[i];
+                const end = positions[i + 1];
+                
+                // Calculate line properties
+                const dx = end.x - start.x;
+                const dy = end.y - start.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                // Create line
+                const line = document.createElement('div');
+                line.className = `route-line ${routeClass}`;
+                line.style.left = start.x + 'px';
+                line.style.top = start.y + 'px';
+                line.style.width = length + 'px';
+                line.style.transformOrigin = '0 50%';
+                line.style.transform = `rotate(${angle}deg)`;
+                
+                // Add arrow
+                const arrow = document.createElement('div');
+                arrow.innerHTML = '→';
+                arrow.style.position = 'absolute';
+                arrow.style.right = '10px';
+                arrow.style.top = '-8px';
+                arrow.style.color = routeClass === 'route-1' ? '#0066cc' : '#cc0000';
+                arrow.style.fontSize = '16px';
+                arrow.style.fontWeight = 'bold';
+                line.appendChild(arrow);
+                
+                map.appendChild(line);
+            }
+        }
+        
+        function createStop(stop, x, y, routeClass, stopNumber) {
+            const map = document.getElementById('metroMap');
+            
+            const stopElement = document.createElement('div');
+            stopElement.className = `stop ${routeClass}`;
+            
+            if (stop.shared) stopElement.className += ' shared';
+            if (stop.type === 'depot') stopElement.className += ' depot';
+            
+            stopElement.style.left = x + 'px';
+            stopElement.style.top = y + 'px';
+            
+            // Add stop number
+            const number = document.createElement('div');
+            number.style.position = 'absolute';
+            number.style.top = '2px';
+            number.style.left = '2px';
+            number.style.fontSize = '10px';
+            number.style.fontWeight = 'bold';
+            number.style.color = '#000';
+            number.textContent = stopNumber || '';
+            stopElement.appendChild(number);
+            
+            // Add label
+            const label = document.createElement('div');
+            label.className = 'stop-label';
+            label.textContent = stop.name;
+            stopElement.appendChild(label);
+            
+            // Add student count
+            if (stop.students > 0) {
+                const count = document.createElement('div');
+                count.className = 'student-count';
+                count.textContent = stop.students;
+                stopElement.appendChild(count);
+            }
+            
+            // Add tooltip
+            stopElement.addEventListener('mouseenter', (e) => showTooltip(e, stop, stopNumber));
+            stopElement.addEventListener('mouseleave', hideTooltip);
+            
+            map.appendChild(stopElement);
+        }
+        
+        function showTooltip(event, stop, stopNumber) {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.innerHTML = `
+                <strong>Stop ${stopNumber}: ${stop.name}</strong><br>
+                Students: ${stop.students}<br>
+                ${stop.shared ? 'Shared Stop ⊕' : ''}
+                ${stop.type === 'depot' ? 'College Campus (Depot)' : ''}
+            `;
+            tooltip.style.display = 'block';
+            tooltip.style.left = event.pageX + 10 + 'px';
+            tooltip.style.top = event.pageY - 10 + 'px';
+        }
+        
+        function hideTooltip() {
+            document.getElementById('tooltip').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
