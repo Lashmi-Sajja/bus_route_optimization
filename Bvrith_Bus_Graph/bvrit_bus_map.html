@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BVRITH Bus Network - London Underground Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f2ede4;
+            border: 3px solid #8b4513;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+            position: relative;
+            width: 95vw;
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c1810;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        .map-svg {
+            flex: 1;
+            background: 
+                linear-gradient(to right, rgba(139, 69, 19, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 69, 19, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            border: 2px solid #8b4513;
+            border-radius: 8px;
+        }
+        
+        .route-line {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+        
+        .route-outline {
+            stroke: #f2ede4;
+            stroke-width: 16;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .route-line {
+            stroke-width: 12;
+            fill: none;
+        }
+        
+        .route-line:hover {
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.4));
+            stroke-width: 14;
+        }
+
+        .station-group {
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .station-group:hover {
+            transform: scale(1.1);
+        }
+        
+        .station-circle {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 3;
+        }
+
+        .interchange-circle {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 3;
+        }
+        
+        .interchange-station circle:not(:first-child) {
+            fill: #2c1810;
+            stroke-width: 0;
+        }
+        
+        .hub-station circle {
+            fill: #8b4444;
+        }
+        
+        .station-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            fill: #2c1810;
+            text-shadow: 1px 1px 1px #f2ede4, -1px -1px 1px #f2ede4, 1px -1px 1px #f2ede4, -1px 1px 1px #f2ede4;
+            white-space: pre;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border: 2px solid #d4c4b0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #2c1810;
+        }
+
+        .legend-line {
+            width: 30px;
+            height: 4px;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .legend-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c1810;
+        }
+
+        .roundel-container {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            z-index: 10;
+        }
+
+        .roundel-circle {
+            fill: #8b4444;
+        }
+
+        .roundel-bar {
+            fill: #f2ede4;
+        }
+
+        .roundel-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            fill: #2c1810;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .compass {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #8b4513;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c1810;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="map-container">
+        <h1 class="map-title">BVRITH Bus Network</h1>
+        
+        <div class="compass">N</div>
+        
+        <div class="roundel-container">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" class="roundel-circle"></circle>
+                <rect x="0" y="40" width="100" height="20" class="roundel-bar"></rect>
+                <text x="50" y="50" class="roundel-text">BUS NETWORK</text>
+            </svg>
+        </div>
+
+        <div class="legend">
+            <div id="legend-items"></div>
+        </div>
+
+        <svg class="map-svg" viewBox="0 0 1600 1200" xmlns="http://www.w3.org/2000/svg">
+            <g id="route-lines"></g>
+            <g id="stations"></g>
+            <g id="labels"></g>
+        </svg>
+    </div>
+
+    <script>
+        // Route data
+        const routes = {
+            1: ["BVRITH", "Kothaguda Signal", "Kondapur", "Gachibowli", "Nanakramguda", "Financial District", "Kokapet", "Narsingi", "Manikonda", "Shilparamam", "HCU", "Central University", "Guttala Begumpet", "Serilingampally", "Miyapur", "BHEL", "Patancheru", "Isnapur"],
+            2: ["BVRITH", "JNTU", "Kukatpally", "KPHB", "Nizampet", "Bachupally", "Pragathi Nagar", "Quthbullapur", "Jeedimetla", "Suraram", "Subhash Nagar", "Alwal", "Bollarum", "Secunderabad", "Paradise", "MG Bus Station"],
+            3: ["BVRITH", "Nizampet X Road", "JNTU", "Kukatpally Y Junction", "Moosapet", "Erragadda", "ESI Hospital", "SR Nagar", "Ameerpet", "Punjagutta", "Somajiguda", "Lakdi Ka Pul", "Assembly", "Nampally", "Kacheguda", "Malakpet", "Dilsukhnagar", "LB Nagar", "Hayathnagar"],
+            4: ["BVRITH", "Miyapur", "Lingampally", "Hi-Tech City", "Madhapur", "Durgam Cheruvu", "Jubilee Hills", "Road No. 45", "Banjara Hills", "Somajiguda", "Begumpet", "Prakash Nagar", "Rasoolpura", "Paradise", "Secunderabad", "Mettuguda", "Tarnaka", "Uppal", "Ramanthapur", "Nagole", "LB Nagar", "Vanasthalipuram", "Meerpet", "Saroornagar", "Aramghar", "Budvel"],
+            5: ["BVRITH", "Chandanagar", "Gajularamaram", "Jagathgirigutta", "Khairatabad", "Dabirpura", "Barkas", "Chandrayangutta", "Falaknuma", "Bahadurpura", "Yakutpura", "Charminar", "Purana Pul", "Afzalgunj"],
+            6: ["BVRITH", "Kompally", "Quthbullapur", "Balanagar", "Kukatpally", "Viveka Nagar", "Ameenpur", "Miyapur", "Madinaguda", "Hafeezpet", "Chandanagar", "Nallagandla", "Gachibowli", "Nanakramguda", "Kokapet"],
+            7: ["BVRITH", "GSM Mall", "Mythrinagar", "Deepthisrinagar", "Miyapur", "Myhome", "Madinaguda", "Gangaram", "Chandanagar", "Lingampally X Roads", "Lingampally BHEL Gate", "Lingampally Vijetha", "BHEL MIG", "BHEL LIG", "RC Puram", "Patancheru", "Isnapur X Road", "Muthangi", "ODF"],
+            8: ["BVRITH", "Lakdawala", "Old Alwal", "Bollaram", "Venkatapuram", "IG Statue", "Suchithra", "Godavari Home", "Quthbullapur X Road", "Shapur", "Jeedimetla", "Suraram", "Pragathi Nagar", "Bachupally"],
+            9: ["BVRITH", "Y Junction Kukatpally Metro", "Kukatpally", "Moosapet Signal", "ESI", "Yousuf Guda Checkpost", "Krishna Nagar", "Jubilee Hills Checkpost", "Banjara Hills Road 12", "Mehdipatnam"],
+            10: ["BVRITH", "JNTU", "Erragadda", "SR Nagar", "Ameerpet", "Punjagutta", "Narayanaguda", "RTC X Road", "Ramnagar", "Shivam Road", "Ramanthapur", "Uppal Depot"],
+            11: ["BVRITH", "Kompally", "Alwal", "Venkatapuram", "Quthbullapur", "Jeedimetla", "Nizampet", "Bachupally", "Pragathi Nagar", "Miyapur", "Lingampally", "Chandanagar", "Kokapet", "Gachibowli", "Nanakramguda", "Manikonda", "Shilparamam", "HCU", "Guttala Begumpet", "Serilingampally", "Narsingi"],
+            12: ["BVRITH", "Nizampet", "KPHB", "Kukatpally", "Balanagar", "Moosapet", "Erragadda", "Punjagutta", "Somajiguda", "Begumpet", "Secunderabad", "Paradise", "Tarnaka", "Habsiguda", "Uppal", "Ramanthapur"],
+            13: ["BVRITH", "KPHB Temple Bus Stop", "Lodha Apartment", "Moosapet Signal", "Rainbow Vistas", "Erragadda", "Moti Nagar", "Borabanda", "Kalyan Nagar", "Rehmath Nagar"],
+            14: ["BVRITH", "Nizampet X Road", "JNTU", "Miyapur Bus Depot", "KS Bakers", "Bachupally", "Cocola", "JP Nagar", "Miyapur Allwyn X Road", "Madinaguda Deepthisrinagar", "Madinaguda Mythrinagar", "Madinaguda Myhome", "Hafeezpet", "Kondapur RTO", "Kondapur", "Kothaguda X Road", "Srinagar Hospital", "Chirec", "Chittaramma Temple", "HCU Depot", "Gachibowli", "Narsingi", "Masidbanda", "Manikonda", "Darga"],
+            15: ["BVRITH", "GSM Mall Madinaguda", "Bajaj Electronics Chandanagar", "Lingampally BHEL Gate", "Lingampally Vijetha", "Ratnadeep Beeramguda", "Vijetha Beeramguda", "Boskin Robins Beeramguda", "Trends Beeramguda", "Navya Colony Beeramguda", "BHEL Metro Enclave", "BHEL LIG", "BHEL MIG", "RC Puram", "Beeramguda"]
+        };
+
+        const routeColors = {
+            1: '#8b4444',   // Dull Red
+            2: '#4a5a7a',   // Dull Blue
+            3: '#7a4444',   // Dull Dark Red
+            4: '#5a7a5a',   // Dull Green
+            5: '#4a4a7a',   // Dull Purple
+            6: '#b8a44a',   // Dull Yellow
+            7: '#8b4a6b',   // Dull Pink
+            8: '#4a7a7a',   // Dull Teal
+            9: '#b8704a',   // Dull Orange
+            10: '#7a5a4a',  // Dull Brown
+            11: '#6b7a4a',  // Dull Olive
+            12: '#7a4a7a',  // Dull Magenta
+            13: '#6b3a3a',  // Dull Maroon
+            14: '#5a4a7a',  // Dull Indigo
+            15: '#8b5a7a'   // Dull Rose
+        };
+
+        const stationPositions = {
+            // Updated coordinates for a more diagrammatic, London Underground style
+            "BVRITH": [800, 600],
+            "Kothaguda Signal": [870, 600],
+            "Kondapur": [940, 600],
+            "Gachibowli": [1010, 600],
+            "Nanakramguda": [1080, 600],
+            "Financial District": [1150, 600],
+            "Kokapet": [1220, 600],
+            "Narsingi": [1290, 600],
+            "Manikonda": [1360, 600],
+            "Shilparamam": [1430, 600],
+            "HCU": [1500, 600],
+            "Central University": [1570, 600],
+            "Guttala Begumpet": [1500, 530],
+            "Serilingampally": [1430, 530],
+            "Miyapur": [1360, 530],
+            "BHEL": [1290, 530],
+            "Patancheru": [1220, 530],
+            "Isnapur": [1150, 530],
+
+            "JNTU": [800, 520],
+            "Kukatpally": [800, 440],
+            "KPHB": [800, 360],
+            "Nizampet": [800, 280],
+            "Bachupally": [800, 200],
+            "Pragathi Nagar": [800, 120],
+            "Quthbullapur": [800, 40],
+            "Jeedimetla": [870, 40],
+            "Suraram": [940, 40],
+            "Subhash Nagar": [1010, 40],
+            "Alwal": [1080, 40],
+            "Bollarum": [1150, 40],
+            "Secunderabad": [1220, 40],
+            "Paradise": [1290, 40],
+            "MG Bus Station": [1360, 40],
+
+            "Nizampet X Road": [730, 530],
+            "Kukatpally Y Junction": [660, 460],
+            "Moosapet": [590, 390],
+            "Erragadda": [520, 320],
+            "ESI Hospital": [450, 250],
+            "SR Nagar": [380, 180],
+            "Ameerpet": [310, 110],
+            "Punjagutta": [240, 40],
+            "Somajiguda": [310, 40],
+            "Lakdi Ka Pul": [380, 40],
+            "Assembly": [450, 40],
+            "Nampally": [520, 40],
+            "Kacheguda": [590, 40],
+            "Malakpet": [660, 40],
+            "Dilsukhnagar": [730, 40],
+            "LB Nagar": [800, 40],
+            "Hayathnagar": [870, 40],
+
+            "Lingampally": [730, 670],
+            "Hi-Tech City": [870, 670],
+            "Madhapur": [940, 670],
+            "Durgam Cheruvu": [1010, 670],
+            "Jubilee Hills": [1080, 670],
+            "Road No. 45": [1150, 670],
+            "Banjara Hills": [1220, 670],
+            "Begumpet": [1290, 670],
+            "Prakash Nagar": [1360, 670],
+            "Rasoolpura": [1430, 670],
+            "Mettuguda": [1500, 670],
+            "Tarnaka": [1570, 670],
+            "Uppal": [1500, 740],
+            "Ramanthapur": [1430, 740],
+            "Nagole": [1360, 740],
+            "Vanasthalipuram": [1290, 740],
+            "Meerpet": [1220, 740],
+            "Saroornagar": [1150, 740],
+            "Aramghar": [1080, 740],
+            "Budvel": [1010, 740],
+
+            "Chandanagar": [870, 530],
+            "Gajularamaram": [940, 530],
+            "Jagathgirigutta": [1010, 530],
+            "Khairatabad": [1080, 530],
+            "Dabirpura": [1150, 530],
+            "Barkas": [1220, 530],
+            "Chandrayangutta": [1290, 530],
+            "Falaknuma": [1360, 530],
+            "Bahadurpura": [1430, 530],
+            "Yakutpura": [1500, 530],
+            "Charminar": [1570, 530],
+            "Purana Pul": [1500, 460],
+            "Afzalgunj": [1430, 460],
+
+            "Kompally": [730, 670],
+            "Balanagar": [660, 740],
+            "Viveka Nagar": [590, 810],
+            "Ameenpur": [520, 880],
+            "Nallagandla": [450, 950],
+            "GSM Mall": [380, 1020],
+            "Mythrinagar": [310, 1090],
+            "Deepthisrinagar": [240, 1160],
+            "Myhome": [170, 1160],
+            "Gangaram": [100, 1160],
+            "Lingampally X Roads": [30, 1160],
+            "Lingampally BHEL Gate": [30, 1090],
+            "Lingampally Vijetha": [30, 1020],
+            "BHEL MIG": [30, 950],
+            "BHEL LIG": [30, 880],
+            "RC Puram": [30, 810],
+            "Isnapur X Road": [30, 740],
+            "Muthangi": [30, 670],
+            "ODF": [30, 600],
+            
+            "Lakdawala": [870, 670],
+            "Old Alwal": [940, 740],
+            "Venkatapuram": [1010, 810],
+            "IG Statue": [1080, 880],
+            "Suchithra": [1150, 950],
+            "Godavari Home": [1220, 1020],
+            "Quthbullapur X Road": [1290, 1090],
+            "Shapur": [1360, 1160],
+            
+            "Y Junction Kukatpally Metro": [730, 530],
+            "Moosapet Signal": [660, 460],
+            "ESI": [590, 390],
+            "Yousuf Guda Checkpost": [520, 320],
+            "Krishna Nagar": [450, 250],
+            "Jubilee Hills Checkpost": [380, 180],
+            "Banjara Hills Road 12": [310, 110],
+            "Mehdipatnam": [240, 40],
+
+            "Narayanaguda": [1080, 880],
+            "RTC X Road": [1150, 880],
+            "Ramnagar": [1220, 880],
+            "Shivam Road": [1290, 880],
+            "Uppal Depot": [1360, 880],
+
+            "KPHB Temple Bus Stop": [730, 670],
+            "Lodha Apartment": [660, 670],
+            "Rainbow Vistas": [590, 670],
+            "Moti Nagar": [520, 670],
+            "Borabanda": [450, 670],
+            "Kalyan Nagar": [380, 670],
+            "Rehmath Nagar": [310, 670],
+
+            "Miyapur Bus Depot": [870, 530],
+            "KS Bakers": [940, 530],
+            "Cocola": [1010, 530],
+            "JP Nagar": [1080, 530],
+            "Miyapur Allwyn X Road": [1150, 530],
+            "Madinaguda Deepthisrinagar": [1220, 530],
+            "Madinaguda Mythrinagar": [1290, 530],
+            "Madinaguda Myhome": [1360, 530],
+            "Hafeezpet": [1430, 530],
+            "Kondapur RTO": [1500, 530],
+            "Srinagar Hospital": [1570, 530],
+            "Chirec": [1500, 600],
+            "Chittaramma Temple": [1430, 600],
+            "HCU Depot": [1360, 600],
+            "Masidbanda": [1290, 600],
+            "Darga": [1220, 600],
+
+            "GSM Mall Madinaguda": [870, 670],
+            "Bajaj Electronics Chandanagar": [940, 670],
+            "Ratnadeep Beeramguda": [1010, 670],
+            "Vijetha Beeramguda": [1080, 670],
+            "Boskin Robins Beeramguda": [1150, 670],
+            "Trends Beeramguda": [1220, 670],
+            "Navya Colony Beeramguda": [1290, 670],
+            "BHEL Metro Enclave": [1360, 670],
+            "Beeramguda": [1430, 670],
+
+            // Manually adjusted coordinates for a cleaner, more readable map
+            "Kothaguda Signal": [870, 600],
+            "Kondapur": [940, 600],
+            "Gachibowli": [1010, 600],
+            "Nanakramguda": [1080, 600],
+            "Financial District": [1150, 600],
+            "Kokapet": [1220, 600],
+            "Narsingi": [1290, 600],
+            "Manikonda": [1360, 600],
+            "Shilparamam": [1430, 600],
+            "HCU": [1500, 600],
+            "Central University": [1570, 600],
+            "Guttala Begumpet": [1500, 670],
+            "Serilingampally": [1430, 670],
+            "Miyapur": [1360, 670],
+            "BHEL": [1290, 670],
+            "Patancheru": [1220, 670],
+            "Isnapur": [1150, 670],
+            "JNTU": [800, 520],
+            "Kukatpally": [800, 440],
+            "KPHB": [800, 360],
+            "Nizampet": [800, 280],
+            "Bachupally": [800, 200],
+            "Pragathi Nagar": [800, 120],
+            "Quthbullapur": [800, 40],
+            "Jeedimetla": [870, 40],
+            "Suraram": [940, 40],
+            "Subhash Nagar": [1010, 40],
+            "Alwal": [1080, 40],
+            "Bollarum": [1150, 40],
+            "Secunderabad": [1220, 40],
+            "Paradise": [1290, 40],
+            "MG Bus Station": [1360, 40],
+            "Nizampet X Road": [730, 530],
+            "Kukatpally Y Junction": [660, 460],
+            "Moosapet": [590, 390],
+            "Erragadda": [520, 320],
+            "ESI Hospital": [450, 250],
+            "SR Nagar": [380, 180],
+            "Ameerpet": [310, 110],
+            "Punjagutta": [240, 40],
+            "Somajiguda": [310, 40],
+            "Lakdi Ka Pul": [380, 40],
+            "Assembly": [450, 40],
+            "Nampally": [520, 40],
+            "Kacheguda": [590, 40],
+            "Malakpet": [660, 40],
+            "Dilsukhnagar": [730, 40],
+            "LB Nagar": [800, 40],
+            "Hayathnagar": [870, 40],
+            "Lingampally": [730, 670],
+            "Hi-Tech City": [870, 670],
+            "Madhapur": [940, 670],
+            "Durgam Cheruvu": [1010, 670],
+            "Jubilee Hills": [1080, 670],
+            "Road No. 45": [1150, 670],
+            "Banjara Hills": [1220, 670],
+            "Begumpet": [1290, 670],
+            "Prakash Nagar": [1360, 670],
+            "Rasoolpura": [1430, 670],
+            "Mettuguda": [1500, 670],
+            "Tarnaka": [1570, 670],
+            "Uppal": [1500, 740],
+            "Ramanthapur": [1430, 740],
+            "Nagole": [1360, 740],
+            "Vanasthalipuram": [1290, 740],
+            "Meerpet": [1220, 740],
+            "Saroornagar": [1150, 740],
+            "Aramghar": [1080, 740],
+            "Budvel": [1010, 740],
+            "Chandanagar": [870, 530],
+            "Gajularamaram": [940, 530],
+            "Jagathgirigutta": [1010, 530],
+            "Khairatabad": [1080, 530],
+            "Dabirpura": [1150, 530],
+            "Barkas": [1220, 530],
+            "Chandrayangutta": [1290, 530],
+            "Falaknuma": [1360, 530],
+            "Bahadurpura": [1430, 530],
+            "Yakutpura": [1500, 530],
+            "Charminar": [1570, 530],
+            "Purana Pul": [1500, 460],
+            "Afzalgunj": [1430, 460],
+            "Kompally": [730, 670],
+            "Balanagar": [660, 740],
+            "Viveka Nagar": [590, 810],
+            "Ameenpur": [520, 880],
+            "Nallagandla": [450, 950],
+            "GSM Mall": [380, 1020],
+            "Mythrinagar": [310, 1090],
+            "Deepthisrinagar": [240, 1160],
+            "Myhome": [170, 1160],
+            "Gangaram": [100, 1160],
+            "Lingampally X Roads": [30, 1160],
+            "Lingampally BHEL Gate": [30, 1090],
+            "Lingampally Vijetha": [30, 1020],
+            "BHEL MIG": [30, 950],
+            "BHEL LIG": [30, 880],
+            "RC Puram": [30, 810],
+            "Isnapur X Road": [30, 740],
+            "Muthangi": [30, 670],
+            "ODF": [30, 600],
+            "Lakdawala": [870, 670],
+            "Old Alwal": [940, 740],
+            "Venkatapuram": [1010, 810],
+            "IG Statue": [1080, 880],
+            "Suchithra": [1150, 950],
+            "Godavari Home": [1220, 1020],
+            "Quthbullapur X Road": [1290, 1090],
+            "Shapur": [1360, 1160],
+            "Y Junction Kukatpally Metro": [730, 530],
+            "Moosapet Signal": [660, 460],
+            "ESI": [590, 390],
+            "Yousuf Guda Checkpost": [520, 320],
+            "Krishna Nagar": [450, 250],
+            "Jubilee Hills Checkpost": [380, 180],
+            "Banjara Hills Road 12": [310, 110],
+            "Mehdipatnam": [240, 40],
+            "Narayanaguda": [1080, 880],
+            "RTC X Road": [1150, 880],
+            "Ramnagar": [1220, 880],
+            "Shivam Road": [1290, 880],
+            "Uppal Depot": [1360, 880],
+            "KPHB Temple Bus Stop": [730, 670],
+            "Lodha Apartment": [660, 670],
+            "Rainbow Vistas": [590, 670],
+            "Moti Nagar": [520, 670],
+            "Borabanda": [450, 670],
+            "Kalyan Nagar": [380, 670],
+            "Rehmath Nagar": [310, 670],
+            "Miyapur Bus Depot": [870, 530],
+            "KS Bakers": [940, 530],
+            "Cocola": [1010, 530],
+            "JP Nagar": [1080, 530],
+            "Miyapur Allwyn X Road": [1150, 530],
+            "Madinaguda Deepthisrinagar": [1220, 530],
+            "Madinaguda Mythrinagar": [1290, 530],
+            "Madinaguda Myhome": [1360, 530],
+            "Hafeezpet": [1430, 530],
+            "Kondapur RTO": [1500, 530],
+            "Srinagar Hospital": [1570, 530],
+            "Chirec": [1500, 600],
+            "Chittaramma Temple": [1430, 600],
+            "HCU Depot": [1360, 600],
+            "Masidbanda": [1290, 600],
+            "Darga": [1220, 600],
+            "GSM Mall Madinaguda": [870, 670],
+            "Bajaj Electronics Chandanagar": [940, 670],
+            "Ratnadeep Beeramguda": [1010, 670],
+            "Vijetha Beeramguda": [1080, 670],
+            "Boskin Robins Beeramguda": [1150, 670],
+            "Trends Beeramguda": [1220, 670],
+            "Navya Colony Beeramguda": [1290, 670],
+            "BHEL Metro Enclave": [1360, 670],
+            "Beeramguda": [1430, 670],
+        };
+
+        function findInterchangeStations() {
+            const stationCounts = {};
+            const interchangeStations = new Set();
+            
+            Object.values(routes).forEach(stations => {
+                stations.forEach(station => {
+                    stationCounts[station] = (stationCounts[station] || 0) + 1;
+                    if (stationCounts[station] > 1) {
+                        interchangeStations.add(station);
+                    }
+                });
+            });
+            
+            return interchangeStations;
+        }
+
+        const interchangeStations = findInterchangeStations();
+
+        function createMap() {
+            const routeLinesGroup = document.getElementById('route-lines');
+            const stationsGroup = document.getElementById('stations');
+            const labelsGroup = document.getElementById('labels');
+            const legendItems = document.getElementById('legend-items');
+
+            Object.entries(routes).forEach(([routeNum, stations]) => {
+                const color = routeColors[routeNum];
+                const routeCoords = stations
+                    .filter(station => stationPositions[station])
+                    .map(station => stationPositions[station]);
+
+                if (routeCoords.length > 1) {
+                    const pathData = routeCoords.reduce((path, [x, y], i) => {
+                        return i === 0 ? `M ${x} ${y}` : `${path} L ${x} ${y}`;
+                    }, '');
+
+                    const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    outline.setAttribute('d', pathData);
+                    outline.setAttribute('class', 'route-outline');
+                    routeLinesGroup.appendChild(outline);
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    line.setAttribute('d', pathData);
+                    line.setAttribute('class', 'route-line');
+                    line.setAttribute('stroke', color);
+                    routeLinesGroup.appendChild(line);
+                }
+
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                legendItem.innerHTML = `
+                    <div class="legend-line" style="background-color: ${color}"></div>
+                    <div class="legend-text">Route ${routeNum}</div>
+                `;
+                legendItems.appendChild(legendItem);
+            });
+
+            Object.entries(stationPositions).forEach(([station, [x, y]]) => {
+                const stationGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                stationGroup.setAttribute('class', `station-group station-${station.replace(/\s/g, '-')}`);
+
+                if (station === 'BVRITH') {
+                    const hubCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    hubCircle.setAttribute('cx', x);
+                    hubCircle.setAttribute('cy', y);
+                    hubCircle.setAttribute('r', '15');
+                    hubCircle.setAttribute('class', 'hub-station');
+                    hubCircle.setAttribute('fill', '#8b4444');
+                    hubCircle.setAttribute('stroke', '#f2ede4');
+                    hubCircle.setAttribute('stroke-width', '4');
+                    stationsGroup.appendChild(hubCircle);
+
+                    const hubLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    hubLabel.setAttribute('x', x);
+                    hubLabel.setAttribute('y', y + 30);
+                    hubLabel.setAttribute('class', 'station-label');
+                    hubLabel.setAttribute('text-anchor', 'middle');
+                    hubLabel.setAttribute('font-size', '16');
+                    hubLabel.setAttribute('font-weight', 'bold');
+                    hubLabel.textContent = 'BVRITH';
+                    labelsGroup.appendChild(hubLabel);
+
+                } else if (interchangeStations.has(station)) {
+                    const interchange = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    interchange.setAttribute('class', 'interchange-station');
+                    
+                    const outerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    outerCircle.setAttribute('cx', x);
+                    outerCircle.setAttribute('cy', y);
+                    outerCircle.setAttribute('r', '8');
+                    outerCircle.setAttribute('class', 'interchange-circle');
+                    interchange.appendChild(outerCircle);
+                    
+                    const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    innerCircle.setAttribute('cx', x);
+                    innerCircle.setAttribute('cy', y);
+                    innerCircle.setAttribute('r', '4');
+                    innerCircle.setAttribute('class', 'interchange-circle-inner');
+                    interchange.appendChild(innerCircle);
+
+                    stationsGroup.appendChild(interchange);
+                } else {
+                    const regularStation = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    regularStation.setAttribute('cx', x);
+                    regularStation.setAttribute('cy', y);
+                    regularStation.setAttribute('r', '6');
+                    regularStation.setAttribute('class', 'station-circle');
+                    stationsGroup.appendChild(regularStation);
+                }
+
+                if (station !== 'BVRITH') {
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('class', 'station-label');
+                    
+                    const lines = station.split(' ');
+                    const firstLine = lines.slice(0, Math.ceil(lines.length / 2)).join(' ');
+                    const secondLine = lines.slice(Math.ceil(lines.length / 2)).join(' ');
+
+                    let labelX = x;
+                    let labelY = y;
+                    let anchor = 'start';
+                    const offset = 15;
+
+                    const dx = x - 800;
+                    const dy = y - 600;
+
+                    if (Math.abs(dx) > Math.abs(dy)) {
+                        labelX = dx > 0 ? x + offset : x - offset;
+                        anchor = dx > 0 ? 'start' : 'end';
+                    } else {
+                        labelY = dy > 0 ? y + offset : y - offset;
+                        anchor = 'middle';
+                    }
+
+                    label.setAttribute('x', labelX);
+                    label.setAttribute('y', labelY);
+                    label.setAttribute('text-anchor', anchor);
+
+                    const tspan1 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                    tspan1.textContent = firstLine;
+                    label.appendChild(tspan1);
+
+                    if (secondLine) {
+                        const tspan2 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                        tspan2.setAttribute('x', labelX);
+                        tspan2.setAttribute('dy', '1.2em');
+                        tspan2.textContent = secondLine;
+                        label.appendChild(tspan2);
+                    }
+
+                    labelsGroup.appendChild(label);
+                }
+            });
+            addInteractivity();
+        }
+
+        function addInteractivity() {
+            document.querySelectorAll('.route-line').forEach(line => {
+                line.addEventListener('mouseenter', () => {
+                    line.style.strokeWidth = '14';
+                    line.style.filter = 'drop-shadow(0 0 10px rgba(0,0,0,0.4))';
+                });
+                
+                line.addEventListener('mouseleave', () => {
+                    line.style.strokeWidth = '12';
+                    line.style.filter = 'none';
+                });
+            });
+
+            document.querySelectorAll('.legend-item').forEach((item, index) => {
+                const routeLine = document.querySelectorAll('.route-line')[index];
+                if (!routeLine) return;
+                
+                item.addEventListener('mouseenter', () => {
+                    routeLine.style.strokeWidth = '14';
+                    routeLine.style.filter = 'drop-shadow(0 0 10px rgba(0,0,0,0.4))';
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    routeLine.style.strokeWidth = '12';
+                    routeLine.style.filter = 'none';
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', createMap);
+    </script>
+</body>
+</html>
