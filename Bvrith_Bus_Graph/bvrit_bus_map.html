@@ -217,7 +217,7 @@
 
     <div class="compass">N</div>
 
-    <svg class="map-svg" viewBox="0 0 2400 2400" xmlns="http://www.w3.org/2000/svg">
+    <svg class="map-svg" viewBox="0 0 3600 3600" xmlns="http://www.w3.org/2000/svg">
         <!-- Subtle grid pattern -->
         <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -284,18 +284,17 @@
 
         // Calculate positions for 15 routes radiating from BVRITH hub
         function calculateRadialPositions() {
-            const hub = [1200, 1200]; // Center of larger viewBox
+            const hub = [1800, 1800]; // Center of larger canvas
             const positions = { "BVRITH": hub };
             
             Object.entries(routes).forEach(([routeNum, stations], index) => {
-                const angle = (index * 24) - 90; // 24 degrees apart, starting from top
+                const angle = (index * 24) - 90; // 24° spacing (360/15 = 24°)
                 const angleRad = (angle * Math.PI) / 180;
                 
-                // Position all stations along the route
                 stations.forEach((station, stationIndex) => {
                     if (station === "BVRITH") return;
                     
-                    const distance = (stationIndex) * 80; // 80px between stations
+                    const distance = 200 + (stationIndex * 120); // Much larger spacing
                     const x = hub[0] + Math.cos(angleRad) * distance;
                     const y = hub[1] + Math.sin(angleRad) * distance;
                     
@@ -365,14 +364,13 @@
 
             Object.entries(routes).forEach(([routeNum, stations]) => {
                 const color = routeColors[routeNum];
-                
-                // Create straight line from hub to terminus only
-                const hub = stationPositions["BVRITH"];
-                const terminus = stations[stations.length - 1];
-                const terminusPos = stationPositions[terminus];
+                const routeCoords = stations.map(station => stationPositions[station]).filter(Boolean);
 
-                if (hub && terminusPos) {
-                    const pathData = `M ${hub[0]} ${hub[1]} L ${terminusPos[0]} ${terminusPos[1]}`;
+                if (routeCoords.length > 1) {
+                    // Simple straight line connections
+                    const pathData = routeCoords.reduce((path, [x, y], i) => {
+                        return i === 0 ? `M ${x} ${y}` : `${path} L ${x} ${y}`;
+                    }, '');
 
                     const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     outline.setAttribute('d', pathData);
@@ -386,9 +384,10 @@
                     routeLinesGroup.appendChild(line);
 
                     // Add route number at terminus
+                    const lastCoord = routeCoords[routeCoords.length - 1];
                     const routeLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                    routeLabel.setAttribute('x', terminusPos[0]);
-                    routeLabel.setAttribute('y', terminusPos[1] - 20);
+                    routeLabel.setAttribute('x', lastCoord[0]);
+                    routeLabel.setAttribute('y', lastCoord[1] - 20);
                     routeLabel.setAttribute('class', 'station-label');
                     routeLabel.setAttribute('text-anchor', 'middle');
                     routeLabel.setAttribute('font-size', '18');
