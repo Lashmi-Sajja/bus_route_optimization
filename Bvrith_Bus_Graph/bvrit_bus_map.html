@@ -24,6 +24,7 @@
         .map-container {
             max-width: 1400px;
             margin: 0 auto;
+	    top: 30px;
             background: #f2ede4;
             border: 3px solid #8b4513;
             border-radius: 15px;
@@ -31,7 +32,7 @@
             box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
             position: relative;
             width: 95vw;
-            height: 95vh;
+            height: 90vh;
             display: flex;
             flex-direction: column;
         }
@@ -54,7 +55,71 @@
             background-size: 40px 40px;
             border: 2px solid #8b4513;
             border-radius: 8px;
-	    position: relative;
+            position: relative;
+        }
+        
+        .hub-station {
+            fill: #8b4444;
+            stroke: #f2ede4;
+            stroke-width: 4;
+        }
+
+        .interchange-station {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 4;
+        }
+
+        .terminus-station {
+            fill: #4a7a7a;
+            stroke: #f2ede4;
+            stroke-width: 3;
+        }
+
+        .regular-station {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 2;
+        }
+
+        .station-clickable {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .station-clickable:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+        }
+
+        .station-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            max-width: 300px;
+            display: none;
+            z-index: 100;
+        }
+
+        .station-info h3 {
+            margin: 0 0 10px 0;
+            color: #2c1810;
+        }
+
+        .route-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .route-list li {
+            padding: 3px 0;
+            color: #2c1810;
+            font-weight: 600;
         }
         
         .route-line {
@@ -217,7 +282,10 @@
 
     <div class="compass">N</div>
 
-    <svg class="map-svg" viewBox="0 0 3600 3600" xmlns="http://www.w3.org/2000/svg">
+    <svg class="map-svg" viewBox="0 0 3600 3600" xmlns="http://www.w3.org/2000/svg" 
+         role="img" aria-label="BVRITH Bus Network Interactive Map">
+        <title>BVRITH Bus Network Map</title>
+        <desc>Interactive map showing 15 bus routes connecting BVRITH campus to various locations in Hyderabad</desc>
         <!-- Subtle grid pattern -->
         <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -225,10 +293,17 @@
             </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#grid)" />
-        <g id="route-lines"></g>
-        <g id="stations"></g>
-        <g id="labels"></g>
+        <g id="route-lines" role="group" aria-label="Bus route lines"></g>
+        <g id="stations" role="group" aria-label="Bus stations"></g>
+        <g id="labels" role="group" aria-label="Station labels"></g>
     </svg>
+
+    <div class="station-info" id="station-info">
+        <h3 id="station-name"></h3>
+        <p><strong>Station Type:</strong> <span id="station-type"></span></p>
+        <p><strong>Routes:</strong></p>
+        <ul class="route-list" id="route-list"></ul>
+    </div>
 
         <div class="roundel-container">
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -282,30 +357,110 @@
             15: '#8b5a7a'   // Dull Rose
         };
 
-        // Calculate positions for 15 routes radiating from BVRITH hub
-        function calculateRadialPositions() {
-            const hub = [1800, 1800]; // Center of larger canvas
+        // Calculate positions with shared segments and divergence points
+        function calculateSharedRoutePositions() {
+            const hub = [1800, 1800];
             const positions = { "BVRITH": hub };
             
-            Object.entries(routes).forEach(([routeNum, stations], index) => {
-                const angle = (index * 24) - 90; // 24° spacing (360/15 = 24°)
+            // Define major shared segments from hub
+            const sharedSegments = {
+                "JNTU": { angle: 0, routes: [2, 3, 10, 14] },
+                "Kukatpally": { angle: 30, routes: [2, 3, 6, 9, 12] },
+                "Miyapur": { angle: 60, routes: [1, 4, 6, 7, 11] },
+                "Gachibowli": { angle: 90, routes: [1, 6, 11, 14] },
+                "Chandanagar": { angle: 120, routes: [5, 6, 7, 11] },
+                "Erragadda": { angle: 150, routes: [3, 10, 12, 13] },
+                "Secunderabad": { angle: 180, routes: [2, 4, 12] },
+                "Quthbullapur": { angle: 210, routes: [6, 8, 11] },
+                "Bachupally": { angle: 240, routes: [2, 8, 11, 14] },
+                "Nanakramguda": { angle: 270, routes: [1, 6, 11] },
+                "Kokapet": { angle: 300, routes: [1, 6, 11] },
+                "LB Nagar": { angle: 330, routes: [3, 4] }
+            };
+            
+            // Position shared interchange points
+            Object.entries(sharedSegments).forEach(([station, {angle, routes}]) => {
                 const angleRad = (angle * Math.PI) / 180;
+                const x = hub[0] + Math.cos(angleRad) * 300;
+                const y = hub[1] + Math.sin(angleRad) * 300;
+                positions[station] = [x, y];
+            });
+            
+            // Position remaining stations for each route
+            Object.entries(routes).forEach(([routeNum, stations]) => {
+                const routeInt = parseInt(routeNum);
                 
-                stations.forEach((station, stationIndex) => {
-                    if (station === "BVRITH") return;
+                // Find which shared segment this route uses
+                let sharedStation = null;
+                let sharedAngle = 0;
+                
+                for (const [station, {angle, routes: sharedRoutes}] of Object.entries(sharedSegments)) {
+                    if (sharedRoutes.includes(routeInt) && stations.includes(station)) {
+                        sharedStation = station;
+                        sharedAngle = angle;
+                        break;
+                    }
+                }
+                
+                if (sharedStation) {
+                    // Find divergence point and continue from there
+                    const sharedIndex = stations.indexOf(sharedStation);
+                    const remainingStations = stations.slice(sharedIndex + 1);
                     
-                    const distance = 200 + (stationIndex * 120); // Much larger spacing
-                    const x = hub[0] + Math.cos(angleRad) * distance;
-                    const y = hub[1] + Math.sin(angleRad) * distance;
+                    // Calculate divergence angle for this specific route
+                    const routeOffset = sharedSegments[sharedStation].routes.indexOf(routeInt) * 15 - 30;
+                    const divergeAngle = sharedAngle + routeOffset;
+                    const divergeAngleRad = (divergeAngle * Math.PI) / 180;
                     
-                    positions[station] = [x, y];
-                });
+                    remainingStations.forEach((station, index) => {
+                        if (!positions[station]) {
+                            const distance = 450 + (index * 120);
+                            const x = hub[0] + Math.cos(divergeAngleRad) * distance;
+                            const y = hub[1] + Math.sin(divergeAngleRad) * distance;
+                            positions[station] = [x, y];
+                        }
+                    });
+                }
             });
             
             return positions;
         }
 
-        const stationPositions = calculateRadialPositions();
+        function validateRouteData() {
+            const errors = [];
+            
+            // Check if routes object exists
+            if (!routes || typeof routes !== 'object') {
+                errors.push('Routes data is missing or invalid');
+                return errors;
+            }
+            
+            // Validate each route
+            Object.entries(routes).forEach(([routeNum, stations]) => {
+                if (!Array.isArray(stations)) {
+                    errors.push(`Route ${routeNum}: stations must be an array`);
+                    return;
+                }
+                
+                if (stations.length < 2) {
+                    errors.push(`Route ${routeNum}: must have at least 2 stations`);
+                }
+                
+                if (stations[0] !== 'BVRITH') {
+                    errors.push(`Route ${routeNum}: must start with BVRITH`);
+                }
+                
+                // Check for duplicate stations in same route
+                const uniqueStations = new Set(stations);
+                if (uniqueStations.size !== stations.length) {
+                    errors.push(`Route ${routeNum}: contains duplicate stations`);
+                }
+            });
+            
+            return errors;
+        }
+
+        const stationPositions = calculateSharedRoutePositions();
 
         // COMMENTED FUNCTIONS FOR FUTURE REFERENCE:
         
@@ -353,24 +508,72 @@
         }
         */
 
-        // Simplified - no interchange detection needed for straight lines
-        const interchangeStations = new Set();
+        // Find interchange stations and classify station types
+        function findInterchangeStations() {
+            const stationCounts = {};
+            const interchangeStations = new Set();
+            
+            Object.values(routes).forEach(stations => {
+                stations.forEach(station => {
+                    stationCounts[station] = (stationCounts[station] || 0) + 1;
+                    if (stationCounts[station] > 1) {
+                        interchangeStations.add(station);
+                    }
+                });
+            });
+            
+            return interchangeStations;
+        }
+
+        function getStationType(station) {
+            if (station === 'BVRITH') return 'hub';
+            if (interchangeStations.has(station)) return 'interchange';
+            
+            // Check if terminus (last station in any route)
+            for (const stations of Object.values(routes)) {
+                if (stations[stations.length - 1] === station) return 'terminus';
+            }
+            return 'regular';
+        }
+
+        const interchangeStations = findInterchangeStations();
 
         function createMap() {
+            console.log('Creating map...');
             const routeLinesGroup = document.getElementById('route-lines');
             const stationsGroup = document.getElementById('stations');
             const labelsGroup = document.getElementById('labels');
             const legendItems = document.getElementById('legend-items');
 
+            console.log('DOM elements found:', {
+                routeLinesGroup: !!routeLinesGroup,
+                stationsGroup: !!stationsGroup,
+                labelsGroup: !!labelsGroup,
+                legendItems: !!legendItems
+            });
+
+            console.log('Routes data:', Object.keys(routes).length, 'routes');
+            console.log('Station positions:', Object.keys(stationPositions).length, 'positions');
+
             Object.entries(routes).forEach(([routeNum, stations]) => {
                 const color = routeColors[routeNum];
                 const routeCoords = stations.map(station => stationPositions[station]).filter(Boolean);
+                
+                console.log(`Route ${routeNum}:`, stations.length, 'stations,', routeCoords.length, 'coordinates');
 
                 if (routeCoords.length > 1) {
-                    // Simple straight line connections
-                    const pathData = routeCoords.reduce((path, [x, y], i) => {
-                        return i === 0 ? `M ${x} ${y}` : `${path} L ${x} ${y}`;
-                    }, '');
+                    // Simple direct curved path
+                    let pathData = `M ${routeCoords[0][0]} ${routeCoords[0][1]}`;
+                    
+                    for (let i = 1; i < routeCoords.length; i++) {
+                        const [x, y] = routeCoords[i];
+                        const [prevX, prevY] = routeCoords[i-1];
+                        
+                        // Small control point for gentle curve
+                        const controlX = prevX + (x - prevX) * 0.3;
+                        const controlY = prevY + (y - prevY) * 0.3;
+                        pathData += ` Q ${controlX} ${controlY} ${x} ${y}`;
+                    }
 
                     const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     outline.setAttribute('d', pathData);
@@ -406,78 +609,186 @@
                 legendItems.appendChild(legendItem);
             });
 
-            // Render all stations
+            // Render stations with color coding and smart positioning
             Object.entries(stationPositions).forEach(([station, [x, y]]) => {
-                if (station === 'BVRITH') {
-                    const hubCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    hubCircle.setAttribute('cx', x);
-                    hubCircle.setAttribute('cy', y);
-                    hubCircle.setAttribute('r', '15');
-                    hubCircle.setAttribute('fill', '#8b4444');
-                    hubCircle.setAttribute('stroke', '#f2ede4');
-                    hubCircle.setAttribute('stroke-width', '4');
-                    stationsGroup.appendChild(hubCircle);
+                const stationType = getStationType(station);
+                let radius, className;
 
-                    const hubLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                    hubLabel.setAttribute('x', x);
-                    hubLabel.setAttribute('y', y + 30);
-                    hubLabel.setAttribute('class', 'station-label');
-                    hubLabel.setAttribute('text-anchor', 'middle');
-                    hubLabel.setAttribute('font-size', '16');
-                    hubLabel.setAttribute('font-weight', 'bold');
-                    hubLabel.textContent = 'BVRITH';
-                    labelsGroup.appendChild(hubLabel);
-                } else {
-                    const station_circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    station_circle.setAttribute('cx', x);
-                    station_circle.setAttribute('cy', y);
-                    station_circle.setAttribute('r', '6');
-                    station_circle.setAttribute('class', 'station-circle');
-                    stationsGroup.appendChild(station_circle);
-
-                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                    label.setAttribute('x', x);
-                    label.setAttribute('y', y + 20);
-                    label.setAttribute('class', 'station-label');
-                    label.setAttribute('text-anchor', 'middle');
-                    label.setAttribute('font-size', '10');
-                    label.textContent = station;
-                    labelsGroup.appendChild(label);
+                switch(stationType) {
+                    case 'hub':
+                        radius = 15;
+                        className = 'hub-station';
+                        break;
+                    case 'interchange':
+                        radius = 10;
+                        className = 'interchange-station';
+                        break;
+                    case 'terminus':
+                        radius = 8;
+                        className = 'terminus-station';
+                        break;
+                    default:
+                        radius = 6;
+                        className = 'regular-station';
                 }
+
+                const stationCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                stationCircle.setAttribute('cx', x);
+                stationCircle.setAttribute('cy', y);
+                stationCircle.setAttribute('r', radius);
+                stationCircle.setAttribute('class', `${className} station-clickable`);
+                stationCircle.setAttribute('data-station', station);
+                stationsGroup.appendChild(stationCircle);
+
+                // Smart label positioning to avoid overlaps
+                const labelOffset = radius + 15;
+                let labelX = x;
+                let labelY = y + labelOffset;
+                let anchor = 'middle';
+
+                // Position labels based on station location relative to center
+                const centerX = 1800, centerY = 1800;
+                const dx = x - centerX;
+                const dy = y - centerY;
+
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    // Position horizontally
+                    labelX = dx > 0 ? x + labelOffset : x - labelOffset;
+                    labelY = y;
+                    anchor = dx > 0 ? 'start' : 'end';
+                } else {
+                    // Position vertically
+                    labelY = dy > 0 ? y + labelOffset : y - labelOffset;
+                    anchor = 'middle';
+                }
+
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', labelX);
+                label.setAttribute('y', labelY);
+                label.setAttribute('class', 'station-label');
+                label.setAttribute('text-anchor', anchor);
+                label.setAttribute('font-size', stationType === 'hub' ? '14' : '10');
+                label.setAttribute('font-weight', stationType === 'hub' ? 'bold' : 'normal');
+                label.textContent = station;
+                labelsGroup.appendChild(label);
             });
             addInteractivity();
         }
 
+        let eventListeners = [];
+
         function addInteractivity() {
-            document.querySelectorAll('.route-line').forEach(line => {
-                line.addEventListener('mouseenter', () => {
-                    line.style.strokeWidth = '14';
-                    line.style.filter = 'drop-shadow(0 0 10px rgba(0,0,0,0.4))';
-                });
-                
-                line.addEventListener('mouseleave', () => {
-                    line.style.strokeWidth = '12';
-                    line.style.filter = 'none';
-                });
+            // Station click functionality
+            document.querySelectorAll('.station-clickable').forEach(station => {
+                const clickHandler = (e) => {
+                    e.stopPropagation();
+                    const stationName = station.getAttribute('data-station');
+                    showStationInfo(stationName);
+                };
+                station.addEventListener('click', clickHandler);
+                eventListeners.push({element: station, event: 'click', handler: clickHandler});
             });
 
+            // Route hover effects
+            document.querySelectorAll('.route-line').forEach(line => {
+                const enterHandler = () => {
+                    line.style.strokeWidth = '14';
+                    line.style.filter = 'drop-shadow(0 0 10px rgba(0,0,0,0.4))';
+                };
+                const leaveHandler = () => {
+                    line.style.strokeWidth = '12';
+                    line.style.filter = 'none';
+                };
+                
+                line.addEventListener('mouseenter', enterHandler);
+                line.addEventListener('mouseleave', leaveHandler);
+                eventListeners.push({element: line, event: 'mouseenter', handler: enterHandler});
+                eventListeners.push({element: line, event: 'mouseleave', handler: leaveHandler});
+            });
+
+            // Legend hover effects
             document.querySelectorAll('.legend-item').forEach((item, index) => {
                 const routeLine = document.querySelectorAll('.route-line')[index];
                 if (!routeLine) return;
                 
-                item.addEventListener('mouseenter', () => {
+                const enterHandler = () => {
                     routeLine.style.strokeWidth = '14';
                     routeLine.style.filter = 'drop-shadow(0 0 10px rgba(0,0,0,0.4))';
-                });
-                
-                item.addEventListener('mouseleave', () => {
+                };
+                const leaveHandler = () => {
                     routeLine.style.strokeWidth = '12';
                     routeLine.style.filter = 'none';
-                });
+                };
+                
+                item.addEventListener('mouseenter', enterHandler);
+                item.addEventListener('mouseleave', leaveHandler);
+                eventListeners.push({element: item, event: 'mouseenter', handler: enterHandler});
+                eventListeners.push({element: item, event: 'mouseleave', handler: leaveHandler});
             });
         }
 
-        document.addEventListener('DOMContentLoaded', createMap);
+        function cleanup() {
+            eventListeners.forEach(({element, event, handler}) => {
+                element.removeEventListener(event, handler);
+            });
+            eventListeners = [];
+        }
+
+        function showStationInfo(stationName) {
+            if (!stationName || !stationPositions[stationName]) {
+                console.error('Invalid station:', stationName);
+                return;
+            }
+
+            const stationInfo = document.getElementById('station-info');
+            const stationNameEl = document.getElementById('station-name');
+            const stationTypeEl = document.getElementById('station-type');
+            const routeListEl = document.getElementById('route-list');
+
+            if (!stationInfo || !stationNameEl || !stationTypeEl || !routeListEl) {
+                console.error('Required DOM elements not found');
+                return;
+            }
+
+            stationNameEl.textContent = stationName;
+            stationTypeEl.textContent = getStationType(stationName);
+
+            // Find all routes serving this station
+            const servingRoutes = [];
+            Object.entries(routes).forEach(([routeNum, stations]) => {
+                if (stations.includes(stationName)) {
+                    servingRoutes.push(routeNum);
+                }
+            });
+
+            routeListEl.innerHTML = '';
+            servingRoutes.forEach(routeNum => {
+                const li = document.createElement('li');
+                li.style.color = routeColors[routeNum];
+                li.textContent = `Route ${routeNum}`;
+                routeListEl.appendChild(li);
+            });
+
+            stationInfo.style.display = 'block';
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                stationInfo.style.display = 'none';
+            }, 5000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, starting map creation...');
+            try {
+                createMap();
+                console.log('Map creation completed');
+            } catch (error) {
+                console.error('Error creating map:', error);
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', cleanup);
     </script>
 </body>
 </html>
