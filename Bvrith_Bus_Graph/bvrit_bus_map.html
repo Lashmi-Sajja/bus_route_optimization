@@ -48,12 +48,13 @@
         
         .map-svg {
             flex: 1;
-            background: 
+            background:
                 linear-gradient(to right, rgba(139, 69, 19, 0.1) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(139, 69, 19, 0.1) 1px, transparent 1px);
             background-size: 40px 40px;
             border: 2px solid #8b4513;
             border-radius: 8px;
+	    position: relative;
         }
         
         .route-line {
@@ -117,17 +118,38 @@
             text-shadow: 1px 1px 1px #f2ede4, -1px -1px 1px #f2ede4, 1px -1px 1px #f2ede4, -1px 1px 1px #f2ede4;
             white-space: pre;
         }
+
+.roundel-container {
+    position: absolute;
+    top: 109px;   /* adjust so it clears the title */
+    left: 40px;
+    width: 80px;
+    height: 80px;
+    z-index: 20;
+}
         
-        .legend {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 10px;
-            border: 2px solid #d4c4b0;
-        }
+.legend {
+    /* Layout */
+    display: grid;
+    grid-template-columns: repeat(2, auto); /* 🔑 force 2 columns */
+    gap: 6px 12px;
+
+    /* Positioning */
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+
+    /* Box styling */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #d4c4b0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+
+    /* Scroll fallback if still too big */
+    max-height: 15%;
+    overflow-y: auto;
+}
 
         .legend-item {
             display: flex;
@@ -149,15 +171,6 @@
             color: #2c1810;
         }
 
-        .roundel-container {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            width: 80px;
-            height: 80px;
-            z-index: 10;
-        }
-
         .roundel-circle {
             fill: #8b4444;
         }
@@ -169,7 +182,7 @@
         .roundel-text {
             font-family: 'Inter', sans-serif;
             font-weight: 800;
-            font-size: 16px;
+            font-size: 12px;
             fill: #2c1810;
             text-anchor: middle;
             dominant-baseline: central;
@@ -191,15 +204,32 @@
             color: #2c1810;
             font-size: 18px;
         }
-
+	/* Force all paths to have no fill */
+	svg path {
+    	    fill: none !important;
+	}
+	
     </style>
 </head>
 <body>
-    <div class="map-container">
-        <h1 class="map-title">BVRITH Bus Network</h1>
-        
-        <div class="compass">N</div>
-        
+<div class="map-container">
+    <h1 class="map-title">BVRITH Bus Network</h1>
+
+    <div class="compass">N</div>
+
+    <svg class="map-svg" viewBox="0 0 1600 1200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Subtle grid pattern -->
+        <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(100, 80, 60, 0.1)" stroke-width="1"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <g id="route-lines"></g>
+        <g id="stations"></g>
+        <g id="labels"></g>
+    </svg>
+
         <div class="roundel-container">
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="48" class="roundel-circle"></circle>
@@ -211,13 +241,8 @@
         <div class="legend">
             <div id="legend-items"></div>
         </div>
-
-        <svg class="map-svg" viewBox="0 0 1600 1200" xmlns="http://www.w3.org/2000/svg">
-            <g id="route-lines"></g>
-            <g id="stations"></g>
-            <g id="labels"></g>
-        </svg>
     </div>
+</div>
 
     <script>
         // Route data
