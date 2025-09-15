@@ -1,1 +1,20 @@
+# General ignores
+*:Zone.Identifier
+
+# Python virtual environment
+.venv/
+venv/
+bus_optimization_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated files
+*.png
+*.jpg
+*.svg
+
+# Project specific
 JaiShreeRouteBaba/
