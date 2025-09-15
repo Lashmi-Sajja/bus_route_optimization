@@ -217,7 +217,7 @@
 
     <div class="compass">N</div>
 
-    <svg class="map-svg" viewBox="0 0 1600 1200" xmlns="http://www.w3.org/2000/svg">
+    <svg class="map-svg" viewBox="0 0 2400 2400" xmlns="http://www.w3.org/2000/svg">
         <!-- Subtle grid pattern -->
         <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -282,184 +282,36 @@
             15: '#8b5a7a'   // Dull Rose
         };
 
-        const stationPositions = {
-            // Central hub and main interchange stations
-            "BVRITH": [800, 600],
-            "Ameerpet": [600, 400],
-            "Dilsukhnagar": [1000, 400],
-            "Mehdipatnam": [400, 600],
-            "Secunderabad": [1000, 200],
-            "JNTU": [800, 500],
-            "Kukatpally": [800, 300],
-            "Gachibowli": [1200, 600],
+        // Calculate positions for 15 routes radiating from BVRITH hub
+        function calculateRadialPositions() {
+            const hub = [1200, 1200]; // Center of larger viewBox
+            const positions = { "BVRITH": hub };
+            
+            Object.entries(routes).forEach(([routeNum, stations], index) => {
+                const angle = (index * 24) - 90; // 24 degrees apart, starting from top
+                const angleRad = (angle * Math.PI) / 180;
+                
+                // Position all stations along the route
+                stations.forEach((station, stationIndex) => {
+                    if (station === "BVRITH") return;
+                    
+                    const distance = (stationIndex) * 80; // 80px between stations
+                    const x = hub[0] + Math.cos(angleRad) * distance;
+                    const y = hub[1] + Math.sin(angleRad) * distance;
+                    
+                    positions[station] = [x, y];
+                });
+            });
+            
+            return positions;
+        }
 
-            // Route 1 - Horizontal line through center
-            "Kothaguda Signal": [900, 600],
-            "Kondapur": [1000, 600],
-            "Nanakramguda": [1100, 600],
-            "Financial District": [1200, 600],
-            "Kokapet": [1300, 600],
-            "Narsingi": [1300, 700],
-            "Manikonda": [1200, 700],
-            "Shilparamam": [1100, 700],
-            "HCU": [1000, 700],
-            "Central University": [900, 700],
-            "Guttala Begumpet": [800, 700],
-            "Serilingampally": [700, 700],
-            "Miyapur": [600, 700],
-            "BHEL": [500, 700],
-            "Patancheru": [400, 700],
-            "Isnapur": [300, 700],
+        const stationPositions = calculateRadialPositions();
 
-            // Route 2 - Vertical line north
-            "KPHB": [800, 400],
-            "Nizampet": [800, 200],
-            "Bachupally": [800, 100],
-            "Pragathi Nagar": [900, 100],
-            "Quthbullapur": [1000, 100],
-            "Jeedimetla": [1100, 100],
-            "Suraram": [1200, 100],
-            "Subhash Nagar": [1300, 100],
-            "Alwal": [1300, 200],
-            "Bollarum": [1200, 200],
-            "Paradise": [1100, 200],
-            "MG Bus Station": [1200, 300],
-
-            // Route 3 - Diagonal southwest to northeast
-            "Nizampet X Road": [700, 500],
-            "Kukatpally Y Junction": [700, 400],
-            "Moosapet": [600, 300],
-            "Erragadda": [500, 200],
-            "ESI Hospital": [400, 100],
-            "SR Nagar": [500, 300],
-            "Punjagutta": [500, 400],
-            "Somajiguda": [600, 500],
-            "Lakdi Ka Pul": [700, 600],
-            "Assembly": [800, 500],
-            "Nampally": [900, 400],
-            "Kacheguda": [1000, 300],
-            "Malakpet": [1100, 400],
-            "LB Nagar": [1200, 500],
-            "Hayathnagar": [1300, 600],
-
-            // Route 4 - Major horizontal east-west
-            "Lingampally": [200, 600],
-            "Hi-Tech City": [300, 600],
-            "Madhapur": [400, 600],
-            "Durgam Cheruvu": [500, 600],
-            "Jubilee Hills": [600, 600],
-            "Road No. 45": [700, 600],
-            "Banjara Hills": [800, 600],
-            "Begumpet": [900, 600],
-            "Prakash Nagar": [1000, 600],
-            "Rasoolpura": [1100, 600],
-            "Mettuguda": [1200, 600],
-            "Tarnaka": [1300, 600],
-            "Uppal": [1400, 600],
-            "Ramanthapur": [1400, 700],
-            "Nagole": [1300, 800],
-            "Vanasthalipuram": [1200, 800],
-            "Meerpet": [1100, 800],
-            "Saroornagar": [1000, 800],
-            "Aramghar": [900, 800],
-            "Budvel": [800, 800],
-
-            // Route 5 - Diagonal southeast
-            "Chandanagar": [700, 700],
-            "Gajularamaram": [600, 800],
-            "Jagathgirigutta": [500, 900],
-            "Khairatabad": [400, 1000],
-            "Dabirpura": [300, 1100],
-            "Barkas": [200, 1200],
-            "Chandrayangutta": [100, 1300],
-            "Falaknuma": [200, 1400],
-            "Bahadurpura": [300, 1500],
-            "Yakutpura": [400, 1600],
-            "Charminar": [500, 1700],
-            "Purana Pul": [600, 1800],
-            "Afzalgunj": [700, 1900],
-
-            // Additional stations positioned on grid
-            "Kompally": [900, 200],
-            "Balanagar": [700, 300],
-            "Viveka Nagar": [600, 200],
-            "Ameenpur": [500, 100],
-            "Nallagandla": [1100, 700],
-            "GSM Mall": [600, 600],
-            "Mythrinagar": [500, 500],
-            "Deepthisrinagar": [400, 400],
-            "Myhome": [300, 300],
-            "Gangaram": [200, 200],
-            "Lingampally X Roads": [100, 100],
-            "Lingampally BHEL Gate": [200, 100],
-            "Lingampally Vijetha": [300, 200],
-            "BHEL MIG": [400, 300],
-            "BHEL LIG": [500, 400],
-            "RC Puram": [600, 500],
-            "Isnapur X Road": [700, 600],
-            "Muthangi": [800, 700],
-            "ODF": [900, 800],
-
-            // More stations on consistent grid
-            "Lakdawala": [900, 500],
-            "Old Alwal": [1000, 500],
-            "Venkatapuram": [1100, 500],
-            "IG Statue": [1200, 400],
-            "Suchithra": [1300, 300],
-            "Godavari Home": [1400, 200],
-            "Quthbullapur X Road": [1500, 100],
-            "Shapur": [1600, 200],
-
-            "Y Junction Kukatpally Metro": [800, 350],
-            "Moosapet Signal": [650, 350],
-            "ESI": [550, 350],
-            "Yousuf Guda Checkpost": [450, 350],
-            "Krishna Nagar": [350, 350],
-            "Jubilee Hills Checkpost": [250, 350],
-            "Banjara Hills Road 12": [150, 350],
-
-            "Narayanaguda": [1050, 450],
-            "RTC X Road": [1150, 450],
-            "Ramnagar": [1250, 450],
-            "Shivam Road": [1350, 450],
-            "Uppal Depot": [1450, 450],
-
-            "KPHB Temple Bus Stop": [750, 450],
-            "Lodha Apartment": [650, 450],
-            "Rainbow Vistas": [550, 450],
-            "Moti Nagar": [450, 450],
-            "Borabanda": [350, 450],
-            "Kalyan Nagar": [250, 450],
-            "Rehmath Nagar": [150, 450],
-
-            "Miyapur Bus Depot": [650, 650],
-            "KS Bakers": [750, 650],
-            "Cocola": [850, 650],
-            "JP Nagar": [950, 650],
-            "Miyapur Allwyn X Road": [1050, 650],
-            "Madinaguda Deepthisrinagar": [1150, 650],
-            "Madinaguda Mythrinagar": [1250, 650],
-            "Madinaguda Myhome": [1350, 650],
-            "Hafeezpet": [1450, 650],
-            "Kondapur RTO": [1550, 650],
-            "Srinagar Hospital": [1650, 650],
-            "Chirec": [1650, 750],
-            "Chittaramma Temple": [1550, 750],
-            "HCU Depot": [1450, 750],
-            "Masidbanda": [1350, 750],
-            "Darga": [1250, 750],
-
-            "GSM Mall Madinaguda": [650, 750],
-            "Bajaj Electronics Chandanagar": [750, 750],
-            "Ratnadeep Beeramguda": [850, 750],
-            "Vijetha Beeramguda": [950, 750],
-            "Boskin Robins Beeramguda": [1050, 750],
-            "Trends Beeramguda": [1150, 750],
-            "Navya Colony Beeramguda": [1250, 750],
-            "BHEL Metro Enclave": [1350, 750],
-            "Beeramguda": [1450, 750]
-        };
-
+        // COMMENTED FUNCTIONS FOR FUTURE REFERENCE:
+        
+        /* 
+        // Function to find interchange stations (stations shared by multiple routes)
         function findInterchangeStations() {
             const stationCounts = {};
             const interchangeStations = new Set();
@@ -475,8 +327,35 @@
             
             return interchangeStations;
         }
+        */
 
-        const interchangeStations = findInterchangeStations();
+        /*
+        // Function to calculate all station positions along routes (for detailed view)
+        function calculateDetailedRadialPositions() {
+            const hub = [1200, 1200];
+            const positions = { "BVRITH": hub };
+            
+            Object.entries(routes).forEach(([routeNum, stations], index) => {
+                const angle = (index * 24) - 90;
+                const angleRad = (angle * Math.PI) / 180;
+                
+                stations.forEach((station, stationIndex) => {
+                    if (station === "BVRITH") return;
+                    
+                    const distance = (stationIndex) * 80; // 80px between stations
+                    const x = hub[0] + Math.cos(angleRad) * distance;
+                    const y = hub[1] + Math.sin(angleRad) * distance;
+                    
+                    positions[station] = [x, y];
+                });
+            });
+            
+            return positions;
+        }
+        */
+
+        // Simplified - no interchange detection needed for straight lines
+        const interchangeStations = new Set();
 
         function createMap() {
             const routeLinesGroup = document.getElementById('route-lines');
@@ -486,14 +365,14 @@
 
             Object.entries(routes).forEach(([routeNum, stations]) => {
                 const color = routeColors[routeNum];
-                const routeCoords = stations
-                    .filter(station => stationPositions[station])
-                    .map(station => stationPositions[station]);
+                
+                // Create straight line from hub to terminus only
+                const hub = stationPositions["BVRITH"];
+                const terminus = stations[stations.length - 1];
+                const terminusPos = stationPositions[terminus];
 
-                if (routeCoords.length > 1) {
-                    const pathData = routeCoords.reduce((path, [x, y], i) => {
-                        return i === 0 ? `M ${x} ${y}` : `${path} L ${x} ${y}`;
-                    }, '');
+                if (hub && terminusPos) {
+                    const pathData = `M ${hub[0]} ${hub[1]} L ${terminusPos[0]} ${terminusPos[1]}`;
 
                     const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     outline.setAttribute('d', pathData);
@@ -505,6 +384,18 @@
                     line.setAttribute('class', 'route-line');
                     line.setAttribute('stroke', color);
                     routeLinesGroup.appendChild(line);
+
+                    // Add route number at terminus
+                    const routeLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    routeLabel.setAttribute('x', terminusPos[0]);
+                    routeLabel.setAttribute('y', terminusPos[1] - 20);
+                    routeLabel.setAttribute('class', 'station-label');
+                    routeLabel.setAttribute('text-anchor', 'middle');
+                    routeLabel.setAttribute('font-size', '18');
+                    routeLabel.setAttribute('font-weight', 'bold');
+                    routeLabel.setAttribute('fill', color);
+                    routeLabel.textContent = `Route ${routeNum}`;
+                    labelsGroup.appendChild(routeLabel);
                 }
 
                 const legendItem = document.createElement('div');
@@ -516,16 +407,13 @@
                 legendItems.appendChild(legendItem);
             });
 
+            // Render all stations
             Object.entries(stationPositions).forEach(([station, [x, y]]) => {
-                const stationGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                stationGroup.setAttribute('class', `station-group station-${station.replace(/\s/g, '-')}`);
-
                 if (station === 'BVRITH') {
                     const hubCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                     hubCircle.setAttribute('cx', x);
                     hubCircle.setAttribute('cy', y);
                     hubCircle.setAttribute('r', '15');
-                    hubCircle.setAttribute('class', 'hub-station');
                     hubCircle.setAttribute('fill', '#8b4444');
                     hubCircle.setAttribute('stroke', '#f2ede4');
                     hubCircle.setAttribute('stroke-width', '4');
@@ -540,75 +428,21 @@
                     hubLabel.setAttribute('font-weight', 'bold');
                     hubLabel.textContent = 'BVRITH';
                     labelsGroup.appendChild(hubLabel);
-
-                } else if (interchangeStations.has(station)) {
-                    const interchange = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-                    interchange.setAttribute('class', 'interchange-station');
-                    
-                    const outerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    outerCircle.setAttribute('cx', x);
-                    outerCircle.setAttribute('cy', y);
-                    outerCircle.setAttribute('r', '8');
-                    outerCircle.setAttribute('class', 'interchange-circle');
-                    interchange.appendChild(outerCircle);
-                    
-                    const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    innerCircle.setAttribute('cx', x);
-                    innerCircle.setAttribute('cy', y);
-                    innerCircle.setAttribute('r', '4');
-                    innerCircle.setAttribute('class', 'interchange-circle-inner');
-                    interchange.appendChild(innerCircle);
-
-                    stationsGroup.appendChild(interchange);
                 } else {
-                    const regularStation = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    regularStation.setAttribute('cx', x);
-                    regularStation.setAttribute('cy', y);
-                    regularStation.setAttribute('r', '6');
-                    regularStation.setAttribute('class', 'station-circle');
-                    stationsGroup.appendChild(regularStation);
-                }
+                    const station_circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    station_circle.setAttribute('cx', x);
+                    station_circle.setAttribute('cy', y);
+                    station_circle.setAttribute('r', '6');
+                    station_circle.setAttribute('class', 'station-circle');
+                    stationsGroup.appendChild(station_circle);
 
-                if (station !== 'BVRITH') {
                     const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', x);
+                    label.setAttribute('y', y + 20);
                     label.setAttribute('class', 'station-label');
-                    
-                    const lines = station.split(' ');
-                    const firstLine = lines.slice(0, Math.ceil(lines.length / 2)).join(' ');
-                    const secondLine = lines.slice(Math.ceil(lines.length / 2)).join(' ');
-
-                    let labelX = x;
-                    let labelY = y;
-                    let anchor = 'start';
-                    const offset = 15;
-
-                    const dx = x - 800;
-                    const dy = y - 600;
-
-                    if (Math.abs(dx) > Math.abs(dy)) {
-                        labelX = dx > 0 ? x + offset : x - offset;
-                        anchor = dx > 0 ? 'start' : 'end';
-                    } else {
-                        labelY = dy > 0 ? y + offset : y - offset;
-                        anchor = 'middle';
-                    }
-
-                    label.setAttribute('x', labelX);
-                    label.setAttribute('y', labelY);
-                    label.setAttribute('text-anchor', anchor);
-
-                    const tspan1 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-                    tspan1.textContent = firstLine;
-                    label.appendChild(tspan1);
-
-                    if (secondLine) {
-                        const tspan2 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-                        tspan2.setAttribute('x', labelX);
-                        tspan2.setAttribute('dy', '1.2em');
-                        tspan2.textContent = secondLine;
-                        label.appendChild(tspan2);
-                    }
-
+                    label.setAttribute('text-anchor', 'middle');
+                    label.setAttribute('font-size', '10');
+                    label.textContent = station;
                     labelsGroup.appendChild(label);
                 }
             });
