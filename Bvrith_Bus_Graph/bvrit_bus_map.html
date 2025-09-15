@@ -182,6 +182,39 @@
             fill: #2c1810;
             text-shadow: 1px 1px 1px #f2ede4, -1px -1px 1px #f2ede4, 1px -1px 1px #f2ede4, -1px 1px 1px #f2ede4;
             white-space: pre;
+            pointer-events: none; /* Prevent labels from blocking station clicks */
+        }
+
+        /* Hide labels on zoom out, show on zoom in */
+        .station-label {
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .map-svg:hover .station-label {
+            opacity: 1;
+        }
+
+        /* Reduce clutter by hiding regular station labels initially */
+        .regular-station + text {
+            opacity: 0.6;
+            font-size: 8px;
+        }
+
+        .regular-station:hover + text,
+        .regular-station.highlighted + text {
+            opacity: 1;
+            font-size: 10px;
+        }
+
+        /* Station grouping for overlapping areas */
+        .station-group {
+            cursor: pointer;
+        }
+
+        .station-group:hover .station-label {
+            opacity: 1;
+            font-weight: bold;
         }
 
 .roundel-container {
@@ -357,70 +390,167 @@
             15: '#8b5a7a'   // Dull Rose
         };
 
-        // Calculate positions with shared segments and divergence points
-        function calculateSharedRoutePositions() {
-            const hub = [1800, 1800];
-            const positions = { "BVRITH": hub };
-            
-            // Define major shared segments from hub
-            const sharedSegments = {
-                "JNTU": { angle: 0, routes: [2, 3, 10, 14] },
-                "Kukatpally": { angle: 30, routes: [2, 3, 6, 9, 12] },
-                "Miyapur": { angle: 60, routes: [1, 4, 6, 7, 11] },
-                "Gachibowli": { angle: 90, routes: [1, 6, 11, 14] },
-                "Chandanagar": { angle: 120, routes: [5, 6, 7, 11] },
-                "Erragadda": { angle: 150, routes: [3, 10, 12, 13] },
-                "Secunderabad": { angle: 180, routes: [2, 4, 12] },
-                "Quthbullapur": { angle: 210, routes: [6, 8, 11] },
-                "Bachupally": { angle: 240, routes: [2, 8, 11, 14] },
-                "Nanakramguda": { angle: 270, routes: [1, 6, 11] },
-                "Kokapet": { angle: 300, routes: [1, 6, 11] },
-                "LB Nagar": { angle: 330, routes: [3, 4] }
+        // Convert GPS coordinates to SVG positions using actual data
+        function calculateRealPositions() {
+            // GPS coordinate mapping from locations_with_coords.csv
+            const gpsCoords = {
+                "BVRITH": [17.54865, 78.3856], // College Campus
+                "JNTU": [17.4933, 78.3915],
+                "Kukatpally": [17.4922, 78.3996],
+                "KPHB": [17.4944, 78.3998],
+                "Miyapur": [17.4933, 78.3635],
+                "Gachibowli": [17.4401, 78.3489],
+                "Secunderabad": [17.4375, 78.4483], // Using Ameerpet as close reference
+                "Bachupally": [17.5543, 78.3635],
+                "Chandanagar": [17.4932, 78.3266],
+                "Erragadda": [17.4477, 78.4367],
+                "Kondapur": [17.4584, 78.3729],
+                "Nanakramguda": [17.4401, 78.3489], // Near Gachibowli
+                "Kokapet": [17.4202, 78.3847], // Using Darga
+                "LB Nagar": [17.355, 78.5521],
+                "Dilsukhnagar": [17.3685, 78.5247],
+                "Pragathi Nagar": [17.5184, 78.3979],
+                "Quthbullapur": [17.5172, 78.4518],
+                "Jeedimetla": [17.5176, 78.4602],
+                "Alwal": [17.5097, 78.5132],
+                "Paradise": [17.4375, 78.4483], // Using Ameerpet
+                "MG Bus Station": [17.4375, 78.4483], // Using Ameerpet
+                "Nizampet X Road": [17.5271, 78.3848],
+                "Moosapet": [17.4635, 78.4232],
+                "ESI Hospital": [17.4434, 78.4369],
+                "SR Nagar": [17.4429, 78.4489],
+                "Ameerpet": [17.4375, 78.4483],
+                "Punjagutta": [17.4239, 78.4524],
+                "Hi-Tech City": [17.4401, 78.3489], // Near Gachibowli
+                "Madhapur": [17.4931, 78.3332], // Using Madinaguda
+                "Jubilee Hills": [17.4235, 78.4205],
+                "Banjara Hills": [17.414, 78.4344],
+                "Begumpet": [17.4375, 78.4483], // Using Ameerpet
+                "Tarnaka": [17.4295, 78.5323],
+                "Uppal": [17.4039, 78.5597],
+                "Ramanthapur": [17.4014, 78.545],
+                "Kompally": [17.5377, 78.4912],
+                "Lingampally": [17.4984, 78.3193],
+                "Patancheru": [17.5315, 78.2645],
+                "Isnapur": [17.5496, 78.2049],
+                "BHEL": [17.4975, 78.3076],
+                "Madinaguda": [17.4931, 78.3332],
+                "Hafeezpet": [17.4936, 78.3568],
+                "Kothaguda Signal": [17.4695, 78.373],
+                "Financial District": [17.4401, 78.3489], // Near Gachibowli
+                "Narsingi": [17.4202, 78.3847], // Using Darga
+                "Manikonda": [17.4744, 78.3651], // Using Masidbanda
+                "HCU": [17.4401, 78.3489], // Near Gachibowli
+                "Serilingampally": [17.4932, 78.3266], // Using Chandanagar
+                "Gajularamaram": [17.5228, 78.4345],
+                "Khairatabad": [17.4124, 78.46],
+                "Charminar": [17.37815, 78.42078],
+                "Falaknagar": [17.355, 78.5521], // Using LB Nagar area
+                "Mehdipatnam": [17.395, 78.4401],
+                "Kukatpally Y Junction": [17.4937, 78.3994],
+                "Assembly": [17.4149, 78.4669], // Using Secretariat
+                "Nampally": [17.4004, 78.4878], // Using King Koti
+                "Kacheguda": [17.4004, 78.4878], // Using King Koti
+                "Malakpet": [17.3685, 78.5247], // Using Dilsukhnagar
+                "Hayathnagar": [17.355, 78.5521], // Using LB Nagar
+                "Suraram": [17.528, 78.4568],
+                "Subhash Nagar": [17.4792, 78.5596], // Using AS Rao Nagar
+                "Bollarum": [17.5552, 78.4079],
+                "GSM Mall": [17.4939, 78.3335],
+                "Mythrinagar": [17.4922, 78.3355],
+                "Deepthisrinagar": [17.4907, 78.3358],
+                "Myhome": [17.4955, 78.3337],
+                "Gangaram": [17.496, 78.332],
+                "Lingampally X Roads": [17.483, 78.3168],
+                "Lingampally BHEL Gate": [17.4947, 78.321],
+                "Lingampally Vijetha": [17.4984, 78.3193],
+                "BHEL MIG": [17.4988, 78.3064],
+                "BHEL LIG": [17.4975, 78.3076],
+                "RC Puram": [17.5311, 78.3074],
+                "Isnapur X Road": [17.5611, 78.2648],
+                "Muthangi": [17.5696, 78.262],
+                "ODF": [17.51, 78.399],
+                "Lakdawala": [17.5002, 78.307],
+                "Old Alwal": [17.5097, 78.5132],
+                "Bollaram": [17.5552, 78.4079],
+                "Venkatapuram": [17.5186, 78.5178],
+                "IG Statue": [17.4007, 78.4866],
+                "Suchithra": [17.5258, 78.4783],
+                "Godavari Home": [17.4935, 78.3262],
+                "Quthbullapur X Road": [17.5172, 78.4518],
+                "Shapur": [17.5292, 78.4481],
+                "Y Junction Kukatpally Metro": [17.4937, 78.3994],
+                "Moosapet Signal": [17.4635, 78.4232],
+                "ESI": [17.4434, 78.4369],
+                "Yousuf Guda Checkpost": [17.4359, 78.4296],
+                "Krishna Nagar": [17.4137, 78.435],
+                "Jubilee Hills Checkpost": [17.4235, 78.4205],
+                "Banjara Hills Road 12": [17.414, 78.4344],
+                "Narayanaguda": [17.399, 78.4865],
+                "RTC X Road": [17.4064, 78.4906],
+                "Ramnagar": [17.4067, 78.5045],
+                "Shivam Road": [17.4071, 78.511],
+                "Uppal Depot": [17.4039, 78.5597],
+                "Nizampet": [17.5271, 78.3848],
+                "Balanagar": [17.4715, 78.449],
+                "Somajiguda": [17.4239, 78.4524], // Using Punjagutta
+                "Lakdi Ka Pul": [17.4124, 78.46], // Using Khairatabad
+                "Habsiguda": [17.4295, 78.5323], // Using Tarnaka
+                "KPHB Temple Bus Stop": [17.4948, 78.4025],
+                "Lodha Apartment": [17.4549, 78.3792],
+                "Rainbow Vistas": [17.4936, 78.3882],
+                "Moti Nagar": [17.4569, 78.4208],
+                "Borabanda": [17.4582, 78.4201],
+                "Kalyan Nagar": [17.4469, 78.4967],
+                "Rehmath Nagar": [17.4312, 78.4143],
+                "Miyapur Bus Depot": [17.5129, 78.3601],
+                "KS Bakers": [17.4926, 78.392],
+                "Cocola": [17.493, 78.4032],
+                "JP Nagar": [17.5, 78.42],
+                "Miyapur Allwyn X Road": [17.5009, 78.3762],
+                "Madinaguda Deepthisrinagar": [17.4907, 78.3358],
+                "Madinaguda Mythrinagar": [17.4922, 78.3355],
+                "Madinaguda Myhome": [17.4955, 78.3337],
+                "Kondapur RTO": [17.4573, 78.3672],
+                "Kothaguda X Road": [17.4695, 78.373],
+                "Srinagar Hospital": [17.4695, 78.373], // Using Kothaguda
+                "Chirec": [17.4634, 78.3591],
+                "Chittaramma Temple": [17.4695, 78.373], // Using Kothaguda
+                "HCU Depot": [17.4401, 78.3489], // Near Gachibowli
+                "Masidbanda": [17.4744, 78.3651],
+                "Darga": [17.4202, 78.3847],
+                "GSM Mall Madinaguda": [17.4939, 78.3335],
+                "Bajaj Electronics Chandanagar": [17.4932, 78.3266],
+                "Ratnadeep Beeramguda": [17.5227, 78.317],
+                "Vijetha Beeramguda": [17.5227, 78.317],
+                "Boskin Robins Beeramguda": [17.5242, 78.3184],
+                "Trends Beeramguda": [17.5242, 78.3184],
+                "Navya Colony Beeramguda": [17.5246, 78.3191],
+                "BHEL Metro Enclave": [17.5229, 78.3172],
+                "Beeramguda": [17.5208, 78.316]
             };
             
-            // Position shared interchange points
-            Object.entries(sharedSegments).forEach(([station, {angle, routes}]) => {
-                const angleRad = (angle * Math.PI) / 180;
-                const x = hub[0] + Math.cos(angleRad) * 300;
-                const y = hub[1] + Math.sin(angleRad) * 300;
-                positions[station] = [x, y];
-            });
+            // Convert GPS to SVG coordinates
+            // Find bounds of all coordinates
+            const lats = Object.values(gpsCoords).map(coord => coord[0]);
+            const lngs = Object.values(gpsCoords).map(coord => coord[1]);
+            const minLat = Math.min(...lats);
+            const maxLat = Math.max(...lats);
+            const minLng = Math.min(...lngs);
+            const maxLng = Math.max(...lngs);
             
-            // Position remaining stations for each route
-            Object.entries(routes).forEach(([routeNum, stations]) => {
-                const routeInt = parseInt(routeNum);
+            const positions = {};
+            
+            Object.entries(gpsCoords).forEach(([station, [lat, lng]]) => {
+                // Normalize to 0-1 range, then scale to SVG canvas (with padding)
+                const normalizedLat = (lat - minLat) / (maxLat - minLat);
+                const normalizedLng = (lng - minLng) / (maxLng - minLng);
                 
-                // Find which shared segment this route uses
-                let sharedStation = null;
-                let sharedAngle = 0;
+                // Map to SVG canvas (3600x3600) with 300px padding
+                const x = 300 + (normalizedLng * 3000);
+                const y = 300 + ((1 - normalizedLat) * 3000); // Flip Y axis for SVG
                 
-                for (const [station, {angle, routes: sharedRoutes}] of Object.entries(sharedSegments)) {
-                    if (sharedRoutes.includes(routeInt) && stations.includes(station)) {
-                        sharedStation = station;
-                        sharedAngle = angle;
-                        break;
-                    }
-                }
-                
-                if (sharedStation) {
-                    // Find divergence point and continue from there
-                    const sharedIndex = stations.indexOf(sharedStation);
-                    const remainingStations = stations.slice(sharedIndex + 1);
-                    
-                    // Calculate divergence angle for this specific route
-                    const routeOffset = sharedSegments[sharedStation].routes.indexOf(routeInt) * 15 - 30;
-                    const divergeAngle = sharedAngle + routeOffset;
-                    const divergeAngleRad = (divergeAngle * Math.PI) / 180;
-                    
-                    remainingStations.forEach((station, index) => {
-                        if (!positions[station]) {
-                            const distance = 450 + (index * 120);
-                            const x = hub[0] + Math.cos(divergeAngleRad) * distance;
-                            const y = hub[1] + Math.sin(divergeAngleRad) * distance;
-                            positions[station] = [x, y];
-                        }
-                    });
-                }
+                positions[station] = [x, y];
             });
             
             return positions;
@@ -460,7 +590,55 @@
             return errors;
         }
 
-        const stationPositions = calculateSharedRoutePositions();
+        const stationPositions = calculateRealPositions();
+        
+        // Smart label positioning to avoid overlaps
+        function calculateLabelPositions(stationPositions) {
+            const labelPositions = {};
+            const usedPositions = new Set();
+            const minDistance = 80; // Minimum distance between labels
+            
+            Object.entries(stationPositions).forEach(([station, [x, y]]) => {
+                const possiblePositions = [
+                    [x, y - 30],      // Top
+                    [x + 25, y - 20], // Top-right
+                    [x + 30, y],      // Right
+                    [x + 25, y + 20], // Bottom-right
+                    [x, y + 30],      // Bottom
+                    [x - 25, y + 20], // Bottom-left
+                    [x - 30, y],      // Left
+                    [x - 25, y - 20]  // Top-left
+                ];
+                
+                // Find first position that doesn't overlap
+                let bestPosition = possiblePositions[0];
+                let bestDistance = 0;
+                
+                for (const pos of possiblePositions) {
+                    let minDistToOthers = Infinity;
+                    
+                    for (const usedPos of usedPositions) {
+                        const dist = Math.sqrt(
+                            Math.pow(pos[0] - usedPos[0], 2) + 
+                            Math.pow(pos[1] - usedPos[1], 2)
+                        );
+                        minDistToOthers = Math.min(minDistToOthers, dist);
+                    }
+                    
+                    if (minDistToOthers > bestDistance) {
+                        bestDistance = minDistToOthers;
+                        bestPosition = pos;
+                    }
+                    
+                    if (minDistToOthers >= minDistance) break;
+                }
+                
+                labelPositions[station] = bestPosition;
+                usedPositions.add(bestPosition);
+            });
+            
+            return labelPositions;
+        }
 
         // COMMENTED FUNCTIONS FOR FUTURE REFERENCE:
         
@@ -562,17 +740,38 @@
                 console.log(`Route ${routeNum}:`, stations.length, 'stations,', routeCoords.length, 'coordinates');
 
                 if (routeCoords.length > 1) {
-                    // Simple direct curved path
-                    let pathData = `M ${routeCoords[0][0]} ${routeCoords[0][1]}`;
+                    // Simplify overlapping route segments
+                    const simplifiedCoords = [];
+                    simplifiedCoords.push(routeCoords[0]);
                     
-                    for (let i = 1; i < routeCoords.length; i++) {
-                        const [x, y] = routeCoords[i];
-                        const [prevX, prevY] = routeCoords[i-1];
+                    for (let i = 1; i < routeCoords.length - 1; i++) {
+                        const prev = routeCoords[i-1];
+                        const curr = routeCoords[i];
+                        const next = routeCoords[i+1];
                         
-                        // Small control point for gentle curve
-                        const controlX = prevX + (x - prevX) * 0.3;
-                        const controlY = prevY + (y - prevY) * 0.3;
-                        pathData += ` Q ${controlX} ${controlY} ${x} ${y}`;
+                        // Skip points that are too close to previous point
+                        const distToPrev = Math.sqrt(
+                            Math.pow(curr[0] - prev[0], 2) + Math.pow(curr[1] - prev[1], 2)
+                        );
+                        
+                        if (distToPrev > 30) { // Minimum distance between route points
+                            simplifiedCoords.push(curr);
+                        }
+                    }
+                    simplifiedCoords.push(routeCoords[routeCoords.length - 1]);
+                    
+                    // Create smooth path with offset for overlapping routes
+                    const routeOffset = (parseInt(routeNum) % 3 - 1) * 3; // -3, 0, or 3 pixel offset
+                    let pathData = `M ${simplifiedCoords[0][0] + routeOffset} ${simplifiedCoords[0][1] + routeOffset}`;
+                    
+                    for (let i = 1; i < simplifiedCoords.length; i++) {
+                        const [x, y] = simplifiedCoords[i];
+                        const [prevX, prevY] = simplifiedCoords[i-1];
+                        
+                        // Smooth curve with slight offset
+                        const controlX = prevX + (x - prevX) * 0.5 + routeOffset;
+                        const controlY = prevY + (y - prevY) * 0.5 + routeOffset;
+                        pathData += ` Q ${controlX} ${controlY} ${x + routeOffset} ${y + routeOffset}`;
                     }
 
                     const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -610,6 +809,8 @@
             });
 
             // Render stations with color coding and smart positioning
+            const labelPositions = calculateLabelPositions(stationPositions);
+            
             Object.entries(stationPositions).forEach(([station, [x, y]]) => {
                 const stationType = getStationType(station);
                 let radius, className;
@@ -640,27 +841,13 @@
                 stationCircle.setAttribute('data-station', station);
                 stationsGroup.appendChild(stationCircle);
 
-                // Smart label positioning to avoid overlaps
-                const labelOffset = radius + 15;
-                let labelX = x;
-                let labelY = y + labelOffset;
+                // Use smart label positioning
+                const [labelX, labelY] = labelPositions[station];
                 let anchor = 'middle';
-
-                // Position labels based on station location relative to center
-                const centerX = 1800, centerY = 1800;
-                const dx = x - centerX;
-                const dy = y - centerY;
-
-                if (Math.abs(dx) > Math.abs(dy)) {
-                    // Position horizontally
-                    labelX = dx > 0 ? x + labelOffset : x - labelOffset;
-                    labelY = y;
-                    anchor = dx > 0 ? 'start' : 'end';
-                } else {
-                    // Position vertically
-                    labelY = dy > 0 ? y + labelOffset : y - labelOffset;
-                    anchor = 'middle';
-                }
+                
+                // Determine text anchor based on label position relative to station
+                if (labelX > x + 10) anchor = 'start';
+                else if (labelX < x - 10) anchor = 'end';
 
                 const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
                 label.setAttribute('x', labelX);
