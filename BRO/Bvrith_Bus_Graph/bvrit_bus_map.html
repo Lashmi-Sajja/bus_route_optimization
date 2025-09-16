@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BVRITH Bus Network - London Underground Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            top: 30px;
+            background: #f2ede4;
+            border: 3px solid #8b4513;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+            position: relative;
+            width: 95vw;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c1810;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .map-svg {
+            flex: 1;
+            background:
+                linear-gradient(to right, rgba(139, 69, 19, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 69, 19, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            border: 2px solid #8b4513;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .hub-station {
+            fill: #8b4444;
+            stroke: #f2ede4;
+            stroke-width: 4;
+        }
+
+        .interchange-station {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 4;
+        }
+
+        .terminus-station {
+            fill: #4a7a7a;
+            stroke: #f2ede4;
+            stroke-width: 3;
+        }
+
+        .regular-station {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 2;
+        }
+
+        .station-clickable {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .station-clickable:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+        }
+
+        .station-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            max-width: 300px;
+            display: none;
+            z-index: 100;
+        }
+
+        .station-info h3 {
+            margin: 0 0 10px 0;
+            color: #2c1810;
+        }
+
+        .route-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .route-list li {
+            padding: 3px 0;
+            color: #2c1810;
+            font-weight: 600;
+        }
+
+        /* Enhanced route line styling */
+        .route-outline {
+            stroke: #ffffff;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            opacity: 0.8;
+        }
+
+        .route-line {
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .route-line:hover {
+            stroke-width: 8;
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.3));
+        }
+
+        /* Merged route styling for shared segments */
+        .merged-route-outline {
+            stroke: #ffffff;
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            opacity: 0.9;
+        }
+
+        .merged-route-line {
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke: #2c1810;
+        }
+
+        /* Route indicators for merged segments */
+        .route-indicator {
+            width: 4px;
+            height: 4px;
+            stroke-width: 0;
+        }
+
+        .station-group {
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .station-group:hover {
+            transform: scale(1.1);
+        }
+
+        .station-circle {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 2;
+            transition: all 0.2s ease;
+        }
+
+        /* Different station types */
+        .hub-station .station-circle {
+            fill: #8b4444;
+            stroke: #f2ede4;
+            stroke-width: 3;
+            r: 8;
+        }
+
+        .interchange-station .station-circle {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 3;
+            r: 7;
+        }
+
+        .terminus-station .station-circle {
+            fill: #4a7a7a;
+            stroke: #f2ede4;
+            stroke-width: 2;
+            r: 6;
+        }
+
+        .regular-station .station-circle {
+            fill: #f2ede4;
+            stroke: #2c1810;
+            stroke-width: 2;
+            r: 5;
+        }
+
+        /* Route color rings for interchange stations */
+        .route-ring {
+            fill: none;
+            stroke-width: 2;
+            opacity: 0.8;
+        }
+
+        .station-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 10px;
+            fill: #2c1810;
+            text-shadow: 1px 1px 1px #f2ede4, -1px -1px 1px #f2ede4, 1px -1px 1px #f2ede4, -1px 1px 1px #f2ede4;
+            opacity: 1;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .route-number-badge {
+            font-family: 'Inter', sans-serif;
+            font-weight: bold;
+            font-size: 8px;
+            fill: #ffffff;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .roundel-container {
+            position: absolute;
+            top: 109px;
+            left: 40px;
+            width: 80px;
+            height: 80px;
+            z-index: 20;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 6px 12px;
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 2px solid #d4c4b0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #2c1810;
+        }
+
+        .legend-line {
+            width: 30px;
+            height: 4px;
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+
+        .legend-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c1810;
+        }
+
+        .roundel-circle {
+            fill: #8b4444;
+        }
+
+        .roundel-bar {
+            fill: #f2ede4;
+        }
+
+        .roundel-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            fill: #2c1810;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .compass {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #8b4513;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c1810;
+            font-size: 18px;
+        }
+
+        /* Force all paths to have no fill */
+        svg path {
+            fill: none !important;
+        }
+    </style>
+</head>
+<body>
+<div class="map-container">
+    <h1 class="map-title">BVRITH Bus Network</h1>
+
+    <div class="compass">N</div>
+
+    <svg class="map-svg" viewBox="0 0 3600 3600" xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="BVRITH Bus Network Interactive Map">
+        <title>BVRITH Bus Network Map</title>
+        <desc>Interactive map showing 15 bus routes connecting BVRITH campus to various locations in Hyderabad</desc>
+        
+        <!-- Grid pattern -->
+        <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(100, 80, 60, 0.1)" stroke-width="1"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        
+        <g id="route-outlines" role="group" aria-label="Route outlines"></g>
+        <g id="route-lines" role="group" aria-label="Bus route lines"></g>
+        <g id="stations" role="group" aria-label="Bus stations"></g>
+        <g id="labels" role="group" aria-label="Station labels"></g>
+    </svg>
+
+    <div class="station-info" id="station-info">
+        <h3 id="station-name"></h3>
+        <p><strong>Station Type:</strong> <span id="station-type"></span></p>
+        <p><strong>Routes:</strong></p>
+        <ul class="route-list" id="route-list"></ul>
+    </div>
+
+    <div class="roundel-container">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" class="roundel-circle"></circle>
+            <rect x="0" y="40" width="100" height="20" class="roundel-bar"></rect>
+            <text x="50" y="50" class="roundel-text">BUS NETWORK</text>
+        </svg>
+    </div>
+
+    <div class="legend">
+        <div id="legend-items"></div>
+    </div>
+</div>
+
+<script>
+// Route data will be loaded from routes.json
+let routes = {};
+
+// Improved color scheme with better contrast and distinction
+const routeColors = {
+    1: '#DC143C',   // Crimson
+    2: '#1E90FF',   // Dodger Blue
+    3: '#FF4500',   // Orange Red
+    4: '#32CD32',   // Lime Green
+    5: '#9932CC',   // Dark Orchid
+    6: '#FFD700',   // Gold
+    7: '#FF1493',   // Deep Pink
+    8: '#00CED1',   // Dark Turquoise
+    9: '#FF8C00',   // Dark Orange
+    10: '#8B4513',  // Saddle Brown
+    11: '#228B22',  // Forest Green
+    12: '#DA70D6',  // Orchid
+    13: '#B22222',  // Fire Brick
+    14: '#4169E1',  // Royal Blue
+    15: '#CD853F'   // Peru
+};
+
+// Schematic positioning optimized for readability
+function calculateSchematicPositions() {
+    return {
+        "BVRITH": [1800, 1800],
+        "JNTU": [1800, 1650],
+        "Kukatpally": [1800, 1500],
+        "KPHB": [1800, 1350],
+        "Miyapur": [1350, 1650],
+        "Gachibowli": [1350, 1800],
+        "Secunderabad": [2700, 450],
+        "Bachupally": [1800, 1050],
+        "Chandanagar": [1650, 1950],
+        "Erragadda": [2250, 1800],
+        "Kondapur": [1500, 1800],
+        "Nanakramguda": [1200, 1800],
+        "Kokapet": [900, 1800],
+        "LB Nagar": [2850, 1950],
+        "Dilsukhnagar": [3000, 1950],
+        "Pragathi Nagar": [1800, 900],
+        "Quthbullapur": [1800, 750],
+        "Jeedimetla": [1800, 600],
+        "Alwal": [1950, 450],
+        "Paradise": [2550, 450],
+        "MG Bus Station": [2700, 300],
+        "Nizampet X Road": [1950, 1800],
+        "Moosapet": [2100, 1800],
+        "ESI Hospital": [2400, 1800],
+        "SR Nagar": [2550, 1800],
+        "Ameerpet": [2700, 1800],
+        "Punjagutta": [2850, 1800],
+        "Hi-Tech City": [1200, 1950],
+        "Madhapur": [1050, 1950],
+        "Jubilee Hills": [1950, 1950],
+        "Banjara Hills": [2250, 1950],
+        "Begumpet": [2700, 1650],
+        "Tarnaka": [2850, 1650],
+        "Uppal": [3000, 1650],
+        "Ramanthapur": [3150, 1650],
+        "Kompally": [1950, 1200],
+        "Lingampally": [1350, 1650],
+        "Patancheru": [1050, 1650],
+        "Isnapur": [900, 1650],
+        "BHEL": [1200, 1650],
+        "Madinaguda": [1500, 1650],
+        "Hafeezpet": [1650, 1650],
+        "Kothaguda Signal": [1650, 1800],
+        "Financial District": [1050, 1800],
+        "Narsingi": [750, 1800],
+        "Manikonda": [600, 1800],
+        "HCU": [450, 1800],
+        "Serilingampally": [1500, 1500],
+        "Gajularamaram": [1500, 2100],
+        "Khairatabad": [2100, 2100],
+        "Charminar": [2250, 2700],
+        "Mehdipatnam": [2150, 2100],
+        "Assembly": [3300, 1800],
+        "Nampally": [3450, 1800],
+        "Malakpet": [3150, 1950],
+        "Hayathnagar": [2700, 1950],
+        "Suraram": [1800, 450],
+        "Subhash Nagar": [2100, 450],
+        "Bollarum": [2250, 450],
+        "GSM Mall": [1350, 1650],
+        "Mythrinagar": [1275, 1650],
+        "Deepthisrinagar": [1200, 1650],
+        "Myhome": [1425, 1650],
+        "Gangaram": [1575, 1725],
+        "Lingampally X Roads": [1275, 1650],
+        "Lingampally BHEL Gate": [1225, 1650],
+        "Lingampally Vijetha": [1175, 1650],
+        "BHEL MIG": [1125, 1650],
+        "BHEL LIG": [1075, 1650],
+        "RC Puram": [1025, 1650],
+        "Muthangi": [975, 1650],
+        "ODF": [925, 1650],
+        "Central University": [375, 1800],
+        "Guttala Begumpet": [300, 1800],
+        "Shilparamam": [525, 1800],
+        "Kukatpally Y Junction": [1800, 1575],
+        "Somajiguda": [2775, 1875],
+        "Lakdi Ka Pul": [3075, 1875],
+        "Kacheguda": [3375, 1875],
+        "Darga": [675, 1800],
+        "Masidbanda": [600, 1875]
+    };
+}
+
+// Function to find shared route segments
+function findSharedSegments() {
+    const segments = {};
+    const shared = {};
+    
+    // Build segments map
+    for (const [routeId, stations] of Object.entries(routes)) {
+        for (let i = 0; i < stations.length - 1; i++) {
+            const segment = `${stations[i]}-${stations[i + 1]}`;
+            const reverseSegment = `${stations[i + 1]}-${stations[i]}`;
+            
+            const key = segment < reverseSegment ? segment : reverseSegment;
+            
+            if (!segments[key]) {
+                segments[key] = [];
+            }
+            segments[key].push(parseInt(routeId));
+        }
+    }
+    
+    // Find shared segments
+    for (const [segment, routeIds] of Object.entries(segments)) {
+        if (routeIds.length > 1) {
+            shared[segment] = routeIds;
+        }
+    }
+    
+    return shared;
+}
+
+// Function to calculate station types
+function calculateStationTypes() {
+    const stationRoutes = {};
+    
+    // Count routes per station
+    for (const [routeId, stations] of Object.entries(routes)) {
+        stations.forEach(station => {
+            if (!stationRoutes[station]) {
+                stationRoutes[station] = [];
+            }
+            stationRoutes[station].push(parseInt(routeId));
+        });
+    }
+    
+    const stationTypes = {};
+    for (const [station, routeList] of Object.entries(stationRoutes)) {
+        if (station === "BVRITH") {
+            stationTypes[station] = "hub";
+        } else if (routeList.length >= 4) {
+            stationTypes[station] = "interchange";
+        } else if (routeList.length >= 2) {
+            stationTypes[station] = "interchange";
+        } else {
+            // Check if it's a terminus
+            let isTerminus = false;
+            for (const [routeId, stations] of Object.entries(routes)) {
+                if (stations[0] === station || stations[stations.length - 1] === station) {
+                    if (station !== "BVRITH") {
+                        isTerminus = true;
+                        break;
+                    }
+                }
+            }
+            stationTypes[station] = isTerminus ? "terminus" : "regular";
+        }
+    }
+    
+    return { stationTypes, stationRoutes };
+}
+
+// Function to create path data with proper angles
+function createPath(stations, positions) {
+    let path = '';
+    for (let i = 0; i < stations.length; i++) {
+        const pos = positions[stations[i]];
+        if (!pos) continue;
+        
+        if (i === 0) {
+            path += `M ${pos[0]} ${pos[1]}`;
+        } else {
+            path += ` L ${pos[0]} ${pos[1]}`;
+        }
+    }
+    return path;
+}
+
+// Main initialization function
+async function initializeMap() {
+    try {
+        const response = await fetch('routes.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        routes = await response.json();
+    } catch (error) {
+        console.error("Could not load route data:", error);
+        // Optionally, display an error message to the user on the map
+        return;
+    }
+
+    const svg = document.querySelector('.map-svg');
+    const positions = calculateSchematicPositions();
+    const sharedSegments = findSharedSegments();
+    const { stationTypes, stationRoutes } = calculateStationTypes();
+    
+    // Clear existing content
+    document.getElementById('route-outlines').innerHTML = '';
+    document.getElementById('route-lines').innerHTML = '';
+    document.getElementById('stations').innerHTML = '';
+    document.getElementById('labels').innerHTML = '';
+    
+    // Draw route outlines first
+    for (const [routeId, stations] of Object.entries(routes)) {
+        const pathData = createPath(stations, positions);
+        if (pathData) {
+            const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            outline.setAttribute('d', pathData);
+            outline.setAttribute('class', 'route-outline');
+            outline.setAttribute('data-route', routeId);
+            document.getElementById('route-outlines').appendChild(outline);
+        }
+    }
+    
+    // Draw route lines
+    for (const [routeId, stations] of Object.entries(routes)) {
+        const pathData = createPath(stations, positions);
+        if (pathData) {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            line.setAttribute('d', pathData);
+            line.setAttribute('class', 'route-line');
+            line.setAttribute('stroke', routeColors[routeId]);
+            line.setAttribute('data-route', routeId);
+            line.addEventListener('mouseover', () => highlightRoute(routeId));
+            line.addEventListener('mouseout', () => unhighlightRoute(routeId));
+            document.getElementById('route-lines').appendChild(line);
+        }
+    }
+    
+    // Draw stations
+    const processedStations = new Set();
+    for (const [station, pos] of Object.entries(positions)) {
+        if (processedStations.has(station)) continue;
+        processedStations.add(station);
+        
+        const stationType = stationTypes[station] || 'regular';
+        const routeList = stationRoutes[station] || [];
+        
+        // Create station group
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', `station-group ${stationType}-station`);
+        group.setAttribute('data-station', station);
+        
+        // Main station circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', pos[0]);
+        circle.setAttribute('cy', pos[1]);
+        circle.setAttribute('class', 'station-circle');
+        
+        // Set radius based on station type
+        const radius = {
+            'hub': 8,
+            'interchange': 7,
+            'terminus': 6,
+            'regular': 5
+        }[stationType];
+        circle.setAttribute('r', radius);
+        
+        group.appendChild(circle);
+        
+        // Add route color rings for interchange stations
+        if (stationType === 'interchange' && routeList.length > 1) {
+            routeList.forEach((routeId, index) => {
+                const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                ring.setAttribute('cx', pos[0]);
+                ring.setAttribute('cy', pos[1]);
+                ring.setAttribute('r', radius + 2 + (index * 2));
+                ring.setAttribute('class', 'route-ring');
+                ring.setAttribute('stroke', routeColors[routeId]);
+                group.appendChild(ring);
+            });
+        }
+        
+        // Add click handler
+        group.addEventListener('click', () => showStationInfo(station, stationType, routeList));
+        group.addEventListener('mouseover', () => highlightStation(station));
+        group.addEventListener('mouseout', () => unhighlightStation(station));
+        
+        document.getElementById('stations').appendChild(group);
+        
+        // Add station label
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', pos[0]);
+        label.setAttribute('y', pos[1] - radius - 8);
+        label.setAttribute('class', 'station-label');
+        label.textContent = station;
+        
+        document.getElementById('labels').appendChild(label);
+    }
+    
+    // Create legend
+    createLegend();
+}
+
+// Function to highlight route
+function highlightRoute(routeId) {
+    const routeLines = document.querySelectorAll(`[data-route="${routeId}"]`);
+    routeLines.forEach(line => {
+        line.style.strokeWidth = line.classList.contains('route-outline') ? '12px' : '8px';
+        line.style.opacity = '1';
+    });
+    
+    // Dim other routes
+    const allLines = document.querySelectorAll('.route-line, .route-outline');
+    allLines.forEach(line => {
+        if (line.getAttribute('data-route') !== routeId) {
+            line.style.opacity = '0.3';
+        }
+    });
+}
+
+// Function to unhighlight route
+function unhighlightRoute(routeId) {
+    const allLines = document.querySelectorAll('.route-line, .route-outline');
+    allLines.forEach(line => {
+        line.style.strokeWidth = '';
+        line.style.opacity = '';
+    });
+}
+
+// Function to highlight station
+function highlightStation(station) {
+    const stationGroup = document.querySelector(`[data-station="${station}"]`);
+    if (stationGroup) {
+        stationGroup.style.transform = 'scale(1.2)';
+        stationGroup.style.filter = 'drop-shadow(0 0 8px rgba(0,0,0,0.4))';
+    }
+}
+
+// Function to unhighlight station
+function unhighlightStation(station) {
+    const stationGroup = document.querySelector(`[data-station="${station}"]`);
+    if (stationGroup) {
+        stationGroup.style.transform = '';
+        stationGroup.style.filter = '';
+    }
+}
+
+// Function to show station information
+function showStationInfo(station, stationType, routeList) {
+    const infoPanel = document.getElementById('station-info');
+    const stationName = document.getElementById('station-name');
+    const stationTypeSpan = document.getElementById('station-type');
+    const routeListUl = document.getElementById('route-list');
+    
+    stationName.textContent = station;
+    stationTypeSpan.textContent = stationType.charAt(0).toUpperCase() + stationType.slice(1);
+    
+    routeListUl.innerHTML = '';
+    routeList.forEach(routeId => {
+        const li = document.createElement('li');
+        li.style.color = routeColors[routeId];
+        li.textContent = `Route ${routeId}`;
+        routeListUl.appendChild(li);
+    });
+    
+    infoPanel.style.display = 'block';
+    
+    // Hide after 5 seconds
+    setTimeout(() => {
+        infoPanel.style.display = 'none';
+    }, 5000);
+}
+
+// Function to create legend
+function createLegend() {
+    const legendContainer = document.getElementById('legend-items');
+    legendContainer.innerHTML = '';
+    
+    // Create legend items for each route
+    for (const [routeId, stations] of Object.entries(routes)) {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        
+        const line = document.createElement('div');
+        line.className = 'legend-line';
+        line.style.backgroundColor = routeColors[routeId];
+        
+        const text = document.createElement('span');
+        text.className = 'legend-text';
+        text.textContent = `${routeId}`;
+        
+        item.appendChild(line);
+        item.appendChild(text);
+        legendContainer.appendChild(item);
+        
+        // Add hover effect to legend
+        item.addEventListener('mouseover', () => highlightRoute(routeId));
+        item.addEventListener('mouseout', () => unhighlightRoute(routeId));
+        item.style.cursor = 'pointer';
+    }
+}
+
+// Add station type legend
+function addStationTypeLegend() {
+    const legendContainer = document.getElementById('legend-items');
+    
+    // Add separator
+    const separator = document.createElement('div');
+    separator.style.gridColumn = '1 / -1';
+    separator.style.height = '1px';
+    separator.style.backgroundColor = '#ccc';
+    separator.style.margin = '8px 0';
+    legendContainer.appendChild(separator);
+    
+    // Station types
+    const stationTypes = [
+        { type: 'Hub', color: '#8b4444', description: 'Main campus' },
+        { type: 'Interchange', color: '#f2ede4', description: '2+ routes' },
+        { type: 'Terminus', color: '#4a7a7a', description: 'End station' },
+        { type: 'Regular', color: '#f2ede4', description: 'Regular stop' }
+    ];
+    
+    stationTypes.forEach(({ type, color, description }) => {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.style.gridColumn = '1 / -1';
+        
+        const circle = document.createElement('div');
+        circle.style.width = '12px';
+        circle.style.height = '12px';
+        circle.style.borderRadius = '50%';
+        circle.style.backgroundColor = color;
+        circle.style.border = '2px solid #2c1810';
+        circle.style.marginRight = '8px';
+        
+        const text = document.createElement('span');
+        text.className = 'legend-text';
+        text.style.fontSize = '10px';
+        text.textContent = `${type} - ${description}`;
+        
+        item.appendChild(circle);
+        item.appendChild(text);
+        legendContainer.appendChild(item);
+    });
+}
+
+// Initialize the map when page loads
+document.addEventListener('DOMContentLoaded', async () => {
+    await initializeMap();
+    addStationTypeLegend();
+    
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.key >= '1' && e.key <= '9') {
+            const routeId = e.key;
+            if (routes[routeId]) {
+                highlightRoute(routeId);
+                setTimeout(() => unhighlightRoute(routeId), 3000);
+            }
+        }
+        
+        if (e.key === 'Escape') {
+            document.getElementById('station-info').style.display = 'none';
+        }
+    });
+    
+    // Add resize handler
+    window.addEventListener('resize', () => {
+        // Adjust viewbox if needed
+        const svg = document.querySelector('.map-svg');
+        const container = document.querySelector('.map-container');
+        const aspectRatio = container.offsetWidth / container.offsetHeight;
+        
+        if (aspectRatio > 1) {
+            svg.setAttribute('viewBox', '0 0 3600 3600');
+        } else {
+            svg.setAttribute('viewBox', '0 0 3600 3600');
+        }
+    });
+});
+
+// Add route search functionality
+function searchRoute(query) {
+    const results = [];
+    const searchTerm = query.toLowerCase();
+    
+    for (const [routeId, stations] of Object.entries(routes)) {
+        const matchingStations = stations.filter(station => 
+            station.toLowerCase().includes(searchTerm)
+        );
+        
+        if (matchingStations.length > 0) {
+            results.push({
+                routeId,
+                stations: matchingStations,
+                color: routeColors[routeId]
+            });
+        }
+    }
+    
+    return results;
+}
+
+// Add route planning functionality
+function findRoutes(from, to) {
+    const fromLower = from.toLowerCase();
+    const toLower = to.toLowerCase();
+    const routeOptions = [];
+    
+    for (const [routeId, stations] of Object.entries(routes)) {
+        const fromIndex = stations.findIndex(s => s.toLowerCase().includes(fromLower));
+        const toIndex = stations.findIndex(s => s.toLowerCase().includes(toLower));
+        
+        if (fromIndex !== -1 && toIndex !== -1) {
+            const path = fromIndex < toIndex ? 
+                stations.slice(fromIndex, toIndex + 1) :
+                stations.slice(toIndex, fromIndex + 1).reverse();
+            
+            routeOptions.push({
+                routeId,
+                path,
+                color: routeColors[routeId],
+                distance: Math.abs(toIndex - fromIndex)
+            });
+        }
+    }
+    
+    return routeOptions.sort((a, b) => a.distance - b.distance);
+}
+
+// Export functions for potential external use
+window.BusNetworkMap = {
+    highlightRoute,
+    unhighlightRoute,
+    searchRoute,
+    findRoutes,
+    showStationInfo
+};
+</script>
+</body>
+</html>
