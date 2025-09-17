@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyderabad Bus Network - NetworkX Tube Map</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+        
+        #network {
+            width: 100%;
+            height: 800px;
+            background: #f8f9fa;
+        }
+        
+        .node {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .node.hub {
+            fill: #e74c3c !important;
+            stroke: #c0392b;
+            stroke-width: 3px;
+        }
+        
+        .node:hover {
+            stroke: #2c3e50;
+            stroke-width: 3px;
+        }
+        
+        .link {
+            stroke-width: 2px;
+            opacity: 0.6;
+        }
+        
+        .node-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-anchor: middle;
+            pointer-events: none;
+            fill: #2c3e50;
+        }
+        
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 3px;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hyderabad Bus Network</h1>
+            <p>NetworkX Generated Tube Map - College Campus Hub System</p>
+        </div>
+        <div style="position: relative;">
+            <svg id="network"></svg>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #3498db;"></div>
+                    <span>Route 9</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #2ecc71;"></div>
+                    <span>Route 10</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #f39c12;"></div>
+                    <span>Route 13</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #9b59b6;"></div>
+                    <span>Route 14</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e67e22;"></div>
+                    <span>Route 15</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load network data
+        fetch('network_data.json')
+            .then(response => response.json())
+            .then(data => {
+                createTubeMap(data);
+            });
+
+        function createTubeMap(data) {
+            const svg = d3.select("#network");
+            const width = 1400;
+            const height = 800;
+            
+            svg.attr("width", width).attr("height", height);
+            
+            const routeColors = {
+                'Route 9': '#3498db',
+                'Route 10': '#2ecc71',
+                'Route 13': '#f39c12',
+                'Route 14': '#9b59b6',
+                'Route 15': '#e67e22'
+            };
+            
+            // Create links
+            const links = svg.selectAll(".link")
+                .data(data.links)
+                .enter().append("line")
+                .attr("class", "link")
+                .attr("x1", d => {
+                    const source = data.nodes.find(n => n.id === d.source);
+                    return source ? source.x : 0;
+                })
+                .attr("y1", d => {
+                    const source = data.nodes.find(n => n.id === d.source);
+                    return source ? source.y : 0;
+                })
+                .attr("x2", d => {
+                    const target = data.nodes.find(n => n.id === d.target);
+                    return target ? target.x : 0;
+                })
+                .attr("y2", d => {
+                    const target = data.nodes.find(n => n.id === d.target);
+                    return target ? target.y : 0;
+                })
+                .attr("stroke", d => routeColors[d.route] || '#95a5a6');
+            
+            // Create nodes
+            const nodes = svg.selectAll(".node")
+                .data(data.nodes)
+                .enter().append("circle")
+                .attr("class", d => d.isHub ? "node hub" : "node")
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y)
+                .attr("r", d => d.isHub ? 8 : 5)
+                .attr("fill", d => {
+                    if (d.isHub) return '#e74c3c';
+                    return d.routes.length > 1 ? '#34495e' : routeColors[d.routes[0]] || '#95a5a6';
+                })
+                .on("mouseover", function(event, d) {
+                    d3.select(this).attr("r", d.isHub ? 12 : 8);
+                    
+                    // Show tooltip
+                    const tooltip = d3.select("body").append("div")
+                        .attr("class", "tooltip")
+                        .style("position", "absolute")
+                        .style("background", "rgba(0,0,0,0.8)")
+                        .style("color", "white")
+                        .style("padding", "10px")
+                        .style("border-radius", "5px")
+                        .style("pointer-events", "none")
+                        .style("opacity", 0);
+                    
+                    tooltip.html(`<strong>${d.name}</strong><br>Routes: ${d.routes.join(', ')}`)
+                        .style("left", (event.pageX + 10) + "px")
+                        .style("top", (event.pageY - 10) + "px")
+                        .transition().duration(200).style("opacity", 1);
+                })
+                .on("mouseout", function(event, d) {
+                    d3.select(this).attr("r", d.isHub ? 8 : 5);
+                    d3.selectAll(".tooltip").remove();
+                });
+            
+            // Add labels for important nodes
+            const labels = svg.selectAll(".node-label")
+                .data(data.nodes.filter(d => d.isHub || d.routes.length > 1))
+                .enter().append("text")
+                .attr("class", "node-label")
+                .attr("x", d => d.x)
+                .attr("y", d => d.y - 12)
+                .text(d => d.name.length > 15 ? d.name.substring(0, 15) + '...' : d.name);
+        }
+    </script>
+</body>
+</html>

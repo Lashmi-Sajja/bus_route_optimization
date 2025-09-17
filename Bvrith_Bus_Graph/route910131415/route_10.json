@@ -1,0 +1,23 @@
+{
+  "routes": {
+    "route_10": {
+      "stops": [
+        "COLLEGE CAMPUS",
+        "JNTU",
+        "ERRAGADDA",
+        "SR NAGAR",
+        "AMEERPET",
+        "PUNJAGUTTA",
+        "NARAYANAGUDA",
+        "RTC X ROAD",
+        "RAMNAGAR",
+        "SHIVAM ROAD",
+        "RAMANTHAAPUR",
+        "UPPAL depot"
+      ]
+    }
+  },
+  "summary": {
+    "total_stops_route_10": 12
+  }
+}

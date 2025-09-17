@@ -1,0 +1,22 @@
+{
+  "routes": {
+    "route_9": {
+      "stops": [
+        "COLLEGE CAMPUS",
+        "Y JUNCTION & KUKATPALLY METRO",
+        "KUKATPALLY",
+        "MOOSAPET SIGNAL",
+        "ERRAGADDA",
+        "ESI",
+        "YOUSUF GUDA CHECKPOST",
+        "KRISHNA NAGAR",
+        "JUBLI HILLS CHECK POST",
+        "Banjara hills (Road no:12)",
+        "MEHADIPATNAM"
+      ]
+    }
+  },
+  "summary": {
+    "total_stops_route_9": 11
+  }
+}
