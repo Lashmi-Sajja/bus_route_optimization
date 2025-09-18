@@ -99,3 +99,20 @@
     Understood that the quality of the optimization output is directly tied to the quality of the input data.
 
     Practiced iterating on model inputs, moving from simple placeholders to more realistic, graph-based estimations to generate a more meaningful and practical solution.
+
+Data Integration Learnings:
+
+1. Data Consistency is Crucial: The project's route data was scattered across multiple files and directories. A key learning is the importance of establishing a
+      single source of truth for critical data like routes and stops to prevent inconsistencies and simplify the data pipeline.
+
+   2. The Value of a Modular Pipeline: The process was broken into distinct stages: time-matrix generation, data integration, and solving. This modularity was
+      essential. When we discovered the time-matrix generation script was blocked by a missing file, we could still proceed by using the pre-existing time_matrix.json
+      to validate the rest of the pipeline. This demonstrates that a well-designed, staged pipeline is resilient and easier to debug.
+
+   3. Relative Paths Are a Common Pitfall: The solver failed initially due to a FileNotFoundError. The cause was an incorrect relative path (../) in the code, which
+      assumed the script would be run from a different directory. The learning here is to always be mindful of the execution context and write code with robust path
+      handling, for instance, by constructing absolute paths or paths relative to the project root.
+
+   4. Integration Requires End-to-End Testing: Simply producing the final data file (final_model_data.json) wasn't enough. The task was only truly complete after
+      running the VRP solver and confirming it could successfully consume the data and produce a solution. This highlights the need for end-to-end verification to
+      confirm that all parts of a system work together as expected.
