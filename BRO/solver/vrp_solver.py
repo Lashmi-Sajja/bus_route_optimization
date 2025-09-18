@@ -182,7 +182,7 @@ class VRPSolver:
 
 def main():
     """Main function to run VRP solver"""
-    solver = VRPSolver('../OR_Tools/final_model_data.json')
+    solver = VRPSolver('OR_Tools/final_model_data.json')
     solution = solver.solve()
     
     if solution:
