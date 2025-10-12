@@ -29,16 +29,23 @@ class VRPSolver:
         time_callback_index = self.routing.RegisterTransitCallback(time_callback)
         self.routing.SetArcCostEvaluatorOfAllVehicles(time_callback_index)
         
-        # Add capacity constraint
+        # Add capacity constraint with variable capacities
         def demand_callback(from_index):
             from_node = self.manager.IndexToNode(from_index)
             return self.data['demands'][from_node]
         
         demand_callback_index = self.routing.RegisterUnaryTransitCallback(demand_callback)
+        
+        # Use variable capacities if available
+        if 'vehicle_capacities' in self.data:
+            capacities = self.data['vehicle_capacities']
+        else:
+            capacities = [self.data['vehicle_capacity']] * self.data['num_vehicles']
+        
         self.routing.AddDimensionWithVehicleCapacity(
             demand_callback_index,
             0,  # null capacity slack
-            [self.data['vehicle_capacity']] * self.data['num_vehicles'],
+            capacities,
             True,  # start cumul to zero
             'Capacity'
         )
@@ -57,10 +64,10 @@ class VRPSolver:
         solution = self.routing.SolveWithParameters(search_parameters)
         
         if solution:
-            return self._extract_solution(solution)
+            return self._extract_solution(solution, capacities)
         return None
     
-    def _extract_solution(self, solution):
+    def _extract_solution(self, solution, capacities):
         """Extract routes from solution"""
         routes = []
         total_time = 0
@@ -94,21 +101,28 @@ class VRPSolver:
             })
             
             if len(route_stops) > 2:  # More than just depot start/end
+                bus_capacity = capacities[vehicle_id]
                 routes.append({
                     'bus_id': f'Bus_{vehicle_id + 1}',
                     'stops': route_stops,
                     'total_time_minutes': route_time,
                     'students_served': route_load,
-                    'capacity_utilization': route_load / self.data['vehicle_capacity']
+                    'capacity_utilization': route_load / bus_capacity,
+                    'bus_capacity': bus_capacity
                 })
                 total_time += route_time
+        
+        # Calculate average capacity utilization weighted by capacity
+        total_capacity = sum(r['bus_capacity'] for r in routes)
+        total_students = sum(r['students_served'] for r in routes)
+        avg_capacity = total_students / total_capacity if total_capacity > 0 else 0
         
         return {
             'routes': routes,
             'summary': {
                 'total_buses_used': len(routes),
                 'total_time_minutes': total_time,
-                'total_students_served': sum(r['students_served'] for r in routes),
-                'average_capacity_utilization': sum(r['capacity_utilization'] for r in routes) / len(routes) if routes else 0
+                'total_students_served': total_students,
+                'average_capacity_utilization': avg_capacity
             }
         }

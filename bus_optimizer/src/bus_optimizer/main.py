@@ -6,22 +6,20 @@ from .vrp_solver import VRPSolver
 
 def main():
     """Run bus route optimization"""
-    # Load data from BRO's final model data
-    data_path = Path(__file__).parent.parent.parent.parent / "BRO" / "OR_Tools" / "final_model_data.json"
-    
-    if not data_path.exists():
-        print(f"❌ Data file not found: {data_path}")
-        return
-    
     print("🚌 Bus Route Optimization System")
     print("=" * 50)
     
-    # Load and process data
-    print("📊 Loading data...")
-    data = load_data(data_path)
-    print(f"   Stops: {len(data['stops'])}")
-    print(f"   Buses: {data['num_vehicles']}")
-    print(f"   Total demand: {sum(data['demands'])} students")
+    # Load and process data from BRO data files
+    print("📊 Loading data from BRO/data...")
+    try:
+        data = load_data()
+        print(f"   Stops: {len(data['stops'])}")
+        print(f"   Buses: {data['num_vehicles']}")
+        print(f"   Bus capacities: {data['vehicle_capacities']}")
+        print(f"   Total demand: {sum(data['demands'])} students")
+    except Exception as e:
+        print(f"❌ Error loading data: {e}")
+        return
     
     # Solve optimization
     print("\n🔄 Solving optimization...")
