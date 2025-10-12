@@ -1,0 +1,302 @@
+{
+  "routes": [
+    {
+      "bus_id": "Bus_1",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "LANGAR HOUSE",
+          "students": 5
+        },
+        {
+          "stop": "LINGAMPALLY X ROADS",
+          "students": 22
+        },
+        {
+          "stop": "PATANCHERU",
+          "students": 23
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 166,
+      "students_served": 50,
+      "capacity_utilization": 1.0
+    },
+    {
+      "bus_id": "Bus_6",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "BEERAMGUDA",
+          "students": 13
+        },
+        {
+          "stop": "R C PURAM",
+          "students": 13
+        },
+        {
+          "stop": "ISNAPUR  ROAD",
+          "students": 6
+        },
+        {
+          "stop": "Suncity",
+          "students": 18
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 212,
+      "students_served": 50,
+      "capacity_utilization": 1.0
+    },
+    {
+      "bus_id": "Bus_7",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "MUTHANGI",
+          "students": 12
+        },
+        {
+          "stop": "ISNAPUR",
+          "students": 18
+        },
+        {
+          "stop": "SANGAREDDY X ROAD",
+          "students": 5
+        },
+        {
+          "stop": "Sangareddy",
+          "students": 10
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 206,
+      "students_served": 45,
+      "capacity_utilization": 0.9
+    },
+    {
+      "bus_id": "Bus_8",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "GACHIBOWLI",
+          "students": 22
+        },
+        {
+          "stop": "Upperpally Pillar no 175",
+          "students": 15
+        },
+        {
+          "stop": "KALIMANDIR",
+          "students": 11
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 153,
+      "students_served": 48,
+      "capacity_utilization": 0.96
+    },
+    {
+      "bus_id": "Bus_9",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "CALAVARY TEMPLE",
+          "students": 12
+        },
+        {
+          "stop": "ASHOK NAGAR",
+          "students": 5
+        },
+        {
+          "stop": "KONDAPUR -RTO",
+          "students": 21
+        },
+        {
+          "stop": "CHIREC",
+          "students": 8
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 134,
+      "students_served": 46,
+      "capacity_utilization": 0.92
+    },
+    {
+      "bus_id": "Bus_10",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "KOTHAGUDA X ROAD",
+          "students": 24
+        },
+        {
+          "stop": "KONDAPUR",
+          "students": 12
+        },
+        {
+          "stop": "HAFEEZPET",
+          "students": 7
+        },
+        {
+          "stop": "JYOTHI THEATRE",
+          "students": 7
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 84,
+      "students_served": 50,
+      "capacity_utilization": 1.0
+    },
+    {
+      "bus_id": "Bus_12",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "ALLWYN COLONY X  ROAD",
+          "students": 25
+        },
+        {
+          "stop": "MADINAGUDA",
+          "students": 11
+        },
+        {
+          "stop": "CHANDANAGAR",
+          "students": 9
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 57,
+      "students_served": 45,
+      "capacity_utilization": 0.9
+    },
+    {
+      "bus_id": "Bus_13",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "JP NAGAR",
+          "students": 5
+        },
+        {
+          "stop": "ALLWYN COLONYROAD",
+          "students": 8
+        },
+        {
+          "stop": "BHASHYAM SCHOOL",
+          "students": 12
+        },
+        {
+          "stop": "MIYAPUR X ROAD",
+          "students": 18
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 60,
+      "students_served": 43,
+      "capacity_utilization": 0.86
+    },
+    {
+      "bus_id": "Bus_14",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "MIYAPUR BUS DEPOT",
+          "students": 22
+        },
+        {
+          "stop": "MIYAPUR",
+          "students": 25
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 39,
+      "students_served": 47,
+      "capacity_utilization": 0.94
+    },
+    {
+      "bus_id": "Bus_15",
+      "stops": [
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        },
+        {
+          "stop": "NIZAMPET X ROAD",
+          "students": 19
+        },
+        {
+          "stop": "HYDERNAGAR",
+          "students": 23
+        },
+        {
+          "stop": "COLLEGE CAMPUS",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 24,
+      "students_served": 42,
+      "capacity_utilization": 0.84
+    }
+  ],
+  "summary": {
+    "total_buses_used": 10,
+    "total_time_minutes": 1135,
+    "total_students_served": 466,
+    "average_capacity_utilization": 0.932
+  }
+}
