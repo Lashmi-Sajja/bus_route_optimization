@@ -9,12 +9,19 @@ class VRPSolver:
         self.routing = None
         
     def solve(self):
-        """Solve the VRP problem"""
-        # Create routing index manager
+        """Solve the VRP problem with one-way routes to terminus stops"""
+        # Create routing index manager - use different end points for one-way routes
+        terminus_indices = []
+        for i, stop in enumerate(self.data['stops']):
+            if stop.startswith("TERMINUS_"):
+                terminus_indices.append(i)
+        
+        # Create manager with depot start and terminus ends
         self.manager = pywrapcp.RoutingIndexManager(
             len(self.data['time_matrix']),
             self.data['num_vehicles'],
-            self.data['depot']
+            [self.data['depot']] * self.data['num_vehicles'],  # All start from BVRITH
+            terminus_indices[:self.data['num_vehicles']]  # Each ends at different terminus
         )
         
         # Create routing model
@@ -36,11 +43,8 @@ class VRPSolver:
         
         demand_callback_index = self.routing.RegisterUnaryTransitCallback(demand_callback)
         
-        # Use variable capacities if available
-        if 'vehicle_capacities' in self.data:
-            capacities = self.data['vehicle_capacities']
-        else:
-            capacities = [self.data['vehicle_capacity']] * self.data['num_vehicles']
+        # Use variable capacities
+        capacities = self.data['vehicle_capacities']
         
         self.routing.AddDimensionWithVehicleCapacity(
             demand_callback_index,
@@ -49,9 +53,6 @@ class VRPSolver:
             True,  # start cumul to zero
             'Capacity'
         )
-        
-        # Set maximum vehicles (will use as many as needed)
-        self.routing.SetMaximumNumberOfActiveVehicles(self.data['num_vehicles'])
         
         # Set search parameters
         search_parameters = pywrapcp.DefaultRoutingSearchParameters()
@@ -68,7 +69,7 @@ class VRPSolver:
         return None
     
     def _extract_solution(self, solution, capacities):
-        """Extract routes from solution"""
+        """Extract one-way routes from solution"""
         routes = []
         total_time = 0
         
@@ -91,19 +92,20 @@ class VRPSolver:
                 
                 previous_index = index
                 index = solution.Value(self.routing.NextVar(index))
-                route_time += self.routing.GetArcCostForVehicle(previous_index, index, vehicle_id)
+                if not self.routing.IsEnd(index):
+                    route_time += self.routing.GetArcCostForVehicle(previous_index, index, vehicle_id)
             
-            # Add final depot
+            # Add final terminus stop
             final_node = self.manager.IndexToNode(index)
             route_stops.append({
                 'stop': self.data['stops'][final_node],
                 'students': 0
             })
             
-            if len(route_stops) > 2:  # More than just depot start/end
+            if len(route_stops) > 2:  # More than just depot start and terminus end
                 bus_capacity = capacities[vehicle_id]
                 routes.append({
-                    'bus_id': f'Bus_{vehicle_id + 1}',
+                    'bus_id': f'Route_{vehicle_id + 1}',
                     'stops': route_stops,
                     'total_time_minutes': route_time,
                     'students_served': route_load,
@@ -112,7 +114,7 @@ class VRPSolver:
                 })
                 total_time += route_time
         
-        # Calculate average capacity utilization weighted by capacity
+        # Calculate summary statistics
         total_capacity = sum(r['bus_capacity'] for r in routes)
         total_students = sum(r['students_served'] for r in routes)
         avg_capacity = total_students / total_capacity if total_capacity > 0 else 0

@@ -7,14 +7,32 @@ def load_student_demand():
     base_path = Path(__file__).parent.parent.parent.parent / "BRO" / "data"
     student_file = base_path / "student_data.csv"
     
+    # Load all unique stops and normalize them
+    stops_file = base_path / "uniqueStopNames"
+    with open(stops_file, 'r') as f:
+        valid_stops = set()
+        for line in f:
+            stop = line.strip().strip('"')
+            if stop:
+                valid_stops.add(stop)
+    
     demand_by_stop = {}
+    
     with open(student_file, 'r') as f:
         next(f)  # Skip header
         for line in f:
             parts = line.strip().split(',')
             if len(parts) >= 5:
-                halt = parts[4]
-                demand_by_stop[halt] = demand_by_stop.get(halt, 0) + 1
+                halt = parts[4].strip('"')  # Remove quotes from student halt
+                
+                # Try exact match first
+                if halt in valid_stops:
+                    demand_by_stop[halt] = demand_by_stop.get(halt, 0) + 1
+                else:
+                    # Handle compound names - take first part
+                    primary_halt = halt.split(',')[0].strip()
+                    if primary_halt in valid_stops:
+                        demand_by_stop[primary_halt] = demand_by_stop.get(primary_halt, 0) + 1
     
     return demand_by_stop
 
@@ -26,6 +44,11 @@ def load_stops_and_capacities():
     stops_file = base_path / "uniqueStopNames"
     with open(stops_file, 'r') as f:
         stops = [line.strip().strip('"') for line in f if line.strip()]
+    
+    # Add BVRITH depot at beginning and terminus stops for each route
+    stops.insert(0, "BVRITH")
+    for i in range(1, 16):  # Add 15 terminus stops for 15 routes
+        stops.append(f"TERMINUS_{i}")
     
     # Load route capacities
     capacity_file = base_path / "routeCapacityDistribution"
@@ -46,18 +69,20 @@ def load_data(data_file_path=None):
     # Create stop to index mapping
     stop_to_index = {stop: i for i, stop in enumerate(stops)}
     
-    # Find depot (college campus)
+    # BVRITH is always at index 0 (depot)
     depot_idx = 0
-    for i, stop in enumerate(stops):
-        if 'COLLEGE' in stop.upper() or 'CAMPUS' in stop.upper():
-            depot_idx = i
-            break
     
     # Map actual student demands to stops
     demands = [0] * len(stops)
+    total_students = 0
     for i, stop in enumerate(stops):
-        if i != depot_idx:
-            demands[i] = student_demand.get(stop, 0)
+        if i != depot_idx and not stop.startswith("TERMINUS_"):
+            demand = student_demand.get(stop, 0)
+            demands[i] = demand
+            total_students += demand
+    
+    print(f"Total students loaded: {total_students}")
+    print(f"Total stops: {len(stops)} (including BVRITH depot + 15 terminus)")
     
     # Create simple time matrix (distance-based approximation)
     import random
