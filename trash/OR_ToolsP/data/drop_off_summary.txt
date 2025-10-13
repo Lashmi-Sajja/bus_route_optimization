@@ -1,9 +1,0 @@
-DROP-OFF ROUTE SUMMARY
-=====================
-Bus 1: COLLEGE CAMPUS → NIZAMPET X ROAD (52 students)
-Bus 2: COLLEGE CAMPUS → JP NAGAR (45 students)
-
-Key Benefits:
-- No return journey to college (saves fuel & time)
-- Optimized drop-off sequence
-- Clear start/end points for each bus

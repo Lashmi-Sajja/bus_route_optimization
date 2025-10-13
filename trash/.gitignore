@@ -1,6 +1,0 @@
-# General ignores
-*:Zone.Identifier
-
-# Python virtual environment
-.venv/
-venv/
