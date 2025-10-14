@@ -1,6 +1,3 @@
-// Node.js Bus Travel Time Calculator
-// Run with: node time.js
-
 // Location data
 const locations = {
     1: { name: "3 Monkeys circle (pragathi nagar)", lat: 17.511812, lng: 78.387642 },
