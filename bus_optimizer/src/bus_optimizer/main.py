@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from .data_loader import load_data
 from .vrp_solver import VRPSolver
+from .constraint_validator import ConstraintValidator
 
 def main():
     """Run bus route optimization"""
@@ -29,6 +30,16 @@ def main():
     if not solution:
         print("❌ No solution found!")
         return
+    
+    # Validate constraints
+    validator = ConstraintValidator()
+    is_valid, errors = validator.validate_solution(solution)
+    if not is_valid:
+        print("⚠️  Constraint violations:")
+        for error in errors:
+            print(f"   - {error}")
+    else:
+        print("✅ All constraints satisfied!")
     
     # Display results
     print("\n✅ Optimization Complete!")
