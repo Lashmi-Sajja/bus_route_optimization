@@ -19,11 +19,15 @@ def load_travel_matrix_data():
     
     # Load existing student demand where available
     try:
-        base_path = Path(__file__).parent.parent.parent / "BRO" / "data"
-        student_file = base_path / "student_data.csv"
+        # Look in current folder first, then BRO folder
+        student_file = None
+        for path in ['student_data.csv', '../BRO/data/student_data.csv']:
+            if Path(path).exists():
+                student_file = path
+                break
         
         student_demand = {}
-        if student_file.exists():
+        if student_file:
             with open(student_file, 'r') as f:
                 next(f)  # Skip header
                 for line in f:
@@ -114,11 +118,15 @@ def load_travel_matrix_data():
     
     # Load bus capacities
     try:
-        base_path = Path(__file__).parent.parent.parent / "BRO" / "data"
-        capacity_file = base_path / "routeCapacityDistribution"
+        # Look in current folder first, then BRO folder
+        capacity_file = None
+        for path in ['routeCapacityDistribution', '../BRO/data/routeCapacityDistribution']:
+            if Path(path).exists():
+                capacity_file = path
+                break
         
         capacities = []
-        if capacity_file.exists():
+        if capacity_file:
             with open(capacity_file, 'r') as f:
                 for line in f:
                     if line.startswith("Route:") and "Capacity:" in line:

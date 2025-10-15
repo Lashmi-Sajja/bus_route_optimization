@@ -7,175 +7,21 @@
         "type": "LineString",
         "coordinates": [
           [
-            78.5646,
-            17.456
+            78.4247,
+            17.5917
           ],
           [
-            78.4866,
-            17.4007
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_1",
-        "students_served": 35,
-        "total_time_minutes": 59.083910136141974,
-        "capacity_utilization": 1.0,
-        "stops_count": 11
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.61,
-            17.5283
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5284,
-            17.4762
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_2",
-        "students_served": 33,
-        "total_time_minutes": 61.82990239855248,
-        "capacity_utilization": 1.0,
-        "stops_count": 11
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5045,
-            17.4067
-          ],
-          [
-            78.4488,
-            17.4909
-          ],
-          [
-            78.4208,
-            17.4569
-          ],
-          [
-            78.3994,
-            17.4937
-          ],
-          [
-            78.3847,
-            17.4202
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5284,
-            17.4762
+            78.3997,
+            17.5722
           ]
         ]
       },
       "properties": {
         "bus_id": "Route_3",
-        "students_served": 51,
-        "total_time_minutes": 111.18377435429794,
-        "capacity_utilization": 1.0,
-        "stops_count": 16
+        "students_served": 19,
+        "total_time_minutes": 98.95136559280517,
+        "capacity_utilization": 0.37254901960784315,
+        "stops_count": 6
       }
     },
     {
@@ -183,121 +29,26 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.46,
-            17.4124
-          ],
-          [
-            78.4201,
-            17.4582
-          ],
-          [
-            78.3986,
-            17.493
-          ],
-          [
-            78.3355,
-            17.4922
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
           [
             78.5596,
             17.4792
-          ],
-          [
-            78.5618,
-            17.4849
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_4",
-        "students_served": 43,
-        "total_time_minutes": 89.90862077415555,
-        "capacity_utilization": 1.0,
-        "stops_count": 13
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5618,
-            17.4849
           ],
           [
             78.5132,
             17.5097
           ],
           [
-            78.4912,
-            17.5377
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5284,
-            17.4762
-          ],
-          [
-            78.545,
-            17.4014
-          ],
-          [
-            78.5154,
-            17.423
-          ],
-          [
-            78.51,
-            17.4773
+            78.61,
+            17.5283
           ]
         ]
       },
       "properties": {
         "bus_id": "Route_5",
-        "students_served": 51,
-        "total_time_minutes": 99.18401224128544,
-        "capacity_utilization": 1.0,
-        "stops_count": 16
+        "students_served": 14,
+        "total_time_minutes": 41.820915125043236,
+        "capacity_utilization": 0.27450980392156865,
+        "stops_count": 5
       }
     },
     {
@@ -306,213 +57,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            78.537,
-            17.4562
-          ],
-          [
-            78.487,
-            17.4439
-          ],
-          [
-            78.4783,
-            17.5258
-          ],
-          [
-            78.3955,
-            17.5202
-          ],
-          [
-            78.4247,
-            17.5917
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_6",
-        "students_served": 34,
-        "total_time_minutes": 70.516453165739,
-        "capacity_utilization": 1.0,
-        "stops_count": 11
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5284,
-            17.4762
-          ],
-          [
-            78.545,
-            17.4014
-          ],
-          [
-            78.5154,
-            17.423
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_7",
-        "students_served": 46,
-        "total_time_minutes": 88.63633053325195,
-        "capacity_utilization": 1.0,
-        "stops_count": 14
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5134,
-            17.3846
-          ],
-          [
-            78.4524,
-            17.4239
-          ],
-          [
-            78.3651,
-            17.4744
-          ],
-          [
-            78.332,
-            17.496
-          ],
-          [
-            78.3076,
-            17.4975
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_8",
-        "students_served": 45,
-        "total_time_minutes": 81.17342225441264,
-        "capacity_utilization": 1.0,
-        "stops_count": 14
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.5284,
-            17.4762
+            78.5045,
+            17.4067
           ],
           [
             78.4906,
             17.4064
           ],
           [
-            78.4489,
-            17.4429
+            78.4863,
+            17.406
           ],
           [
-            78.4505,
-            17.5159
+            78.4866,
+            17.4007
           ],
           [
-            78.3952,
-            17.5059
+            78.4878,
+            17.4004
           ],
           [
-            78.5646,
-            17.456
+            78.4721,
+            17.3902
           ],
           [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
+            78.4524,
+            17.4239
           ]
         ]
       },
       "properties": {
-        "bus_id": "Route_9",
-        "students_served": 29,
-        "total_time_minutes": 73.1893800388078,
-        "capacity_utilization": 1.0,
+        "bus_id": "Route_6",
+        "students_served": 32,
+        "total_time_minutes": 32.88357464550852,
+        "capacity_utilization": 0.9411764705882353,
         "stops_count": 10
       }
     },
@@ -522,9 +100,165 @@
         "type": "LineString",
         "coordinates": [
           [
+            78.3355,
+            17.4922
+          ],
+          [
+            78.3332,
+            17.4931
+          ],
+          [
+            78.3337,
+            17.4955
+          ],
+          [
+            78.332,
+            17.496
+          ],
+          [
+            78.3266,
+            17.4932
+          ],
+          [
+            78.3262,
+            17.4935
+          ],
+          [
+            78.321,
+            17.4947
+          ],
+          [
+            78.3198,
+            17.5011
+          ],
+          [
+            78.3076,
+            17.4975
+          ]
+        ]
+      },
+      "properties": {
+        "bus_id": "Route_8",
+        "students_served": 44,
+        "total_time_minutes": 46.15395055556731,
+        "capacity_utilization": 0.9777777777777777,
+        "stops_count": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.435,
+            17.4137
+          ],
+          [
+            78.4344,
+            17.414
+          ],
+          [
+            78.4014,
+            17.3533
+          ]
+        ]
+      },
+      "properties": {
+        "bus_id": "Route_9",
+        "students_served": 22,
+        "total_time_minutes": 46.92695438579744,
+        "capacity_utilization": 0.7586206896551724,
+        "stops_count": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
             78.545,
             17.4014
           ],
+          [
+            78.511,
+            17.4071
+          ],
+          [
+            78.5134,
+            17.3846
+          ],
+          [
+            78.5247,
+            17.3685
+          ],
+          [
+            78.5521,
+            17.355
+          ]
+        ]
+      },
+      "properties": {
+        "bus_id": "Route_10",
+        "students_served": 17,
+        "total_time_minutes": 35.488563848282226,
+        "capacity_utilization": 0.53125,
+        "stops_count": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.4822,
+            17.4756
+          ],
+          [
+            78.4781,
+            17.4737
+          ],
+          [
+            78.4527,
+            17.4873
+          ],
+          [
+            78.4488,
+            17.4909
+          ],
+          [
+            78.4505,
+            17.5159
+          ],
+          [
+            78.4518,
+            17.5172
+          ],
+          [
+            78.4345,
+            17.5228
+          ],
+          [
+            78.42,
+            17.5
+          ]
+        ]
+      },
+      "properties": {
+        "bus_id": "Route_11",
+        "students_served": 50,
+        "total_time_minutes": 51.73096021040436,
+        "capacity_utilization": 0.9803921568627451,
+        "stops_count": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             78.5646,
             17.456
@@ -534,40 +268,36 @@
             17.4656
           ],
           [
-            78.5596,
-            17.4792
-          ],
-          [
             78.5453,
             17.4648
           ],
           [
-            78.5618,
-            17.4849
+            78.5284,
+            17.4762
           ],
           [
-            78.537,
-            17.4562
+            78.51,
+            17.4773
           ],
           [
-            78.5597,
-            17.4039
+            78.4967,
+            17.4469
+          ],
+          [
+            78.5154,
+            17.423
           ],
           [
             78.5323,
             17.4295
-          ],
-          [
-            78.5284,
-            17.4762
           ]
         ]
       },
       "properties": {
-        "bus_id": "Route_10",
-        "students_served": 32,
-        "total_time_minutes": 57.08195596816111,
-        "capacity_utilization": 1.0,
+        "bus_id": "Route_12",
+        "students_served": 35,
+        "total_time_minutes": 31.222868897500458,
+        "capacity_utilization": 0.7291666666666666,
         "stops_count": 11
       }
     },
@@ -577,179 +307,45 @@
         "type": "LineString",
         "coordinates": [
           [
-            78.5154,
-            17.423
+            78.4447,
+            17.4464
           ],
           [
-            78.5247,
-            17.3685
+            78.4369,
+            17.4434
           ],
           [
-            78.5646,
-            17.456
+            78.4367,
+            17.4477
           ],
           [
-            78.5551,
-            17.4656
+            78.4296,
+            17.4359
           ],
           [
-            78.5596,
-            17.4792
+            78.4205,
+            17.4235
           ],
           [
-            78.5453,
-            17.4648
+            78.4208,
+            17.4569
           ],
           [
-            78.5618,
-            17.4849
+            78.4201,
+            17.4582
           ],
           [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
-          ],
-          [
-            78.5284,
-            17.4762
-          ],
-          [
-            78.545,
-            17.4014
-          ],
-          [
-            78.51,
-            17.4773
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_11",
-        "students_served": 51,
-        "total_time_minutes": 108.9609302854347,
-        "capacity_utilization": 1.0,
-        "stops_count": 16
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.4527,
-            17.4873
-          ],
-          [
-            78.435,
-            17.4137
-          ],
-          [
-            78.3936,
-            17.5047
-          ],
-          [
-            78.3262,
-            17.4935
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_12",
-        "students_served": 48,
-        "total_time_minutes": 93.69640909243442,
-        "capacity_utilization": 1.0,
-        "stops_count": 14
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.51,
-            17.4773
-          ],
-          [
-            78.4863,
-            17.406
-          ],
-          [
-            78.4455,
-            17.4566
-          ],
-          [
-            78.4344,
-            17.414
-          ],
-          [
-            78.3591,
-            17.4634
-          ],
-          [
-            78.321,
-            17.4947
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
+            78.4232,
+            17.4635
           ]
         ]
       },
       "properties": {
         "bus_id": "Route_13",
-        "students_served": 41,
-        "total_time_minutes": 91.48831590836325,
-        "capacity_utilization": 1.0,
-        "stops_count": 13
+        "students_served": 39,
+        "total_time_minutes": 43.2971965369707,
+        "capacity_utilization": 0.9512195121951219,
+        "stops_count": 11
       }
     },
     {
@@ -758,83 +354,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            78.511,
-            17.4071
+            78.3848,
+            17.5271
           ],
           [
-            78.4781,
-            17.4737
+            78.3635,
+            17.5543
           ],
           [
-            78.4447,
-            17.4464
-          ]
-        ]
-      },
-      "properties": {
-        "bus_id": "Route_14",
-        "students_served": 10,
-        "total_time_minutes": 32.40581693998818,
-        "capacity_utilization": 1.0,
-        "stops_count": 4
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            78.4967,
-            17.4469
+            78.317,
+            17.5227
           ],
           [
-            78.4878,
-            17.4004
+            78.316,
+            17.5208
           ],
           [
-            78.4401,
-            17.395
-          ],
-          [
-            78.5646,
-            17.456
-          ],
-          [
-            78.5551,
-            17.4656
-          ],
-          [
-            78.5596,
-            17.4792
-          ],
-          [
-            78.5453,
-            17.4648
-          ],
-          [
-            78.5618,
-            17.4849
-          ],
-          [
-            78.537,
-            17.4562
-          ],
-          [
-            78.5597,
-            17.4039
-          ],
-          [
-            78.5323,
-            17.4295
+            78.3074,
+            17.5311
           ]
         ]
       },
       "properties": {
         "bus_id": "Route_15",
-        "students_served": 39,
-        "total_time_minutes": 68.60038118724506,
-        "capacity_utilization": 1.0,
+        "students_served": 38,
+        "total_time_minutes": 65.95613621757435,
+        "capacity_utilization": 0.9743589743589743,
         "stops_count": 12
       }
     },
@@ -843,335 +388,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5646,
-          17.456
+          78.4247,
+          17.5917
         ]
       },
       "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_1",
-        "students": 4,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4866,
-          17.4007
-        ]
-      },
-      "properties": {
-        "stop_name": "I.G.Statue",
-        "bus_id": "Route_1",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_1",
-        "students": 3,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_1",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_1",
-        "students": 3,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_1",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_1",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_1",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_1",
-        "students": 2,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_2",
-        "students": 3,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.61,
-          17.5283
-        ]
-      },
-      "properties": {
-        "stop_name": "DAMMAIGUDA",
-        "bus_id": "Route_2",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_2",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_2",
-        "students": 4,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_2",
-        "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_2",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_2",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_2",
-        "students": 3,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_2",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_2",
-        "students": 1,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
+        "stop_name": "BAHADOORPALLY",
         "bus_id": "Route_3",
         "students": 4,
         "sequence": 2,
@@ -1183,12 +405,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5045,
-          17.4067
+          78.3997,
+          17.5722
         ]
       },
       "properties": {
-        "stop_name": "Ramnagar",
+        "stop_name": "NCL NORTH",
         "bus_id": "Route_3",
         "students": 3,
         "sequence": 3,
@@ -1200,369 +422,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4488,
-          17.4909
-        ]
-      },
-      "properties": {
-        "stop_name": "CHINTAL",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4208,
-          17.4569
-        ]
-      },
-      "properties": {
-        "stop_name": "MOTI NAGAR",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3994,
-          17.4937
-        ]
-      },
-      "properties": {
-        "stop_name": "Y JUNCTION & KUKATPALLY METRO",
-        "bus_id": "Route_3",
-        "students": 3,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3847,
-          17.4202
-        ]
-      },
-      "properties": {
-        "stop_name": "DARGA",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_3",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_3",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_3",
-        "students": 4,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_3",
-        "students": 3,
-        "sequence": 14,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_3",
-        "students": 3,
-        "sequence": 15,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_3",
-        "students": 1,
-        "sequence": 16,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_4",
-        "students": 3,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.46,
-          17.4124
-        ]
-      },
-      "properties": {
-        "stop_name": "KHAIRATHABAD X ROAD",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4201,
-          17.4582
-        ]
-      },
-      "properties": {
-        "stop_name": "BORABANDA",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3986,
-          17.493
-        ]
-      },
-      "properties": {
-        "stop_name": "Greenland hotel",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3355,
-          17.4922
-        ]
-      },
-      "properties": {
-        "stop_name": "MADINAGUDA (Mythrinagar)",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_4",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           78.5596,
           17.4792
         ]
       },
       "properties": {
         "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_4",
-        "students": 4,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_4",
-        "students": 2,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
         "bus_id": "Route_5",
         "students": 4,
         "sequence": 2,
@@ -1591,29 +456,12 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4912,
-          17.5377
+          78.61,
+          17.5283
         ]
       },
       "properties": {
-        "stop_name": "KOMPALLY",
-        "bus_id": "Route_5",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
+        "stop_name": "DAMMAIGUDA",
         "bus_id": "Route_5",
         "students": 4,
         "sequence": 5,
@@ -1625,710 +473,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5551,
-          17.4656
+          78.5045,
+          17.4067
         ]
       },
       "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_5",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_5",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.545,
-          17.4014
-        ]
-      },
-      "properties": {
-        "stop_name": "RAMANTHAAPUR",
-        "bus_id": "Route_5",
-        "students": 3,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5154,
-          17.423
-        ]
-      },
-      "properties": {
-        "stop_name": "Anutex",
-        "bus_id": "Route_5",
-        "students": 4,
-        "sequence": 14,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.51,
-          17.4773
-        ]
-      },
-      "properties": {
-        "stop_name": "TIRUMALGIRI",
-        "bus_id": "Route_5",
-        "students": 2,
-        "sequence": 16,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
+        "stop_name": "Ramnagar",
         "bus_id": "Route_6",
-        "students": 4,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.487,
-          17.4439
-        ]
-      },
-      "properties": {
-        "stop_name": "CALAVARY TEMPLE",
-        "bus_id": "Route_6",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4783,
-          17.5258
-        ]
-      },
-      "properties": {
-        "stop_name": "SUCHITHRA",
-        "bus_id": "Route_6",
-        "students": 3,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3955,
-          17.5202
-        ]
-      },
-      "properties": {
-        "stop_name": "PRAGATHI NAGAR KAMAN",
-        "bus_id": "Route_6",
-        "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4247,
-          17.5917
-        ]
-      },
-      "properties": {
-        "stop_name": "BAHADOORPALLY",
-        "bus_id": "Route_6",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_6",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_6",
-        "students": 3,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_6",
-        "students": 4,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_6",
-        "students": 1,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_7",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_7",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_7",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_7",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.545,
-          17.4014
-        ]
-      },
-      "properties": {
-        "stop_name": "RAMANTHAAPUR",
-        "bus_id": "Route_7",
-        "students": 3,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5154,
-          17.423
-        ]
-      },
-      "properties": {
-        "stop_name": "Anutex",
-        "bus_id": "Route_7",
-        "students": 4,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_8",
-        "students": 3,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5134,
-          17.3846
-        ]
-      },
-      "properties": {
-        "stop_name": "Musharambagh",
-        "bus_id": "Route_8",
-        "students": 3,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4524,
-          17.4239
-        ]
-      },
-      "properties": {
-        "stop_name": "PUNJAGUTTA",
-        "bus_id": "Route_8",
-        "students": 3,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3651,
-          17.4744
-        ]
-      },
-      "properties": {
-        "stop_name": "MASIDBANDA",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.332,
-          17.496
-        ]
-      },
-      "properties": {
-        "stop_name": "GANGARAM",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3076,
-          17.4975
-        ]
-      },
-      "properties": {
-        "stop_name": "BHEL (LIG)",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_8",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_8",
-        "students": 3,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_8",
-        "students": 4,
-        "sequence": 14,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_9",
         "students": 3,
         "sequence": 2,
         "stop_type": "pickup"
@@ -2345,672 +496,9 @@
       },
       "properties": {
         "stop_name": "RTC X ROAD",
-        "bus_id": "Route_9",
-        "students": 3,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4489,
-          17.4429
-        ]
-      },
-      "properties": {
-        "stop_name": "SR NAGAR",
-        "bus_id": "Route_9",
+        "bus_id": "Route_6",
         "students": 3,
         "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4505,
-          17.5159
-        ]
-      },
-      "properties": {
-        "stop_name": "USHA MULLAPUDI ARCH",
-        "bus_id": "Route_9",
-        "students": 3,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3952,
-          17.5059
-        ]
-      },
-      "properties": {
-        "stop_name": "BHASHYAM SCHOOL",
-        "bus_id": "Route_9",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_9",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_9",
-        "students": 3,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_9",
-        "students": 2,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.545,
-          17.4014
-        ]
-      },
-      "properties": {
-        "stop_name": "RAMANTHAAPUR",
-        "bus_id": "Route_10",
-        "students": 3,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_10",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_10",
-        "students": 3,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_10",
-        "students": 4,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_10",
-        "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_10",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_10",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_10",
-        "students": 3,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_10",
-        "students": 3,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_10",
-        "students": 1,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5154,
-          17.423
-        ]
-      },
-      "properties": {
-        "stop_name": "Anutex",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 2,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5247,
-          17.3685
-        ]
-      },
-      "properties": {
-        "stop_name": "DILSUKHNAGAR",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 5,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_11",
-        "students": 4,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5323,
-          17.4295
-        ]
-      },
-      "properties": {
-        "stop_name": "Tarnaka",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5284,
-          17.4762
-        ]
-      },
-      "properties": {
-        "stop_name": "Vani nagar",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.545,
-          17.4014
-        ]
-      },
-      "properties": {
-        "stop_name": "RAMANTHAAPUR",
-        "bus_id": "Route_11",
-        "students": 3,
-        "sequence": 14,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.51,
-          17.4773
-        ]
-      },
-      "properties": {
-        "stop_name": "TIRUMALGIRI",
-        "bus_id": "Route_11",
-        "students": 1,
-        "sequence": 16,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4527,
-          17.4873
-        ]
-      },
-      "properties": {
-        "stop_name": "IDPL (NTR statue)",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.435,
-          17.4137
-        ]
-      },
-      "properties": {
-        "stop_name": "KRISHNA NAGAR",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3936,
-          17.5047
-        ]
-      },
-      "properties": {
-        "stop_name": "KPHB 9 PHASE",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.3262,
-          17.4935
-        ]
-      },
-      "properties": {
-        "stop_name": "GODAVARI HOME",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_12",
-        "students": 3,
-        "sequence": 11,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_12",
-        "students": 4,
-        "sequence": 12,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5453,
-          17.4648
-        ]
-      },
-      "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_12",
-        "students": 3,
-        "sequence": 13,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5618,
-          17.4849
-        ]
-      },
-      "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_12",
-        "students": 3,
-        "sequence": 14,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.51,
-          17.4773
-        ]
-      },
-      "properties": {
-        "stop_name": "TIRUMALGIRI",
-        "bus_id": "Route_13",
-        "students": 3,
-        "sequence": 2,
         "stop_type": "pickup"
       }
     },
@@ -3025,41 +513,7 @@
       },
       "properties": {
         "stop_name": "ASHOK NAGAR",
-        "bus_id": "Route_13",
-        "students": 4,
-        "sequence": 3,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4455,
-          17.4566
-        ]
-      },
-      "properties": {
-        "stop_name": "SANATH NAGAR",
-        "bus_id": "Route_13",
-        "students": 3,
-        "sequence": 4,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.4344,
-          17.414
-        ]
-      },
-      "properties": {
-        "stop_name": "Banjara hills (Road no:12)",
-        "bus_id": "Route_13",
+        "bus_id": "Route_6",
         "students": 4,
         "sequence": 5,
         "stop_type": "pickup"
@@ -3070,15 +524,168 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.3591,
-          17.4634
+          78.4866,
+          17.4007
         ]
       },
       "properties": {
-        "stop_name": "CHIREC",
-        "bus_id": "Route_13",
+        "stop_name": "I.G.Statue",
+        "bus_id": "Route_6",
         "students": 4,
         "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4878,
+          17.4004
+        ]
+      },
+      "properties": {
+        "stop_name": "KING KOTI X ROAD",
+        "bus_id": "Route_6",
+        "students": 4,
+        "sequence": 7,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4721,
+          17.3902
+        ]
+      },
+      "properties": {
+        "stop_name": "KALIMANDIR",
+        "bus_id": "Route_6",
+        "students": 4,
+        "sequence": 9,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4524,
+          17.4239
+        ]
+      },
+      "properties": {
+        "stop_name": "PUNJAGUTTA",
+        "bus_id": "Route_6",
+        "students": 3,
+        "sequence": 10,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3355,
+          17.4922
+        ]
+      },
+      "properties": {
+        "stop_name": "MADINAGUDA (Mythrinagar)",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 2,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3332,
+          17.4931
+        ]
+      },
+      "properties": {
+        "stop_name": "MADINAGUDA",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 3,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3337,
+          17.4955
+        ]
+      },
+      "properties": {
+        "stop_name": "MADINAGUDA (MYHOME)",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.332,
+          17.496
+        ]
+      },
+      "properties": {
+        "stop_name": "GANGARAM",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3266,
+          17.4932
+        ]
+      },
+      "properties": {
+        "stop_name": "CHANDANAGAR",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 8,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3262,
+          17.4935
+        ]
+      },
+      "properties": {
+        "stop_name": "GODAVARI HOME",
+        "bus_id": "Route_8",
+        "students": 4,
+        "sequence": 9,
         "stop_type": "pickup"
       }
     },
@@ -3093,58 +700,7 @@
       },
       "properties": {
         "stop_name": "Lingampally (BHEL GATE)",
-        "bus_id": "Route_13",
-        "students": 4,
-        "sequence": 7,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5646,
-          17.456
-        ]
-      },
-      "properties": {
-        "stop_name": "MOULALI",
-        "bus_id": "Route_13",
-        "students": 4,
-        "sequence": 8,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5551,
-          17.4656
-        ]
-      },
-      "properties": {
-        "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_13",
-        "students": 3,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_13",
+        "bus_id": "Route_8",
         "students": 4,
         "sequence": 10,
         "stop_type": "pickup"
@@ -3155,14 +711,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5453,
-          17.4648
+          78.3198,
+          17.5011
         ]
       },
       "properties": {
-        "stop_name": "RADHIKA",
-        "bus_id": "Route_13",
-        "students": 3,
+        "stop_name": "MONTESSORI SCHOOL",
+        "bus_id": "Route_8",
+        "students": 4,
         "sequence": 11,
         "stop_type": "pickup"
       }
@@ -3172,13 +728,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5618,
-          17.4849
+          78.3076,
+          17.4975
         ]
       },
       "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_13",
+        "stop_name": "BHEL (LIG)",
+        "bus_id": "Route_8",
         "students": 4,
         "sequence": 12,
         "stop_type": "pickup"
@@ -3189,15 +745,66 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.537,
-          17.4562
+          78.435,
+          17.4137
         ]
       },
       "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_13",
-        "students": 1,
-        "sequence": 13,
+        "stop_name": "KRISHNA NAGAR",
+        "bus_id": "Route_9",
+        "students": 4,
+        "sequence": 2,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4344,
+          17.414
+        ]
+      },
+      "properties": {
+        "stop_name": "Banjara hills (Road no:12)",
+        "bus_id": "Route_9",
+        "students": 4,
+        "sequence": 3,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4014,
+          17.3533
+        ]
+      },
+      "properties": {
+        "stop_name": "Suncity",
+        "bus_id": "Route_9",
+        "students": 3,
+        "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.545,
+          17.4014
+        ]
+      },
+      "properties": {
+        "stop_name": "RAMANTHAAPUR",
+        "bus_id": "Route_10",
+        "students": 3,
+        "sequence": 2,
         "stop_type": "pickup"
       }
     },
@@ -3212,8 +819,76 @@
       },
       "properties": {
         "stop_name": "SHIVAM ROAD",
-        "bus_id": "Route_14",
+        "bus_id": "Route_10",
         "students": 3,
+        "sequence": 3,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.5134,
+          17.3846
+        ]
+      },
+      "properties": {
+        "stop_name": "Musharambagh",
+        "bus_id": "Route_10",
+        "students": 3,
+        "sequence": 4,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.5247,
+          17.3685
+        ]
+      },
+      "properties": {
+        "stop_name": "DILSUKHNAGAR",
+        "bus_id": "Route_10",
+        "students": 4,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.5521,
+          17.355
+        ]
+      },
+      "properties": {
+        "stop_name": "L.B.Nagar",
+        "bus_id": "Route_10",
+        "students": 4,
+        "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4822,
+          17.4756
+        ]
+      },
+      "properties": {
+        "stop_name": "BOWENPALLY MARKET",
+        "bus_id": "Route_11",
+        "students": 4,
         "sequence": 2,
         "stop_type": "pickup"
       }
@@ -3229,7 +904,7 @@
       },
       "properties": {
         "stop_name": "BOWENPALLY",
-        "bus_id": "Route_14",
+        "bus_id": "Route_11",
         "students": 4,
         "sequence": 3,
         "stop_type": "pickup"
@@ -3240,15 +915,49 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4447,
-          17.4464
+          78.4527,
+          17.4873
         ]
       },
       "properties": {
-        "stop_name": "BALKAMPET",
-        "bus_id": "Route_14",
+        "stop_name": "IDPL (NTR statue)",
+        "bus_id": "Route_11",
+        "students": 4,
+        "sequence": 4,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4488,
+          17.4909
+        ]
+      },
+      "properties": {
+        "stop_name": "CHINTAL",
+        "bus_id": "Route_11",
+        "students": 4,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4505,
+          17.5159
+        ]
+      },
+      "properties": {
+        "stop_name": "USHA MULLAPUDI ARCH",
+        "bus_id": "Route_11",
         "students": 3,
-        "sequence": 4,
+        "sequence": 7,
         "stop_type": "pickup"
       }
     },
@@ -3257,15 +966,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4967,
-          17.4469
+          78.4518,
+          17.5172
         ]
       },
       "properties": {
-        "stop_name": "KALYAN NAGAR",
-        "bus_id": "Route_15",
-        "students": 4,
-        "sequence": 2,
+        "stop_name": "QUTHBULLAPUR X ROAD",
+        "bus_id": "Route_11",
+        "students": 3,
+        "sequence": 8,
         "stop_type": "pickup"
       }
     },
@@ -3274,15 +983,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4878,
-          17.4004
+          78.4345,
+          17.5228
         ]
       },
       "properties": {
-        "stop_name": "KING KOTI X ROAD",
-        "bus_id": "Route_15",
+        "stop_name": "GAJULARAMARAM",
+        "bus_id": "Route_11",
         "students": 4,
-        "sequence": 3,
+        "sequence": 13,
         "stop_type": "pickup"
       }
     },
@@ -3291,15 +1000,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.4401,
-          17.395
+          78.42,
+          17.5
         ]
       },
       "properties": {
-        "stop_name": "MEHADIPATNAM",
-        "bus_id": "Route_15",
+        "stop_name": "JP NAGAR",
+        "bus_id": "Route_11",
         "students": 4,
-        "sequence": 4,
+        "sequence": 14,
         "stop_type": "pickup"
       }
     },
@@ -3314,9 +1023,9 @@
       },
       "properties": {
         "stop_name": "MOULALI",
-        "bus_id": "Route_15",
+        "bus_id": "Route_12",
         "students": 4,
-        "sequence": 5,
+        "sequence": 2,
         "stop_type": "pickup"
       }
     },
@@ -3331,26 +1040,9 @@
       },
       "properties": {
         "stop_name": "Neredmet X Roads",
-        "bus_id": "Route_15",
+        "bus_id": "Route_12",
         "students": 3,
-        "sequence": 6,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5596,
-          17.4792
-        ]
-      },
-      "properties": {
-        "stop_name": "AS RAO NAGAR",
-        "bus_id": "Route_15",
-        "students": 4,
-        "sequence": 7,
+        "sequence": 3,
         "stop_type": "pickup"
       }
     },
@@ -3365,8 +1057,59 @@
       },
       "properties": {
         "stop_name": "RADHIKA",
-        "bus_id": "Route_15",
+        "bus_id": "Route_12",
         "students": 3,
+        "sequence": 4,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.5284,
+          17.4762
+        ]
+      },
+      "properties": {
+        "stop_name": "Vani nagar",
+        "bus_id": "Route_12",
+        "students": 3,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.51,
+          17.4773
+        ]
+      },
+      "properties": {
+        "stop_name": "TIRUMALGIRI",
+        "bus_id": "Route_12",
+        "students": 3,
+        "sequence": 7,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4967,
+          17.4469
+        ]
+      },
+      "properties": {
+        "stop_name": "KALYAN NAGAR",
+        "bus_id": "Route_12",
+        "students": 4,
         "sequence": 8,
         "stop_type": "pickup"
       }
@@ -3376,49 +1119,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.5618,
-          17.4849
+          78.5154,
+          17.423
         ]
       },
       "properties": {
-        "stop_name": "KUSHAY GUDA BUS DEPOT",
-        "bus_id": "Route_15",
-        "students": 4,
-        "sequence": 9,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.537,
-          17.4562
-        ]
-      },
-      "properties": {
-        "stop_name": "MALKAJGIRI",
-        "bus_id": "Route_15",
+        "stop_name": "Anutex",
+        "bus_id": "Route_12",
         "students": 4,
         "sequence": 10,
-        "stop_type": "pickup"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.5597,
-          17.4039
-        ]
-      },
-      "properties": {
-        "stop_name": "UPPAL depot",
-        "bus_id": "Route_15",
-        "students": 3,
-        "sequence": 11,
         "stop_type": "pickup"
       }
     },
@@ -3433,9 +1142,247 @@
       },
       "properties": {
         "stop_name": "Tarnaka",
+        "bus_id": "Route_12",
+        "students": 3,
+        "sequence": 11,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4447,
+          17.4464
+        ]
+      },
+      "properties": {
+        "stop_name": "BALKAMPET",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 2,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4369,
+          17.4434
+        ]
+      },
+      "properties": {
+        "stop_name": "ESI",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 3,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4367,
+          17.4477
+        ]
+      },
+      "properties": {
+        "stop_name": "ERRAGADDA",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 4,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4296,
+          17.4359
+        ]
+      },
+      "properties": {
+        "stop_name": "YOUSUF GUDA CHECKPOST",
+        "bus_id": "Route_13",
+        "students": 3,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4205,
+          17.4235
+        ]
+      },
+      "properties": {
+        "stop_name": "JUBLI HILLS CHECK POST",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4208,
+          17.4569
+        ]
+      },
+      "properties": {
+        "stop_name": "MOTI NAGAR",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 9,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4201,
+          17.4582
+        ]
+      },
+      "properties": {
+        "stop_name": "BORABANDA",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 10,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4232,
+          17.4635
+        ]
+      },
+      "properties": {
+        "stop_name": "MOOSAPET SIGNAL",
+        "bus_id": "Route_13",
+        "students": 4,
+        "sequence": 11,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3774,
+          17.4468
+        ]
+      },
+      "properties": {
+        "stop_name": "Forum Mall",
+        "bus_id": "Route_14",
+        "students": 4,
+        "sequence": 3,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3848,
+          17.5271
+        ]
+      },
+      "properties": {
+        "stop_name": "NIZAMPET X ROAD",
         "bus_id": "Route_15",
-        "students": 2,
-        "sequence": 12,
+        "students": 3,
+        "sequence": 2,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3635,
+          17.5543
+        ]
+      },
+      "properties": {
+        "stop_name": "BACHUPALLY",
+        "bus_id": "Route_15",
+        "students": 4,
+        "sequence": 4,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.317,
+          17.5227
+        ]
+      },
+      "properties": {
+        "stop_name": "Vijetha (Beeramguda)",
+        "bus_id": "Route_15",
+        "students": 3,
+        "sequence": 5,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.316,
+          17.5208
+        ]
+      },
+      "properties": {
+        "stop_name": "BEERAMGUDA",
+        "bus_id": "Route_15",
+        "students": 4,
+        "sequence": 6,
+        "stop_type": "pickup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.3074,
+          17.5311
+        ]
+      },
+      "properties": {
+        "stop_name": "R C PURAM",
+        "bus_id": "Route_15",
+        "students": 3,
+        "sequence": 11,
         "stop_type": "pickup"
       }
     }

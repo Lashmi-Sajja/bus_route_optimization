@@ -137,7 +137,7 @@ class GeographicRouteOptimizer:
         return sectors
     
     def _assign_stops_to_routes(self, sectors):
-        """Assign each stop to exactly one route (no overlap)"""
+        """Assign each stop to route with closest terminus (distance-based + geographic constraints)"""
         depot_coord = self.data['coordinates'][self.data['depot']]
         unassigned_stops = list(range(len(self.data['stops'])))
         unassigned_stops.remove(self.data['depot'])  # Remove depot
@@ -148,37 +148,45 @@ class GeographicRouteOptimizer:
                 if sector['terminus']['index'] in unassigned_stops:
                     unassigned_stops.remove(sector['terminus']['index'])
         
-        print(f"   Assigning {len(unassigned_stops)} stops to 15 routes...")
+        print(f"   Assigning {len(unassigned_stops)} stops using distance-based allocation with geographic constraints...")
         
-        # Assign each stop to the route with closest terminus direction
+        # Assign each stop to the route with closest terminus (with constraints)
         for stop_idx in unassigned_stops:
             stop_coord = self.data['coordinates'][stop_idx]
             
-            # Calculate direction from depot to this stop
-            stop_direction = (
-                stop_coord[0] - depot_coord[0],
-                stop_coord[1] - depot_coord[1]
-            )
-            
-            # Find route with most similar direction
+            # Find route with closest terminus that meets geographic constraints
             best_route = 1
-            best_similarity = -2  # Cosine similarity ranges from -1 to 1
+            shortest_distance = float('inf')
             
             for route_num, sector in sectors.items():
-                terminus_direction = sector['direction']
+                terminus_coord = sector['terminus']['coord']
                 
-                # Calculate cosine similarity
-                dot_product = (stop_direction[0] * terminus_direction[0] + 
-                             stop_direction[1] * terminus_direction[1])
+                # Calculate distance from stop to this terminus
+                distance_to_terminus = self._calculate_distance_km(stop_coord, terminus_coord)
                 
-                stop_magnitude = np.sqrt(stop_direction[0]**2 + stop_direction[1]**2)
-                terminus_magnitude = np.sqrt(terminus_direction[0]**2 + terminus_direction[1]**2)
+                # Geographic constraint: stop should be reasonably close to terminus
+                if distance_to_terminus > 25:  # Max 25km from terminus
+                    continue
                 
-                if stop_magnitude > 0 and terminus_magnitude > 0:
-                    similarity = dot_product / (stop_magnitude * terminus_magnitude)
-                    
-                    if similarity > best_similarity:
-                        best_similarity = similarity
+                # Additional constraint: stop should be on path from depot to terminus
+                distance_depot_to_stop = self._calculate_distance_km(depot_coord, stop_coord)
+                distance_depot_to_terminus = self._calculate_distance_km(depot_coord, terminus_coord)
+                
+                # Stop should not be significantly farther from depot than terminus
+                if distance_depot_to_stop > distance_depot_to_terminus + 10:  # 10km tolerance
+                    continue
+                
+                if distance_to_terminus < shortest_distance:
+                    shortest_distance = distance_to_terminus
+                    best_route = route_num
+            
+            # If no route meets constraints, assign to closest terminus anyway
+            if shortest_distance == float('inf'):
+                for route_num, sector in sectors.items():
+                    terminus_coord = sector['terminus']['coord']
+                    distance = self._calculate_distance_km(stop_coord, terminus_coord)
+                    if distance < shortest_distance:
+                        shortest_distance = distance
                         best_route = route_num
             
             # Assign stop to best route
@@ -186,12 +194,13 @@ class GeographicRouteOptimizer:
         
         # Print assignment summary
         for route_num, sector in sectors.items():
-            print(f"   Route {route_num}: {len(sector['stops'])} stops → {sector['terminus']['name']}")
+            total_students = sum(self.data['demands'][idx] for idx in sector['stops'])
+            print(f"   Route {route_num}: {len(sector['stops'])} stops, {total_students} students → {sector['terminus']['name']}")
         
         return sectors
     
     def _create_optimized_routes(self, route_assignments, terminus_coords):
-        """Create optimized one-way routes from depot to terminus"""
+        """Create optimized one-way routes using TSP for proper depot→terminus paths"""
         routes = []
         depot_coord = self.data['coordinates'][self.data['depot']]
         
@@ -201,75 +210,104 @@ class GeographicRouteOptimizer:
                 
             sector = route_assignments[route_num]
             bus_capacity = self.bus_capacities[route_num - 1]
+            terminus_coord = terminus_coords[route_num]['coord']
             
             print(f"   Optimizing Route {route_num}: {len(sector['stops'])} stops, capacity {bus_capacity}")
             
-            # Start with depot
-            route_stops = [
-                {'stop': self.data['stops'][self.data['depot']], 'students': 0}
-            ]
+            if not sector['stops']:
+                continue
             
-            # Sort stops by distance from depot (for logical progression)
-            stops_with_distance = []
-            for stop_idx in sector['stops']:
-                coord = self.data['coordinates'][stop_idx]
-                distance = self._calculate_distance_km(depot_coord, coord)
-                stops_with_distance.append((stop_idx, distance))
+            # Create TSP-optimized path from depot to terminus
+            optimized_path = self._solve_depot_to_terminus_tsp(
+                sector['stops'], depot_coord, terminus_coord, bus_capacity
+            )
             
-            stops_with_distance.sort(key=lambda x: x[1])  # Sort by distance
-            
-            # Add stops in order
-            total_students = 0
-            total_time = 0
-            last_coord = depot_coord
-            
-            for stop_idx, _ in stops_with_distance:
-                if total_students >= bus_capacity:
-                    break
-                    
-                stop_coord = self.data['coordinates'][stop_idx]
-                distance_km = self._calculate_distance_km(last_coord, stop_coord)
-                
-                # Check time constraint
-                if total_time + (distance_km * 1.5) > self.TARGET_TIME:
-                    break
-                
-                students = min(
-                    self.data['demands'][stop_idx],
-                    bus_capacity - total_students
-                )
-                
-                if students > 0:
-                    route_stops.append({
-                        'stop': self.data['stops'][stop_idx],
-                        'students': students
-                    })
-                    
-                    total_students += students
-                    total_time += distance_km * 1.5
-                    last_coord = stop_coord
-            
-            # Add terminus as final stop
-            terminus_info = terminus_coords[route_num]
-            if terminus_info['index'] != -1:
-                terminus_distance = self._calculate_distance_km(last_coord, terminus_info['coord'])
-                total_time += terminus_distance * 1.5
-                
-                route_stops.append({
-                    'stop': terminus_info['name'],
-                    'students': 0  # Terminus has no pickup
-                })
-            
-            if len(route_stops) > 1:  # Must have at least depot + one stop
+            if optimized_path:
                 routes.append({
                     'route_num': route_num,
-                    'stops': route_stops,
-                    'total_time_minutes': total_time,
-                    'total_students': total_students,
+                    'stops': optimized_path['stops'],
+                    'total_time_minutes': optimized_path['time'],
+                    'total_students': optimized_path['students'],
                     'bus_capacity': bus_capacity
                 })
         
         return routes
+    
+    def _solve_depot_to_terminus_tsp(self, stop_indices, depot_coord, terminus_coord, capacity):
+        """Solve TSP for optimal depot→stops→terminus path"""
+        if not stop_indices:
+            return None
+        
+        # Use nearest neighbor heuristic for depot→terminus path
+        path = self._nearest_neighbor_depot_to_terminus(stop_indices, depot_coord, terminus_coord, capacity)
+        
+        return path
+    
+    def _nearest_neighbor_depot_to_terminus(self, stop_indices, depot_coord, terminus_coord, capacity):
+        """Nearest neighbor heuristic optimized for depot→terminus flow"""
+        
+        # Start from depot
+        current_coord = depot_coord
+        unvisited = stop_indices.copy()
+        route_stops = [{'stop': self.data['stops'][self.data['depot']], 'students': 0}]
+        total_distance = 0
+        total_students = 0
+        
+        # Build path using nearest neighbor with terminus bias
+        while unvisited and total_students < capacity:
+            best_stop = None
+            best_score = float('inf')
+            
+            for stop_idx in unvisited:
+                stop_coord = self.data['coordinates'][stop_idx]
+                
+                # Distance from current position to stop
+                dist_to_stop = self._calculate_distance_km(current_coord, stop_coord)
+                
+                # Distance from stop to terminus (progress measure)
+                dist_stop_to_terminus = self._calculate_distance_km(stop_coord, terminus_coord)
+                
+                # Combined score: favor stops that are close AND make progress toward terminus
+                score = dist_to_stop + 0.3 * dist_stop_to_terminus
+                
+                # Check capacity constraint
+                students_at_stop = self.data['demands'][stop_idx]
+                
+                if total_students + students_at_stop <= capacity and score < best_score:
+                    best_score = score
+                    best_stop = stop_idx
+            
+            if best_stop is None:
+                break
+                
+            # Add stop to path
+            unvisited.remove(best_stop)
+            stop_coord = self.data['coordinates'][best_stop]
+            total_distance += self._calculate_distance_km(current_coord, stop_coord)
+            
+            # Add students
+            students_at_stop = min(
+                self.data['demands'][best_stop],
+                capacity - total_students
+            )
+            
+            if students_at_stop > 0:
+                route_stops.append({
+                    'stop': self.data['stops'][best_stop],
+                    'students': students_at_stop
+                })
+                total_students += students_at_stop
+            
+            current_coord = stop_coord
+        
+        # Add final distance to terminus
+        total_distance += self._calculate_distance_km(current_coord, terminus_coord)
+        
+        return {
+            'stops': route_stops,
+            'time': total_distance * 1.5,  # Convert km to minutes
+            'students': total_students
+        }
     
     def _calculate_distance_km(self, coord1, coord2):
         """Calculate distance between coordinates in km"""
