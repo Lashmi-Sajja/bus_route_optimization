@@ -1,0 +1,156 @@
+{
+  "validation_status": "FAIL",
+  "total_errors": 7,
+  "errors": [
+    "Route Route_3: Exceeds 90-minute limit (111.2 minutes > 90 minutes)",
+    "Route Route_5: Exceeds 90-minute limit (99.2 minutes > 90 minutes)",
+    "Route Route_11: Exceeds 90-minute limit (109.0 minutes > 90 minutes)",
+    "Route Route_12: Exceeds 90-minute limit (93.7 minutes > 90 minutes)",
+    "Route Route_13: Exceeds 90-minute limit (91.5 minutes > 90 minutes)",
+    "Route Route_8: Cross-city jump detected (BHEL (LIG) -> MOULALI: 27.7km > 25km)",
+    "Route Route_13: Cross-city jump detected (Lingampally (BHEL GATE) -> MOULALI: 26.2km > 25km)"
+  ],
+  "route_analysis": [
+    {
+      "bus_id": "Route_1",
+      "time_minutes": 59.083910136141974,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 35,
+      "stops_count": 11
+    },
+    {
+      "bus_id": "Route_2",
+      "time_minutes": 61.82990239855248,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 33,
+      "stops_count": 11
+    },
+    {
+      "bus_id": "Route_3",
+      "time_minutes": 111.18377435429794,
+      "time_status": "FAIL",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 51,
+      "stops_count": 16
+    },
+    {
+      "bus_id": "Route_4",
+      "time_minutes": 89.90862077415555,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 43,
+      "stops_count": 13
+    },
+    {
+      "bus_id": "Route_5",
+      "time_minutes": 99.18401224128544,
+      "time_status": "FAIL",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 51,
+      "stops_count": 16
+    },
+    {
+      "bus_id": "Route_6",
+      "time_minutes": 70.516453165739,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 34,
+      "stops_count": 11
+    },
+    {
+      "bus_id": "Route_7",
+      "time_minutes": 88.63633053325195,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 46,
+      "stops_count": 14
+    },
+    {
+      "bus_id": "Route_8",
+      "time_minutes": 81.17342225441264,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 45,
+      "stops_count": 14
+    },
+    {
+      "bus_id": "Route_9",
+      "time_minutes": 73.1893800388078,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 29,
+      "stops_count": 10
+    },
+    {
+      "bus_id": "Route_10",
+      "time_minutes": 57.08195596816111,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 32,
+      "stops_count": 11
+    },
+    {
+      "bus_id": "Route_11",
+      "time_minutes": 108.9609302854347,
+      "time_status": "FAIL",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 51,
+      "stops_count": 16
+    },
+    {
+      "bus_id": "Route_12",
+      "time_minutes": 93.69640909243442,
+      "time_status": "FAIL",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 48,
+      "stops_count": 14
+    },
+    {
+      "bus_id": "Route_13",
+      "time_minutes": 91.48831590836325,
+      "time_status": "FAIL",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 41,
+      "stops_count": 13
+    },
+    {
+      "bus_id": "Route_14",
+      "time_minutes": 32.40581693998818,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 10,
+      "stops_count": 4
+    },
+    {
+      "bus_id": "Route_15",
+      "time_minutes": 68.60038118724506,
+      "time_status": "PASS",
+      "capacity_utilization": 1.0,
+      "capacity_status": "PASS",
+      "students_served": 39,
+      "stops_count": 12
+    }
+  ],
+  "summary": {
+    "routes_within_time_limit": 10,
+    "routes_exceeding_time_limit": 5,
+    "spatial_violations": 2,
+    "capacity_violations": 0
+  }
+}
