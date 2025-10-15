@@ -10,8 +10,8 @@ dependencies = [
     "ortools>=9.14.6206",
     "pandas>=2.3.3",
     # Visualization (from Busbrain)
-    "flask>=2.3.0",
-    "flask-cors>=4.0.0",
+    "flask==2.3.3",
+    "flask-cors==4.0.0",
     # Advanced visualization (from BRO)
     "matplotlib>=3.8.2",
     "networkx>=3.2.1",
