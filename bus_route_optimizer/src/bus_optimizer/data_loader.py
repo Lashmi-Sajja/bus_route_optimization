@@ -4,7 +4,7 @@ from pathlib import Path
 
 def load_student_demand():
     """Load actual student demand per stop from student_data.csv"""
-    base_path = Path(__file__).parent.parent.parent.parent / "BRO" / "data"
+    base_path = Path(__file__).parent.parent.parent / "data"
     student_file = base_path / "student_data.csv"
     
     # Load all unique stops and normalize them
@@ -38,7 +38,7 @@ def load_student_demand():
 
 def load_stops_and_capacities():
     """Load actual stop names and route capacities from BRO data"""
-    base_path = Path(__file__).parent.parent.parent.parent / "BRO" / "data"
+    base_path = Path(__file__).parent.parent.parent / "data"
     
     # Load unique stop names
     stops_file = base_path / "uniqueStopNames"
