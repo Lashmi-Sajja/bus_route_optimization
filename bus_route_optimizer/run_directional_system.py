@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 """
-Run BALANCED bus optimization system
-Even time coverage + All 588 students served
+Run DIRECTIONAL bus optimization system
+Realistic travel flow without back-and-forth movement
 """
 
 import sys
 from pathlib import Path
-import json
 
 # Add current directory to path for imports
 sys.path.append(str(Path(__file__).parent))
 
 from optimized_data_loader import load_travel_matrix_data
-from balanced_route_optimizer import BalancedRouteOptimizer
+from directional_route_optimizer import DirectionalRouteOptimizer
 from constraint_validator_enhanced import EnhancedConstraintValidator
 from output_formatter_enhanced import EnhancedOutputFormatter
+import json
 
 def main():
-    print("🚀 BALANCED Bus Route Optimization")
-    print("⚖️  Even Time Coverage + All Students Served")
-    print("⏱️  Target: ~75 minutes per route")
+    print("🚀 DIRECTIONAL Bus Route Optimization")
+    print("🎯 Realistic Travel Flow - No Back-and-Forth Movement")
+    print("⏱️  Expected time: 5-10 minutes")
     print()
-    print("✅ BALANCED FEATURES:")
-    print("   - Even time distribution across all 15 buses")
+    print("✅ DIRECTIONAL FEATURES:")
+    print("   - Geographic sector-based routing")
+    print("   - Realistic directional flow from depot")
+    print("   - No zigzag or back-and-forth movement")
+    print("   - 15km max between consecutive stops")
+    print("   - ALL 159 stops processed")
     print("   - Exactly 588 students served")
-    print("   - ~39 students per route (balanced load)")
-    print("   - All routes ≤90 minutes")
-    print("   - Round-robin stop distribution")
     print()
     
     try:
@@ -42,11 +43,11 @@ def main():
         except:
             coordinates = []
         
-        # Initialize balanced optimizer
-        print("\n🔧 Initializing Balanced Route Optimizer...")
-        optimizer = BalancedRouteOptimizer(data)
+        # Initialize directional optimizer
+        print("\n🔧 Initializing Directional Route Optimizer...")
+        optimizer = DirectionalRouteOptimizer(data)
         
-        # Solve with balanced approach
+        # Solve with directional flow
         solution = optimizer.solve()
         
         if not solution:
@@ -59,7 +60,7 @@ def main():
         is_valid, errors = validator.validate_solution(solution, coordinates)
         
         validation_report = validator.save_validation_report(
-            solution, coordinates, 'balanced_validation_report.json'
+            solution, coordinates, 'directional_validation_report.json'
         )
         
         # Output formatting
@@ -68,14 +69,13 @@ def main():
         outputs = formatter.export_all_formats(solution, coordinates, validation_report)
         
         # Display results
-        print("\n✅ Balanced Route Optimization Complete!")
+        print("\n✅ Directional Route Optimization Complete!")
         print("=" * 60)
         
         summary = solution['summary']
-        print(f"📈 BALANCED PERFORMANCE:")
+        print(f"📈 PERFORMANCE SUMMARY:")
         print(f"   Students served: {summary['total_students_served']}/588")
         print(f"   Buses used: {summary['total_buses_used']}/15")
-        print(f"   Average route time: {summary['average_route_time']:.1f} minutes")
         print(f"   Total time: {summary['total_time_minutes']:.1f} minutes")
         print(f"   Avg capacity: {summary['average_capacity_utilization']:.1%}")
         
@@ -85,25 +85,26 @@ def main():
         print(f"   Routes exceeding 90min: {summary['routes_exceeding_90min']}")
         print(f"   Constraint satisfied: {'✅ YES' if summary['constraint_compliance'] else '❌ NO'}")
         
-        print(f"\n🚌 BALANCED ROUTE DETAILS:")
+        print(f"\n🚌 DIRECTIONAL ROUTE DETAILS:")
         for route in solution['routes']:
             time_status = "✅" if not route['exceeds_90_min'] else "❌"
             capacity_status = "✅" if route['capacity_utilization'] <= 1.0 else "❌"
+            sector = route.get('sector', 'N/A')
             
-            print(f"   {route['bus_id']}: {route['students_served']} students, "
+            print(f"   {route['bus_id']} (Sector {sector}): {route['students_served']} students, "
                   f"{route['total_time_minutes']:.1f}min {time_status}, "
                   f"{route['capacity_utilization']:.1%} capacity {capacity_status}")
         
         # Save results
-        output_path = Path("balanced_results.json")
+        output_path = Path("directional_results.json")
         with open(output_path, 'w') as f:
             json.dump(solution, f, indent=2)
         
         print(f"\n💾 FILES GENERATED:")
-        print(f"   📄 final_routes.csv - Balanced route details")
+        print(f"   📄 final_routes.csv - Directional route details")
         print(f"   🗺️  routes.geojson - Route visualization")
         print(f"   📊 compliance_report.json - Compliance analysis")
-        print(f"   🔍 balanced_validation_report.json - Validation details")
+        print(f"   🔍 directional_validation_report.json - Validation details")
         print(f"   💾 {output_path} - Complete solution")
         
         # Detailed violations
@@ -114,23 +115,24 @@ def main():
         else:
             print("   ✅ No violations detected")
         
-        # Final status
-        if summary['constraint_compliance'] and summary['total_students_served'] == 588:
-            print(f"\n🎉 SUCCESS: Balanced solution achieved!")
-            print(f"   ✅ All 588 students served")
-            print(f"   ✅ Even time distribution")
-            print(f"   ✅ All routes ≤90 minutes")
+        if summary['constraint_compliance']:
+            print(f"\n🎉 SUCCESS: All routes follow realistic directional flow!")
         else:
-            print(f"\n⚠️  Issues detected:")
-            if summary['total_students_served'] != 588:
-                print(f"   ❌ Students: {summary['total_students_served']}/588")
-            if not summary['constraint_compliance']:
-                print(f"   ❌ Time violations: {summary['routes_exceeding_90min']} routes")
+            print(f"\n⚠️  WARNING: {summary['routes_exceeding_90min']} routes need adjustment")
+        
+        if is_valid:
+            print(f"✅ All directional constraints satisfied!")
+        else:
+            print(f"⚠️  {len(errors)} constraint violations need attention")
             
     except Exception as e:
-        print(f"❌ Error in balanced optimization: {e}")
+        print(f"❌ Error in directional optimization: {e}")
         import traceback
         traceback.print_exc()
+
+# Configure for one-way routes
+ROUTE_TYPE = "one_way"
+START_POINT = "BVRITH (COLLEGE CAMPUS)"
 
 if __name__ == "__main__":
     main()

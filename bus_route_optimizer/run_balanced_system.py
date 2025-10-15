@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Run GEOGRAPHIC bus optimization system
-Terminus-based sectors with no stop overlap
+Run BALANCED bus optimization system
+Even time coverage + All 588 students served
 """
 
 import sys
@@ -12,22 +12,21 @@ import json
 sys.path.append(str(Path(__file__).parent))
 
 from optimized_data_loader import load_travel_matrix_data
-from geographic_route_optimizer import GeographicRouteOptimizer
+from balanced_route_optimizer import BalancedRouteOptimizer
 from constraint_validator_enhanced import EnhancedConstraintValidator
 from output_formatter_enhanced import EnhancedOutputFormatter
 
 def main():
-    print("🚀 GEOGRAPHIC Bus Route Optimization")
-    print("🗺️  Terminus-Based Sectors + No Stop Overlap")
-    print("⏱️  One-Way Routes: Depot → Stops → Terminus")
+    print("🚀 BALANCED Bus Route Optimization")
+    print("⚖️  Even Time Coverage + All Students Served")
+    print("⏱️  Target: ~75 minutes per route")
     print()
-    print("✅ GEOGRAPHIC FEATURES:")
-    print("   - 15 terminus-guided sectors")
-    print("   - Each stop assigned to exactly ONE route")
-    print("   - No overlapping stops between routes")
-    print("   - One-way routing (depot to terminus)")
-    print("   - Geographic sector assignment")
-    print("   - Real bus capacities used")
+    print("✅ BALANCED FEATURES:")
+    print("   - Even time distribution across all 15 buses")
+    print("   - Exactly 588 students served")
+    print("   - ~39 students per route (balanced load)")
+    print("   - All routes ≤90 minutes")
+    print("   - Round-robin stop distribution")
     print()
     
     try:
@@ -43,11 +42,11 @@ def main():
         except:
             coordinates = []
         
-        # Initialize geographic optimizer
-        print("\n🔧 Initializing Geographic Route Optimizer...")
-        optimizer = GeographicRouteOptimizer(data)
+        # Initialize balanced optimizer
+        print("\n🔧 Initializing Balanced Route Optimizer...")
+        optimizer = BalancedRouteOptimizer(data)
         
-        # Solve with geographic approach
+        # Solve with balanced approach
         solution = optimizer.solve()
         
         if not solution:
@@ -60,7 +59,7 @@ def main():
         is_valid, errors = validator.validate_solution(solution, coordinates)
         
         validation_report = validator.save_validation_report(
-            solution, coordinates, 'geographic_validation_report.json'
+            solution, coordinates, 'balanced_validation_report.json'
         )
         
         # Output formatting
@@ -69,13 +68,14 @@ def main():
         outputs = formatter.export_all_formats(solution, coordinates, validation_report)
         
         # Display results
-        print("\n✅ Geographic Route Optimization Complete!")
+        print("\n✅ Balanced Route Optimization Complete!")
         print("=" * 60)
         
         summary = solution['summary']
-        print(f"📈 GEOGRAPHIC PERFORMANCE:")
+        print(f"📈 BALANCED PERFORMANCE:")
         print(f"   Students served: {summary['total_students_served']}/588")
         print(f"   Buses used: {summary['total_buses_used']}/15")
+        print(f"   Average route time: {summary['average_route_time']:.1f} minutes")
         print(f"   Total time: {summary['total_time_minutes']:.1f} minutes")
         print(f"   Avg capacity: {summary['average_capacity_utilization']:.1%}")
         
@@ -85,26 +85,25 @@ def main():
         print(f"   Routes exceeding 90min: {summary['routes_exceeding_90min']}")
         print(f"   Constraint satisfied: {'✅ YES' if summary['constraint_compliance'] else '❌ NO'}")
         
-        print(f"\n🚌 GEOGRAPHIC ROUTE DETAILS:")
+        print(f"\n🚌 BALANCED ROUTE DETAILS:")
         for route in solution['routes']:
             time_status = "✅" if not route['exceeds_90_min'] else "❌"
             capacity_status = "✅" if route['capacity_utilization'] <= 1.0 else "❌"
             
-            print(f"   {route['bus_id']}: {route['students_served']}/{route['bus_capacity']} students, "
+            print(f"   {route['bus_id']}: {route['students_served']} students, "
                   f"{route['total_time_minutes']:.1f}min {time_status}, "
                   f"{route['capacity_utilization']:.1%} capacity {capacity_status}")
-            print(f"      → Terminus: {route['terminus']}")
         
         # Save results
-        output_path = Path("geographic_results.json")
+        output_path = Path("balanced_results.json")
         with open(output_path, 'w') as f:
             json.dump(solution, f, indent=2)
         
         print(f"\n💾 FILES GENERATED:")
-        print(f"   📄 final_routes.csv - Geographic route details")
+        print(f"   📄 final_routes.csv - Balanced route details")
         print(f"   🗺️  routes.geojson - Route visualization")
         print(f"   📊 compliance_report.json - Compliance analysis")
-        print(f"   🔍 geographic_validation_report.json - Validation details")
+        print(f"   🔍 balanced_validation_report.json - Validation details")
         print(f"   💾 {output_path} - Complete solution")
         
         # Detailed violations
@@ -115,33 +114,27 @@ def main():
         else:
             print("   ✅ No violations detected")
         
-        # Check for stop overlap
-        all_stops_used = []
-        for route in solution['routes']:
-            for stop_info in route['stops']:
-                if stop_info['stop'] != data['stops'][data['depot']]:  # Exclude depot
-                    all_stops_used.append(stop_info['stop'])
-        
-        unique_stops = set(all_stops_used)
-        print(f"\n📍 STOP OVERLAP CHECK:")
-        print(f"   Total stop assignments: {len(all_stops_used)}")
-        print(f"   Unique stops used: {len(unique_stops)}")
-        if len(all_stops_used) == len(unique_stops):
-            print("   ✅ No stop overlap detected")
-        else:
-            print(f"   ❌ {len(all_stops_used) - len(unique_stops)} overlapping assignments")
-        
         # Final status
-        if (summary['constraint_compliance'] and 
-            len(all_stops_used) == len(unique_stops)):
-            print(f"\n🎉 SUCCESS: Geographic routing with no overlap!")
+        if summary['constraint_compliance'] and summary['total_students_served'] == 588:
+            print(f"\n🎉 SUCCESS: Balanced solution achieved!")
+            print(f"   ✅ All 588 students served")
+            print(f"   ✅ Even time distribution")
+            print(f"   ✅ All routes ≤90 minutes")
         else:
-            print(f"\n⚠️  Issues detected - check details above")
+            print(f"\n⚠️  Issues detected:")
+            if summary['total_students_served'] != 588:
+                print(f"   ❌ Students: {summary['total_students_served']}/588")
+            if not summary['constraint_compliance']:
+                print(f"   ❌ Time violations: {summary['routes_exceeding_90min']} routes")
             
     except Exception as e:
-        print(f"❌ Error in geographic optimization: {e}")
+        print(f"❌ Error in balanced optimization: {e}")
         import traceback
         traceback.print_exc()
+
+# Configure for one-way routes
+ROUTE_TYPE = "one_way"
+START_POINT = "BVRITH (COLLEGE CAMPUS)"
 
 if __name__ == "__main__":
     main()

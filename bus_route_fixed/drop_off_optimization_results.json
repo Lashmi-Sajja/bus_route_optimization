@@ -1,0 +1,181 @@
+{
+  "system_type": "student_drop_off_allocation",
+  "routes": [
+    {
+      "bus_id": "Bus_1",
+      "route_sequence": [
+        "COLLEGE CAMPUS",
+        "LANGAR HOUSE",
+        "JNTU",
+        "PATANCHERU"
+      ],
+      "terminus_time_minutes": 85.84796117852918,
+      "students_served": 49,
+      "capacity_utilization": 0.98,
+      "stop_details": [
+        {
+          "stop": "LANGAR HOUSE",
+          "students_dropped": 16
+        },
+        {
+          "stop": "JNTU",
+          "students_dropped": 16
+        },
+        {
+          "stop": "PATANCHERU",
+          "students_dropped": 17
+        }
+      ]
+    },
+    {
+      "bus_id": "Bus_2",
+      "route_sequence": [
+        "COLLEGE CAMPUS",
+        "KUKATPALLY",
+        "MIYAPUR X ROADS"
+      ],
+      "terminus_time_minutes": 47.32271310593948,
+      "students_served": 34,
+      "capacity_utilization": 0.68,
+      "stop_details": [
+        {
+          "stop": "KUKATPALLY",
+          "students_dropped": 17
+        },
+        {
+          "stop": "MIYAPUR X ROADS",
+          "students_dropped": 17
+        }
+      ]
+    },
+    {
+      "bus_id": "Bus_3",
+      "route_sequence": [
+        "COLLEGE CAMPUS",
+        "LINGAMPALLY X ROADS"
+      ],
+      "terminus_time_minutes": 39.8929625291299,
+      "students_served": 17,
+      "capacity_utilization": 0.34,
+      "stop_details": [
+        {
+          "stop": "LINGAMPALLY X ROADS",
+          "students_dropped": 17
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_buses_used": 3,
+    "total_students_served": 100,
+    "total_terminus_time_minutes": 173.06363681359855,
+    "average_capacity_utilization": 0.6666666666666666
+  },
+  "validation": {
+    "capacity_respected": true,
+    "all_students_served": true,
+    "routes_within_limit": true
+  },
+  "student_allocations": {
+    "STU_001": "LINGAMPALLY X ROADS",
+    "STU_002": "PATANCHERU",
+    "STU_003": "MIYAPUR X ROADS",
+    "STU_004": "KUKATPALLY",
+    "STU_005": "JNTU",
+    "STU_006": "LANGAR HOUSE",
+    "STU_007": "LINGAMPALLY X ROADS",
+    "STU_008": "PATANCHERU",
+    "STU_009": "MIYAPUR X ROADS",
+    "STU_010": "KUKATPALLY",
+    "STU_011": "JNTU",
+    "STU_012": "LANGAR HOUSE",
+    "STU_013": "LINGAMPALLY X ROADS",
+    "STU_014": "PATANCHERU",
+    "STU_015": "MIYAPUR X ROADS",
+    "STU_016": "KUKATPALLY",
+    "STU_017": "JNTU",
+    "STU_018": "LANGAR HOUSE",
+    "STU_019": "LINGAMPALLY X ROADS",
+    "STU_020": "PATANCHERU",
+    "STU_021": "MIYAPUR X ROADS",
+    "STU_022": "KUKATPALLY",
+    "STU_023": "JNTU",
+    "STU_024": "LANGAR HOUSE",
+    "STU_025": "LINGAMPALLY X ROADS",
+    "STU_026": "PATANCHERU",
+    "STU_027": "MIYAPUR X ROADS",
+    "STU_028": "KUKATPALLY",
+    "STU_029": "JNTU",
+    "STU_030": "LANGAR HOUSE",
+    "STU_031": "LINGAMPALLY X ROADS",
+    "STU_032": "PATANCHERU",
+    "STU_033": "MIYAPUR X ROADS",
+    "STU_034": "KUKATPALLY",
+    "STU_035": "JNTU",
+    "STU_036": "LANGAR HOUSE",
+    "STU_037": "LINGAMPALLY X ROADS",
+    "STU_038": "PATANCHERU",
+    "STU_039": "MIYAPUR X ROADS",
+    "STU_040": "KUKATPALLY",
+    "STU_041": "JNTU",
+    "STU_042": "LANGAR HOUSE",
+    "STU_043": "LINGAMPALLY X ROADS",
+    "STU_044": "PATANCHERU",
+    "STU_045": "MIYAPUR X ROADS",
+    "STU_046": "KUKATPALLY",
+    "STU_047": "JNTU",
+    "STU_048": "LANGAR HOUSE",
+    "STU_049": "LINGAMPALLY X ROADS",
+    "STU_050": "PATANCHERU",
+    "STU_051": "MIYAPUR X ROADS",
+    "STU_052": "KUKATPALLY",
+    "STU_053": "JNTU",
+    "STU_054": "LANGAR HOUSE",
+    "STU_055": "LINGAMPALLY X ROADS",
+    "STU_056": "PATANCHERU",
+    "STU_057": "MIYAPUR X ROADS",
+    "STU_058": "KUKATPALLY",
+    "STU_059": "JNTU",
+    "STU_060": "LANGAR HOUSE",
+    "STU_061": "LINGAMPALLY X ROADS",
+    "STU_062": "PATANCHERU",
+    "STU_063": "MIYAPUR X ROADS",
+    "STU_064": "KUKATPALLY",
+    "STU_065": "JNTU",
+    "STU_066": "LANGAR HOUSE",
+    "STU_067": "LINGAMPALLY X ROADS",
+    "STU_068": "PATANCHERU",
+    "STU_069": "MIYAPUR X ROADS",
+    "STU_070": "KUKATPALLY",
+    "STU_071": "JNTU",
+    "STU_072": "LANGAR HOUSE",
+    "STU_073": "LINGAMPALLY X ROADS",
+    "STU_074": "PATANCHERU",
+    "STU_075": "MIYAPUR X ROADS",
+    "STU_076": "KUKATPALLY",
+    "STU_077": "JNTU",
+    "STU_078": "LANGAR HOUSE",
+    "STU_079": "LINGAMPALLY X ROADS",
+    "STU_080": "PATANCHERU",
+    "STU_081": "MIYAPUR X ROADS",
+    "STU_082": "KUKATPALLY",
+    "STU_083": "JNTU",
+    "STU_084": "LANGAR HOUSE",
+    "STU_085": "LINGAMPALLY X ROADS",
+    "STU_086": "PATANCHERU",
+    "STU_087": "MIYAPUR X ROADS",
+    "STU_088": "KUKATPALLY",
+    "STU_089": "JNTU",
+    "STU_090": "LANGAR HOUSE",
+    "STU_091": "LINGAMPALLY X ROADS",
+    "STU_092": "PATANCHERU",
+    "STU_093": "MIYAPUR X ROADS",
+    "STU_094": "KUKATPALLY",
+    "STU_095": "JNTU",
+    "STU_096": "LANGAR HOUSE",
+    "STU_097": "LINGAMPALLY X ROADS",
+    "STU_098": "PATANCHERU",
+    "STU_099": "MIYAPUR X ROADS",
+    "STU_100": "KUKATPALLY"
+  }
+}

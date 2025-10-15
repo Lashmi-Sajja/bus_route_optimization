@@ -11,6 +11,10 @@ sys.path.append(str(Path(__file__).parent))
 
 from enhanced_main import main
 
+# Configure for one-way routes
+ROUTE_TYPE = "one_way"
+START_POINT = "BVRITH (COLLEGE CAMPUS)"
+
 if __name__ == "__main__":
     print("🚀 Starting Enhanced Bus Route Optimization System")
     print("   - Road network distance calculation")
