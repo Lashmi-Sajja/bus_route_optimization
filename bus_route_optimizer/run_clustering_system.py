@@ -12,6 +12,10 @@ sys.path.append(str(Path(__file__).parent))
 
 from clustering_main import main
 
+# Configure for one-way routes
+ROUTE_TYPE = "one_way"
+START_POINT = "BVRITH (COLLEGE CAMPUS)"
+
 if __name__ == "__main__":
     print("🚀 ADVANCED CLUSTERING Bus Route Optimization")
     print("🧠 Multi-Stage Algorithm: K-Medoids + DBSCAN + Exact TSP")

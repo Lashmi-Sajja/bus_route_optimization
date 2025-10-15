@@ -87,16 +87,18 @@ class FinalRouteCorrector:
                 # Medium route
                 route_stops = ref_stops[:min(8, len(ref_stops))]
             
-            # Ensure route starts and ends at college
+            # Ensure route starts at college (one-way route)
             if route_stops[0] != 'BVRITH (COLLEGE CAMPUS)':
                 route_stops.insert(0, 'BVRITH (COLLEGE CAMPUS)')
-            if route_stops[-1] != 'BVRITH (COLLEGE CAMPUS)':
-                route_stops.append('BVRITH (COLLEGE CAMPUS)')
+            # Remove return to college for one-way routes
+            if len(route_stops) > 1 and route_stops[-1] == 'BVRITH (COLLEGE CAMPUS)':
+                route_stops.pop()
             
             # Create corrected route
             corrected_route = {
                 "bus_id": f"Route_{i+1}",
                 "reference_pattern": ref_route_id,
+                "route_type": "one_way",
                 "stops": [],
                 "total_time_minutes": route["total_time_minutes"],
                 "students_served": students,
