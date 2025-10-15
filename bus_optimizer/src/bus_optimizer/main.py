@@ -31,9 +31,9 @@ def main():
         print("❌ No solution found!")
         return
     
-    # Validate constraints
+    # Validate constraints with ACTUAL bus capacities
     validator = ConstraintValidator()
-    is_valid, errors = validator.validate_solution(solution)
+    is_valid, errors = validator.validate_solution_with_capacities(solution, data['vehicle_capacities'])
     if not is_valid:
         print("⚠️  Constraint violations:")
         for error in errors:
