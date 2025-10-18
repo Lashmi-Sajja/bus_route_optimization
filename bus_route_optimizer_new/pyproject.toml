@@ -22,8 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-bus-optimizer = "bus_optimizer.main:main"
-bus-optimizer-complete = "run_complete_system:main"
+bus-optimizer = "src.bus_optimizer.main:main"
 
 [project.optional-dependencies]
 dev = [

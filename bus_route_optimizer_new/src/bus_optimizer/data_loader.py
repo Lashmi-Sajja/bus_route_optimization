@@ -4,7 +4,7 @@ from pathlib import Path
 
 def load_student_demand(student_file_path="student_data.csv"):
     """Load actual student demand per stop from specified CSV file"""
-    base_path = Path(__file__).parent.parent.parent
+    base_path = Path(__file__).parent.parent.parent / "data"
     student_file = base_path / student_file_path
     
     # Load all unique stops and normalize them
@@ -23,8 +23,8 @@ def load_student_demand(student_file_path="student_data.csv"):
         next(f)  # Skip header
         for line in f:
             parts = line.strip().split(',')
-            if len(parts) >= 2:
-                halt = parts[1].strip().strip('"')  # Get stop_name column
+            if len(parts) >= 5:
+                halt = parts[4].strip().strip('"')  # Get halt column (index 4)
                 
                 # Try exact match first
                 if halt in valid_stops:
