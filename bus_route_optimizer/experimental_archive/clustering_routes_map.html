@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a22ffe7f205d390dd01851fec46008cd {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a22ffe7f205d390dd01851fec46008cd" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a22ffe7f205d390dd01851fec46008cd = L.map(
+                "map_a22ffe7f205d390dd01851fec46008cd",
+                {
+                    center: [17.5, 78.4],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_80a88794c45928623a7bc34875272d7a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_80a88794c45928623a7bc34875272d7a.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_59b8c0637680065b3dea0a151c7adaa7_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "red", "weight": 4};
+            }
+        }
+
+        function geo_json_59b8c0637680065b3dea0a151c7adaa7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_59b8c0637680065b3dea0a151c7adaa7 = L.geoJson(null, {
+                onEachFeature: geo_json_59b8c0637680065b3dea0a151c7adaa7_onEachFeature,
+            
+                style: geo_json_59b8c0637680065b3dea0a151c7adaa7_styler,
+            ...{
+}
+        });
+
+        function geo_json_59b8c0637680065b3dea0a151c7adaa7_add (data) {
+            geo_json_59b8c0637680065b3dea0a151c7adaa7
+                .addData(data);
+        }
+            geo_json_59b8c0637680065b3dea0a151c7adaa7_add({"features": [{"geometry": {"coordinates": [[78.5646, 17.456], [78.5551, 17.4656], [78.5596, 17.4792], [78.5453, 17.4648], [78.5618, 17.4849], [78.537, 17.4562], [78.5597, 17.4039], [78.5323, 17.4295], [78.5284, 17.4762], [78.545, 17.4014]], "type": "LineString"}, "properties": {"bus_id": "Route_1", "capacity_utilization": 1.0, "stops_count": 11, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_59b8c0637680065b3dea0a151c7adaa7.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_7709948dbee130e179c4c3db915f9fe9_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "blue", "weight": 4};
+            }
+        }
+
+        function geo_json_7709948dbee130e179c4c3db915f9fe9_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7709948dbee130e179c4c3db915f9fe9 = L.geoJson(null, {
+                onEachFeature: geo_json_7709948dbee130e179c4c3db915f9fe9_onEachFeature,
+            
+                style: geo_json_7709948dbee130e179c4c3db915f9fe9_styler,
+            ...{
+}
+        });
+
+        function geo_json_7709948dbee130e179c4c3db915f9fe9_add (data) {
+            geo_json_7709948dbee130e179c4c3db915f9fe9
+                .addData(data);
+        }
+            geo_json_7709948dbee130e179c4c3db915f9fe9_add({"features": [{"geometry": {"coordinates": [[78.5154, 17.423], [78.51, 17.4773], [78.511, 17.4071], [78.4967, 17.4469], [78.61, 17.5283], [78.5045, 17.4067], [78.5132, 17.5097]], "type": "LineString"}, "properties": {"bus_id": "Route_2", "capacity_utilization": 1.0, "stops_count": 12, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7709948dbee130e179c4c3db915f9fe9.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_7b20c7b608eeb67d7b02b101498d005d_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "green", "weight": 4};
+            }
+        }
+
+        function geo_json_7b20c7b608eeb67d7b02b101498d005d_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7b20c7b608eeb67d7b02b101498d005d = L.geoJson(null, {
+                onEachFeature: geo_json_7b20c7b608eeb67d7b02b101498d005d_onEachFeature,
+            
+                style: geo_json_7b20c7b608eeb67d7b02b101498d005d_styler,
+            ...{
+}
+        });
+
+        function geo_json_7b20c7b608eeb67d7b02b101498d005d_add (data) {
+            geo_json_7b20c7b608eeb67d7b02b101498d005d
+                .addData(data);
+        }
+            geo_json_7b20c7b608eeb67d7b02b101498d005d_add({"features": [{"geometry": {"coordinates": [[78.5134, 17.3846], [78.487, 17.4439], [78.5247, 17.3685], [78.5521, 17.355], [78.4906, 17.4064], [78.4822, 17.4756], [78.4863, 17.406], [78.4878, 17.4004], [78.4781, 17.4737], [78.4866, 17.4007]], "type": "LineString"}, "properties": {"bus_id": "Route_3", "capacity_utilization": 1.0, "stops_count": 11, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7b20c7b608eeb67d7b02b101498d005d.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_f46b47c42611155c118cc48f2e699e22_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "purple", "weight": 4};
+            }
+        }
+
+        function geo_json_f46b47c42611155c118cc48f2e699e22_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f46b47c42611155c118cc48f2e699e22 = L.geoJson(null, {
+                onEachFeature: geo_json_f46b47c42611155c118cc48f2e699e22_onEachFeature,
+            
+                style: geo_json_f46b47c42611155c118cc48f2e699e22_styler,
+            ...{
+}
+        });
+
+        function geo_json_f46b47c42611155c118cc48f2e699e22_add (data) {
+            geo_json_f46b47c42611155c118cc48f2e699e22
+                .addData(data);
+        }
+            geo_json_f46b47c42611155c118cc48f2e699e22_add({"features": [{"geometry": {"coordinates": [[78.4721, 17.3902], [78.4912, 17.5377], [78.46, 17.4124], [78.4783, 17.5258], [78.4524, 17.4239], [78.4489, 17.4429], [78.4483, 17.4375]], "type": "LineString"}, "properties": {"bus_id": "Route_4", "capacity_utilization": 1.0, "stops_count": 12, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_f46b47c42611155c118cc48f2e699e22.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_7e04c719ee7835214bd01e6f49287266_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "orange", "weight": 4};
+            }
+        }
+
+        function geo_json_7e04c719ee7835214bd01e6f49287266_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7e04c719ee7835214bd01e6f49287266 = L.geoJson(null, {
+                onEachFeature: geo_json_7e04c719ee7835214bd01e6f49287266_onEachFeature,
+            
+                style: geo_json_7e04c719ee7835214bd01e6f49287266_styler,
+            ...{
+}
+        });
+
+        function geo_json_7e04c719ee7835214bd01e6f49287266_add (data) {
+            geo_json_7e04c719ee7835214bd01e6f49287266
+                .addData(data);
+        }
+            geo_json_7e04c719ee7835214bd01e6f49287266_add({"features": [{"geometry": {"coordinates": [[78.4527, 17.4873], [78.4455, 17.4566], [78.4447, 17.4464], [78.452, 17.4965], [78.4488, 17.4909], [78.4369, 17.4434]], "type": "LineString"}, "properties": {"bus_id": "Route_5", "capacity_utilization": 1.0, "stops_count": 10, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7e04c719ee7835214bd01e6f49287266.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_26bdd6a8f9a8041b36b38095428468dd_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "darkred", "weight": 4};
+            }
+        }
+
+        function geo_json_26bdd6a8f9a8041b36b38095428468dd_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_26bdd6a8f9a8041b36b38095428468dd = L.geoJson(null, {
+                onEachFeature: geo_json_26bdd6a8f9a8041b36b38095428468dd_onEachFeature,
+            
+                style: geo_json_26bdd6a8f9a8041b36b38095428468dd_styler,
+            ...{
+}
+        });
+
+        function geo_json_26bdd6a8f9a8041b36b38095428468dd_add (data) {
+            geo_json_26bdd6a8f9a8041b36b38095428468dd
+                .addData(data);
+        }
+            geo_json_26bdd6a8f9a8041b36b38095428468dd_add({"features": [{"geometry": {"coordinates": [[78.4367, 17.4477], [78.4518, 17.5172], [78.4505, 17.5159], [78.435, 17.4137], [78.4344, 17.414], [78.4401, 17.395], [78.4296, 17.4359], [78.4232, 17.4635], [78.4208, 17.4569]], "type": "LineString"}, "properties": {"bus_id": "Route_6", "capacity_utilization": 1.0, "stops_count": 12, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_26bdd6a8f9a8041b36b38095428468dd.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_9a09256c56cdb522b8ee45d17c367743_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "lightred", "weight": 4};
+            }
+        }
+
+        function geo_json_9a09256c56cdb522b8ee45d17c367743_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9a09256c56cdb522b8ee45d17c367743 = L.geoJson(null, {
+                onEachFeature: geo_json_9a09256c56cdb522b8ee45d17c367743_onEachFeature,
+            
+                style: geo_json_9a09256c56cdb522b8ee45d17c367743_styler,
+            ...{
+}
+        });
+
+        function geo_json_9a09256c56cdb522b8ee45d17c367743_add (data) {
+            geo_json_9a09256c56cdb522b8ee45d17c367743
+                .addData(data);
+        }
+            geo_json_9a09256c56cdb522b8ee45d17c367743_add({"features": [{"geometry": {"coordinates": [[78.4201, 17.4582], [78.4205, 17.4235], [78.4345, 17.5228], [78.4143, 17.4312], [78.42, 17.5]], "type": "LineString"}, "properties": {"bus_id": "Route_7", "capacity_utilization": 1.0, "stops_count": 11, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_9a09256c56cdb522b8ee45d17c367743.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_637d899e72a7ac89997a232dcdafa216_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "red", "weight": 4};
+            }
+        }
+
+        function geo_json_637d899e72a7ac89997a232dcdafa216_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_637d899e72a7ac89997a232dcdafa216 = L.geoJson(null, {
+                onEachFeature: geo_json_637d899e72a7ac89997a232dcdafa216_onEachFeature,
+            
+                style: geo_json_637d899e72a7ac89997a232dcdafa216_styler,
+            ...{
+}
+        });
+
+        function geo_json_637d899e72a7ac89997a232dcdafa216_add (data) {
+            geo_json_637d899e72a7ac89997a232dcdafa216
+                .addData(data);
+        }
+            geo_json_637d899e72a7ac89997a232dcdafa216_add({"features": [{"geometry": {"coordinates": [[78.4025, 17.4948], [78.3996, 17.4922], [78.3994, 17.4937], [78.3986, 17.493], [78.399, 17.51], [78.3964, 17.5022], [78.3952, 17.5059]], "type": "LineString"}, "properties": {"bus_id": "Route_8", "capacity_utilization": 1.0, "stops_count": 12, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_637d899e72a7ac89997a232dcdafa216.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_cd602d9c1d1c48c78e8733570d90bb24_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "blue", "weight": 4};
+            }
+        }
+
+        function geo_json_cd602d9c1d1c48c78e8733570d90bb24_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_cd602d9c1d1c48c78e8733570d90bb24 = L.geoJson(null, {
+                onEachFeature: geo_json_cd602d9c1d1c48c78e8733570d90bb24_onEachFeature,
+            
+                style: geo_json_cd602d9c1d1c48c78e8733570d90bb24_styler,
+            ...{
+}
+        });
+
+        function geo_json_cd602d9c1d1c48c78e8733570d90bb24_add (data) {
+            geo_json_cd602d9c1d1c48c78e8733570d90bb24
+                .addData(data);
+        }
+            geo_json_cd602d9c1d1c48c78e8733570d90bb24_add({"features": [{"geometry": {"coordinates": [[78.3915, 17.4933], [78.3909, 17.4924], [78.3936, 17.5047], [78.3979, 17.5184], [78.3944, 17.5119], [78.3907, 17.5016], [78.3955, 17.5202], [78.3847, 17.4202]], "type": "LineString"}, "properties": {"bus_id": "Route_9", "capacity_utilization": 1.0, "stops_count": 11, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_cd602d9c1d1c48c78e8733570d90bb24.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_7c835687c88446573a64ae6c2c65ea43_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "green", "weight": 4};
+            }
+        }
+
+        function geo_json_7c835687c88446573a64ae6c2c65ea43_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_7c835687c88446573a64ae6c2c65ea43 = L.geoJson(null, {
+                onEachFeature: geo_json_7c835687c88446573a64ae6c2c65ea43_onEachFeature,
+            
+                style: geo_json_7c835687c88446573a64ae6c2c65ea43_styler,
+            ...{
+}
+        });
+
+        function geo_json_7c835687c88446573a64ae6c2c65ea43_add (data) {
+            geo_json_7c835687c88446573a64ae6c2c65ea43
+                .addData(data);
+        }
+            geo_json_7c835687c88446573a64ae6c2c65ea43_add({"features": [{"geometry": {"coordinates": [[78.3815, 17.4507], [78.3811, 17.4496], [78.3774, 17.4468], [78.4014, 17.3533], [78.3729, 17.4584]], "type": "LineString"}, "properties": {"bus_id": "Route_10", "capacity_utilization": 1.0, "stops_count": 12, "students_served": 50, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_7c835687c88446573a64ae6c2c65ea43.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_a81e2bddd76dce04b4f42c2281ddd840_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "purple", "weight": 4};
+            }
+        }
+
+        function geo_json_a81e2bddd76dce04b4f42c2281ddd840_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a81e2bddd76dce04b4f42c2281ddd840 = L.geoJson(null, {
+                onEachFeature: geo_json_a81e2bddd76dce04b4f42c2281ddd840_onEachFeature,
+            
+                style: geo_json_a81e2bddd76dce04b4f42c2281ddd840_styler,
+            ...{
+}
+        });
+
+        function geo_json_a81e2bddd76dce04b4f42c2281ddd840_add (data) {
+            geo_json_a81e2bddd76dce04b4f42c2281ddd840
+                .addData(data);
+        }
+            geo_json_a81e2bddd76dce04b4f42c2281ddd840_add({"features": [{"geometry": {"coordinates": [[78.373, 17.4695], [78.3848, 17.5271], [78.4247, 17.5917], [78.3672, 17.4573], [78.3694, 17.493], [78.3651, 17.4744], [78.3997, 17.5722], [78.3635, 17.4933]], "type": "LineString"}, "properties": {"bus_id": "Route_11", "capacity_utilization": 0.8, "stops_count": 11, "students_served": 40, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_a81e2bddd76dce04b4f42c2281ddd840.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+    
+        function geo_json_fa48f2824a7265d49d43b4dc8b9173a4_styler(feature) {
+            switch(feature.properties.bus_id) {
+                default:
+                    return {"color": "orange", "weight": 4};
+            }
+        }
+
+        function geo_json_fa48f2824a7265d49d43b4dc8b9173a4_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_fa48f2824a7265d49d43b4dc8b9173a4 = L.geoJson(null, {
+                onEachFeature: geo_json_fa48f2824a7265d49d43b4dc8b9173a4_onEachFeature,
+            
+                style: geo_json_fa48f2824a7265d49d43b4dc8b9173a4_styler,
+            ...{
+}
+        });
+
+        function geo_json_fa48f2824a7265d49d43b4dc8b9173a4_add (data) {
+            geo_json_fa48f2824a7265d49d43b4dc8b9173a4
+                .addData(data);
+        }
+            geo_json_fa48f2824a7265d49d43b4dc8b9173a4_add({"features": [{"geometry": {"coordinates": [[78.3591, 17.4634], [78.3577, 17.4973], [78.3489, 17.4401], [78.3635, 17.5543]], "type": "LineString"}, "properties": {"bus_id": "Route_12", "capacity_utilization": 0.72, "stops_count": 10, "students_served": 36, "total_time_minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_fa48f2824a7265d49d43b4dc8b9173a4.addTo(map_a22ffe7f205d390dd01851fec46008cd);
+        
+</script>
+</html>
