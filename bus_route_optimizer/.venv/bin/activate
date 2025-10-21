@@ -78,7 +78,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV='/home/trupti/Projects/bus_optimisation/bus_route_optimizer/.venv'
+VIRTUAL_ENV='/home/admin-cse/Desktop/Wings_Projects/routers_avanti/bus_optimisation/bus_route_optimizer/.venv'
 if ([ "$OSTYPE" = "cygwin" ] || [ "$OSTYPE" = "msys" ]) && $(command -v cygpath &> /dev/null) ; then
     VIRTUAL_ENV=$(cygpath -u "$VIRTUAL_ENV")
 fi

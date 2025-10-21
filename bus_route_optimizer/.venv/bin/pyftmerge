@@ -1,4 +1,4 @@
-#!/home/trupti/Projects/bus_optimisation/bus_route_optimizer/.venv/bin/python
+#!/home/admin-cse/Desktop/Wings_Projects/routers_avanti/bus_optimisation/bus_route_optimizer/.venv/bin/python
 # -*- coding: utf-8 -*-
 import sys
 from fontTools.merge import main

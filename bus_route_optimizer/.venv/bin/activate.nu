@@ -53,7 +53,7 @@ export-env {
       }
     }
 
-    let virtual_env = '/home/trupti/Projects/bus_optimisation/bus_route_optimizer/.venv'
+    let virtual_env = '/home/admin-cse/Desktop/Wings_Projects/routers_avanti/bus_optimisation/bus_route_optimizer/.venv'
     let bin = 'bin'
 
     let is_windows = ($nu.os-info.family) == 'windows'

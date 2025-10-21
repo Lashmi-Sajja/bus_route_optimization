@@ -25,7 +25,7 @@
     @"%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-@for %%i in ("/home/trupti/Projects/bus_optimisation/bus_route_optimizer/.venv") do @set "VIRTUAL_ENV=%%~fi"
+@for %%i in ("/home/admin-cse/Desktop/Wings_Projects/routers_avanti/bus_optimisation/bus_route_optimizer/.venv") do @set "VIRTUAL_ENV=%%~fi"
 
 @set "VIRTUAL_ENV_PROMPT=bus-optimizer"
 @if NOT DEFINED VIRTUAL_ENV_PROMPT (
