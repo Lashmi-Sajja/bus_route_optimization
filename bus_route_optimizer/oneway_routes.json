@@ -35,16 +35,13 @@
         {
           "stop": "MIYAPUR X ROAD",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 107,
       "students_served": 35,
       "capacity_utilization": 1.0,
-      "bus_capacity": 35
+      "bus_capacity": 35,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_2",
@@ -81,16 +78,13 @@
         {
           "stop": "MUTHANGI",
           "students": 4
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 186,
       "students_served": 33,
       "capacity_utilization": 1.0,
-      "bus_capacity": 33
+      "bus_capacity": 33,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_3",
@@ -135,16 +129,13 @@
         {
           "stop": "NAGARAM",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 129,
       "students_served": 51,
       "capacity_utilization": 1.0,
-      "bus_capacity": 51
+      "bus_capacity": 51,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_4",
@@ -181,16 +172,13 @@
         {
           "stop": "MIYAPUR X ROAD",
           "students": 6
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 123,
       "students_served": 43,
       "capacity_utilization": 1.0,
-      "bus_capacity": 43
+      "bus_capacity": 43,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_5",
@@ -239,16 +227,13 @@
         {
           "stop": "ISNAPUR",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 139,
       "students_served": 51,
       "capacity_utilization": 1.0,
-      "bus_capacity": 51
+      "bus_capacity": 51,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_6",
@@ -285,16 +270,13 @@
         {
           "stop": "DAMMAIGUDA",
           "students": 4
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 134,
       "students_served": 34,
       "capacity_utilization": 1.0,
-      "bus_capacity": 34
+      "bus_capacity": 34,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_7",
@@ -343,16 +325,13 @@
         {
           "stop": "KONDAPUR",
           "students": 4
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 141,
       "students_served": 46,
       "capacity_utilization": 1.0,
-      "bus_capacity": 46
+      "bus_capacity": 46,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_8",
@@ -389,16 +368,13 @@
         {
           "stop": "MUTHANGI",
           "students": 6
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 105,
       "students_served": 45,
       "capacity_utilization": 1.0,
-      "bus_capacity": 45
+      "bus_capacity": 45,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_9",
@@ -427,16 +403,13 @@
         {
           "stop": "TIRUMALGIRI",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 122,
       "students_served": 29,
       "capacity_utilization": 1.0,
-      "bus_capacity": 29
+      "bus_capacity": 29,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_10",
@@ -473,16 +446,13 @@
         {
           "stop": "MIYAPUR X ROAD",
           "students": 4
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 74,
       "students_served": 32,
       "capacity_utilization": 1.0,
-      "bus_capacity": 32
+      "bus_capacity": 32,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_11",
@@ -531,16 +501,13 @@
         {
           "stop": "ISNAPUR",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 158,
       "students_served": 51,
       "capacity_utilization": 1.0,
-      "bus_capacity": 51
+      "bus_capacity": 51,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_12",
@@ -585,16 +552,13 @@
         {
           "stop": "NAGARAM",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 154,
       "students_served": 48,
       "capacity_utilization": 1.0,
-      "bus_capacity": 48
+      "bus_capacity": 48,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_13",
@@ -631,16 +595,13 @@
         {
           "stop": "MIYAPUR X ROAD",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 120,
       "students_served": 41,
       "capacity_utilization": 1.0,
-      "bus_capacity": 41
+      "bus_capacity": 41,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_14",
@@ -669,16 +630,13 @@
         {
           "stop": "BEERAMGUDA",
           "students": 2
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 32,
       "students_served": 10,
       "capacity_utilization": 1.0,
-      "bus_capacity": 10
+      "bus_capacity": 10,
+      "route_type": "one_way"
     },
     {
       "bus_id": "Route_15",
@@ -715,23 +673,22 @@
         {
           "stop": "DAMMAIGUDA",
           "students": 5
-        },
-        {
-          "stop": "BVRITH (COLLEGE CAMPUS)",
-          "students": 0
         }
       ],
       "total_time_minutes": 126,
       "students_served": 39,
       "capacity_utilization": 1.0,
-      "bus_capacity": 39
+      "bus_capacity": 39,
+      "route_type": "one_way"
     }
   ],
   "summary": {
     "total_buses_used": 15,
     "total_time_minutes": 1850,
     "total_students_served": 588,
-    "average_capacity_utilization": 1.0
+    "average_capacity_utilization": 1.0,
+    "route_type": "one_way_from_bvrith",
+    "description": "All routes start from BVRITH and end at their respective last stops"
   },
   "validation_status": "CORRECTED_FOR_HYDERABAD_GEOGRAPHY"
 }

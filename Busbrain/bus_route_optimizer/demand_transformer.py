@@ -1,4 +1,3 @@
-
 import json
 
 def transform_demand(base_data):

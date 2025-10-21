@@ -1,6 +1,0 @@
-Route Correction:
-The routing logic must be validated and corrected using the provided reference datasets, which represent the Hyderabad map routes. These datasets should serve as the baseline for ensuring geographical and logical accuracy of all route assignments.
-refer route_directions.txt
-
-Performance and Quality Requirements:
-Since the system is executed only once annually, performance optimization is not a priority. The primary focus should be on accuracy, reliability, robustness, and comprehensive documentation. The solution must ensure correctness and maintainability over execution speed.

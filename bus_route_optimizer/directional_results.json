@@ -1,0 +1,420 @@
+{
+  "routes": [
+    {
+      "bus_id": "Route_1",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "AS RAO NAGAR",
+          "students": 4
+        },
+        {
+          "stop": "KUSHAY GUDA BUS DEPOT",
+          "students": 4
+        },
+        {
+          "stop": "VENKATAPURAM",
+          "students": 42
+        }
+      ],
+      "total_time_minutes": 15.893408485760665,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 1
+    },
+    {
+      "bus_id": "Route_2",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "Anutex",
+          "students": 4
+        },
+        {
+          "stop": "KALYAN NAGAR",
+          "students": 4
+        },
+        {
+          "stop": "CALAVARY TEMPLE",
+          "students": 4
+        },
+        {
+          "stop": "ASHOK NAGAR",
+          "students": 4
+        },
+        {
+          "stop": "I.G.Statue",
+          "students": 4
+        },
+        {
+          "stop": "KALIMANDIR",
+          "students": 4
+        },
+        {
+          "stop": "AMEERPET",
+          "students": 4
+        },
+        {
+          "stop": "BALKAMPET",
+          "students": 4
+        },
+        {
+          "stop": "ESI",
+          "students": 4
+        },
+        {
+          "stop": "ERRAGADDA",
+          "students": 4
+        },
+        {
+          "stop": "Banjara hills (Road no:12)",
+          "students": 4
+        },
+        {
+          "stop": "JUBLI HILLS CHECK POST",
+          "students": 4
+        },
+        {
+          "stop": "BHARATH NAGAR",
+          "students": 2
+        }
+      ],
+      "total_time_minutes": 50.419841365520575,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 3
+    },
+    {
+      "bus_id": "Route_3",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "UPPAL depot",
+          "students": 3
+        },
+        {
+          "stop": "RAMANTHAAPUR",
+          "students": 3
+        },
+        {
+          "stop": "DILSUKHNAGAR",
+          "students": 4
+        },
+        {
+          "stop": "L.B.Nagar",
+          "students": 4
+        },
+        {
+          "stop": "HITECHCITY",
+          "students": 4
+        },
+        {
+          "stop": "Allwyn colony Phase 1 (JAGATHGIRI GUTTA)",
+          "students": 4
+        },
+        {
+          "stop": "LINGAMPALLY X ROADS",
+          "students": 28
+        }
+      ],
+      "total_time_minutes": 36.958407752108606,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 4
+    },
+    {
+      "bus_id": "Route_4",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "MALKAJGIRI",
+          "students": 50
+        }
+      ],
+      "total_time_minutes": 6.969179610433089,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 6
+    },
+    {
+      "bus_id": "Route_5",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "Neredmet X Roads",
+          "students": 3
+        },
+        {
+          "stop": "RADHIKA",
+          "students": 3
+        },
+        {
+          "stop": "OLD ALWAL",
+          "students": 3
+        },
+        {
+          "stop": "QUTHBULLAPUR X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "ODF (ending)",
+          "students": 3
+        },
+        {
+          "stop": "PRAGATI NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "PRAGATHI NAGAR KAMAN",
+          "students": 3
+        },
+        {
+          "stop": "Nizampet",
+          "students": 3
+        },
+        {
+          "stop": "Ratnadeep (Beeramguda)",
+          "students": 3
+        },
+        {
+          "stop": "R C PURAM",
+          "students": 3
+        },
+        {
+          "stop": "PATANCHERU",
+          "students": 20
+        }
+      ],
+      "total_time_minutes": 57.718416894520814,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 7
+    },
+    {
+      "bus_id": "Route_6",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "MOULALI",
+          "students": 50
+        }
+      ],
+      "total_time_minutes": 2.7005481911653444,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 10
+    },
+    {
+      "bus_id": "Route_7",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "Vani nagar",
+          "students": 3
+        },
+        {
+          "stop": "TIRUMALGIRI",
+          "students": 3
+        },
+        {
+          "stop": "SUCHITHRA",
+          "students": 3
+        },
+        {
+          "stop": "V V NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "USHA MULLAPUDI ARCH",
+          "students": 3
+        },
+        {
+          "stop": "SURARAM COLONY",
+          "students": 3
+        },
+        {
+          "stop": "SHAPUR",
+          "students": 3
+        },
+        {
+          "stop": "VASANTH NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "Y JUNCTION & KUKATPALLY METRO",
+          "students": 3
+        },
+        {
+          "stop": "YSR STATUE (AYYAPPA SOCIETY)",
+          "students": 23
+        }
+      ],
+      "total_time_minutes": 58.082903901308285,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 11
+    },
+    {
+      "bus_id": "Route_8",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "CHITTARAMMA TEMPLE",
+          "students": 4
+        },
+        {
+          "stop": "BOWENPALLY MARKET",
+          "students": 4
+        },
+        {
+          "stop": "BOWENPALLY",
+          "students": 4
+        },
+        {
+          "stop": "CHINTAL",
+          "students": 4
+        },
+        {
+          "stop": "BORABANDA",
+          "students": 4
+        },
+        {
+          "stop": "CHIREC",
+          "students": 4
+        },
+        {
+          "stop": "Bajaj Electronics (Chandanagar)",
+          "students": 4
+        },
+        {
+          "stop": "CHANDANAGAR",
+          "students": 4
+        },
+        {
+          "stop": "BOSKIN AND ROBINS (BEERAMGUDA)",
+          "students": 4
+        },
+        {
+          "stop": "Boskin and Robins (Beeramguda)",
+          "students": 4
+        },
+        {
+          "stop": "Balanagar (Ferozguda)",
+          "students": 10
+        }
+      ],
+      "total_time_minutes": 62.55764909254523,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 13
+    },
+    {
+      "bus_id": "Route_9",
+      "stops": [
+        {
+          "stop": "Central Depot",
+          "students": 0
+        },
+        {
+          "stop": "Tarnaka",
+          "students": 3
+        },
+        {
+          "stop": "SHIVAM ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Ramnagar",
+          "students": 3
+        },
+        {
+          "stop": "SRIRAMNAGAR HOSPITAL",
+          "students": 3
+        },
+        {
+          "stop": "RTC X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "PUNJAGUTTA",
+          "students": 3
+        },
+        {
+          "stop": "SR NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "YOUSUF GUDA CHECKPOST",
+          "students": 3
+        },
+        {
+          "stop": "Tolichowki",
+          "students": 3
+        },
+        {
+          "stop": "REHMATH NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "SANATH NAGAR \u2013 CHALLA APARTMENTS",
+          "students": 20
+        }
+      ],
+      "total_time_minutes": 47.90732235607181,
+      "students_served": 50,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 50,
+      "exceeds_90_min": false,
+      "sector": 14
+    }
+  ],
+  "summary": {
+    "total_buses_used": 9,
+    "total_time_minutes": 339.2076776494344,
+    "total_students_served": 450,
+    "average_capacity_utilization": 1.0,
+    "routes_within_90min": 9,
+    "routes_exceeding_90min": 0,
+    "constraint_compliance": true
+  }
+}
