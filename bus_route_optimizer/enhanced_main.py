@@ -15,7 +15,7 @@ def load_enhanced_data():
     data = load_all_coordinates_data()
     
     # Load coordinates for validation
-    coords_df = pd.read_csv('data/locations_with_coords.csv')
+    coords_df = pd.read_csv('locations_with_coords.csv')
     coordinates = coords_df.to_dict('records')
     
     print(f"   Stops: {len(data['stops'])}")

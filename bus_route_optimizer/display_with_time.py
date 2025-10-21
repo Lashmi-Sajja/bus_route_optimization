@@ -36,7 +36,6 @@ print("📊 SOLUTION SUMMARY")
 print("=" * 50)
 print(f"   Buses used: {routes_data['summary']['total_buses_used']}")
 print(f"   Students served: {routes_data['summary']['total_students_served']}")
-print(f"   Route type: Geographic optimization")
 
 print(f"\n🚌 ROUTE DETAILS")
 print("=" * 50)

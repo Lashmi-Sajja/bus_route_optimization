@@ -8,7 +8,7 @@ def load_all_coordinates_data():
     print("📊 Loading ALL coordinates data (force mode)...")
     
     # Load all coordinates
-    coords_df = pd.read_csv('data/locations_with_coords.csv')
+    coords_df = pd.read_csv('locations_with_coords.csv')
     print(f"   Total coordinates available: {len(coords_df)}")
     
     # Use ALL coordinate locations as stops
@@ -31,7 +31,7 @@ def load_all_coordinates_data():
     
     # Load existing student demand where available
     try:
-        base_path = Path(__file__).parent.parent.parent.parent / "BRO" / "data"
+        base_path = Path(__file__).parent
         student_file = base_path / "student_data.csv"
         
         student_demand = {}
@@ -102,7 +102,7 @@ def load_all_coordinates_data():
     
     # Load or create bus capacities
     try:
-        base_path = Path(__file__).parent.parent.parent.parent / "BRO" / "data"
+        base_path = Path(__file__).parent
         capacity_file = base_path / "routeCapacityDistribution"
         
         capacities = []
