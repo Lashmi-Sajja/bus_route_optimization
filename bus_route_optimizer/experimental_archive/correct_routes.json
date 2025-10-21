@@ -1,0 +1,830 @@
+{
+  "routes": [
+    {
+      "bus_id": "Route_1",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "I.G.Statue",
+          "students": 3
+        },
+        {
+          "stop": "HAFEEZPET",
+          "students": 3
+        },
+        {
+          "stop": "LINGAMPALLY(vijetha)",
+          "students": 3
+        },
+        {
+          "stop": "GANGARAM",
+          "students": 3
+        },
+        {
+          "stop": "MIYAPUR",
+          "students": 3
+        },
+        {
+          "stop": "KUSHAY GUDA \u2013 CHARLLA PALLI \u2018X\u2019 ROAD",
+          "students": 3
+        },
+        {
+          "stop": "SANGAREDDY X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "HUDA PARK",
+          "students": 3
+        },
+        {
+          "stop": "Ramnagar",
+          "students": 3
+        },
+        {
+          "stop": "Sangareddy",
+          "students": 3
+        },
+        {
+          "stop": "SURARAM COLONY MAIN ROAD",
+          "students": 3
+        }
+      ],
+      "students_served": 40,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 40
+    },
+    {
+      "bus_id": "Route_2",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "KUKATPALLY",
+          "students": 3
+        },
+        {
+          "stop": "MOTI NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "APHB Colony Arch,IDPL Cross Roads",
+          "students": 3
+        },
+        {
+          "stop": "GANESH NAGAR (CHINTAL)",
+          "students": 3
+        },
+        {
+          "stop": "KPHB TEMPLE BUSSTOP",
+          "students": 3
+        },
+        {
+          "stop": "ERRAGADDA",
+          "students": 3
+        },
+        {
+          "stop": "V V NAGAR ARCH",
+          "students": 3
+        },
+        {
+          "stop": "BHASHYAM SCHOOL",
+          "students": 3
+        },
+        {
+          "stop": "HYDERNAGAR",
+          "students": 3
+        },
+        {
+          "stop": "GODAVARI HOME",
+          "students": 3
+        },
+        {
+          "stop": "CHANDANAGAR",
+          "students": 3
+        }
+      ],
+      "students_served": 40,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 40
+    },
+    {
+      "bus_id": "Route_3",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "PJR Statue(Jagathgiri Gutta)",
+          "students": 3
+        },
+        {
+          "stop": "AS RAO NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "CHIREC",
+          "students": 3
+        },
+        {
+          "stop": "YSR STATUE (AYYAPPA SOCIETY)",
+          "students": 3
+        },
+        {
+          "stop": "CHINTAL",
+          "students": 3
+        },
+        {
+          "stop": "SR NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "VASANTH NAGAR BUS STOP",
+          "students": 3
+        },
+        {
+          "stop": "CALAVARY TEMPLE",
+          "students": 3
+        },
+        {
+          "stop": "Godavari cuts(Ayyappa society)",
+          "students": 3
+        },
+        {
+          "stop": "St. Anns school",
+          "students": 3
+        },
+        {
+          "stop": "Lodha Apartment",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_4",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "YASHODA HOSPITALS",
+          "students": 3
+        },
+        {
+          "stop": "SANATH NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "GAJULARAMARAM",
+          "students": 3
+        },
+        {
+          "stop": "L.B.Nagar",
+          "students": 3
+        },
+        {
+          "stop": "GACHIBOWLI",
+          "students": 3
+        },
+        {
+          "stop": "MIYAPUR X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
+          "students": 3
+        },
+        {
+          "stop": "EENADU COLONY",
+          "students": 3
+        },
+        {
+          "stop": "MONTESSORI SCHOOL",
+          "students": 3
+        },
+        {
+          "stop": "MADINAGUDA(Deepthisrinagar)",
+          "students": 3
+        },
+        {
+          "stop": "Tarnaka",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_5",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "ESI",
+          "students": 3
+        },
+        {
+          "stop": "IDPL (NTR statue)",
+          "students": 3
+        },
+        {
+          "stop": "Rainbow vistas",
+          "students": 3
+        },
+        {
+          "stop": "Forum Mall",
+          "students": 3
+        },
+        {
+          "stop": "RAMANTHAAPUR",
+          "students": 3
+        },
+        {
+          "stop": "SHIVAM ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Papi Reddy Nagar(Jagathgiri Gutta)",
+          "students": 3
+        },
+        {
+          "stop": "NAGARAM",
+          "students": 3
+        },
+        {
+          "stop": "ANANDBAGH",
+          "students": 3
+        },
+        {
+          "stop": "BHEL MIG",
+          "students": 3
+        },
+        {
+          "stop": "Neredmet X Roads",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_6",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "astalakshmi arch",
+          "students": 3
+        },
+        {
+          "stop": "BEERAMMAGUDA-bus 15",
+          "students": 3
+        },
+        {
+          "stop": "DARGA",
+          "students": 3
+        },
+        {
+          "stop": "DILSUKHNAGAR",
+          "students": 3
+        },
+        {
+          "stop": "QUTHBULLAPUR X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Lakdawala",
+          "students": 3
+        },
+        {
+          "stop": "Sanjaypuri Colony,JAGADGIRIGUTTA",
+          "students": 3
+        },
+        {
+          "stop": "LEVEN PHARMACY(pragathi ngr)",
+          "students": 3
+        },
+        {
+          "stop": "MUTHANGI",
+          "students": 3
+        },
+        {
+          "stop": "BOWENPALLY MARKET",
+          "students": 3
+        },
+        {
+          "stop": "SUCHITHRA",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_7",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "Y JUNCTION & KUKATPALLY METRO",
+          "students": 3
+        },
+        {
+          "stop": "PRAGATI NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "elephant circle",
+          "students": 3
+        },
+        {
+          "stop": "ASHOK NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "GSM Mall(Madinaguda)",
+          "students": 3
+        },
+        {
+          "stop": "KPHB 9 PHASE",
+          "students": 3
+        },
+        {
+          "stop": "Gokul Plots",
+          "students": 3
+        },
+        {
+          "stop": "agra sweets gajularamaram",
+          "students": 3
+        },
+        {
+          "stop": "MADINAGUDA",
+          "students": 3
+        },
+        {
+          "stop": "GANDHI NAGAR(IDPL)",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_8",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "Musharambagh",
+          "students": 3
+        },
+        {
+          "stop": "BHEL Metro enclave(Beeramguda)",
+          "students": 3
+        },
+        {
+          "stop": "UPPAL depot",
+          "students": 3
+        },
+        {
+          "stop": "TIRUMALGIRI",
+          "students": 3
+        },
+        {
+          "stop": "PRAGATHI NAGAR KAMAN",
+          "students": 3
+        },
+        {
+          "stop": "BOWENPALLY",
+          "students": 3
+        },
+        {
+          "stop": "MALKAJGIRI",
+          "students": 3
+        },
+        {
+          "stop": "PATANCHERU",
+          "students": 3
+        },
+        {
+          "stop": "MADINAGUDA (Mythrinagar)",
+          "students": 3
+        },
+        {
+          "stop": "Trends(Beeramguda)",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_9",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "MALAYSIAN TOWNSHIP",
+          "students": 3
+        },
+        {
+          "stop": "PUNJAGUTTA",
+          "students": 3
+        },
+        {
+          "stop": "Suncity",
+          "students": 3
+        },
+        {
+          "stop": "OLD ALWAL",
+          "students": 3
+        },
+        {
+          "stop": "NCL NORTH",
+          "students": 3
+        },
+        {
+          "stop": "DAMMAIGUDA",
+          "students": 3
+        },
+        {
+          "stop": "KOMPALLY",
+          "students": 3
+        },
+        {
+          "stop": "KING KOTI X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "REHMATH NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "MOULALI",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_10",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "MADINAGUDA (MYHOME)",
+          "students": 3
+        },
+        {
+          "stop": "ODF (ending)",
+          "students": 3
+        },
+        {
+          "stop": "Anutex",
+          "students": 3
+        },
+        {
+          "stop": "BALKAMPET",
+          "students": 3
+        },
+        {
+          "stop": "NARAYANAGUDA",
+          "students": 3
+        },
+        {
+          "stop": "BAHADOORPALLY",
+          "students": 3
+        },
+        {
+          "stop": "BACHUPALLY",
+          "students": 3
+        },
+        {
+          "stop": "AMEERPET",
+          "students": 3
+        },
+        {
+          "stop": "Tolichowki bus stop",
+          "students": 3
+        },
+        {
+          "stop": "Dmart",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_11",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "Vani nagar",
+          "students": 3
+        },
+        {
+          "stop": "Sangeeth( Iskon temple)",
+          "students": 3
+        },
+        {
+          "stop": "BHEL (LIG)",
+          "students": 3
+        },
+        {
+          "stop": "SAGAR \u2018X\u2019 ROAD",
+          "students": 3
+        },
+        {
+          "stop": "BOLLARAM MAIN ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Vijetha (Beeramguda)",
+          "students": 3
+        },
+        {
+          "stop": "HMT Hills",
+          "students": 3
+        },
+        {
+          "stop": "cococola",
+          "students": 3
+        },
+        {
+          "stop": "Banjara hills (Road no:12)",
+          "students": 3
+        },
+        {
+          "stop": "ISNAPUR \u2018X\u2019 ROAD",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_12",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "YOUSUF GUDA CHECKPOST",
+          "students": 3
+        },
+        {
+          "stop": "MOOSAPET SIGNAL",
+          "students": 3
+        },
+        {
+          "stop": "KPHB 8th Phase (ANKUR HOSPITAL)",
+          "students": 3
+        },
+        {
+          "stop": "KS Bakers",
+          "students": 3
+        },
+        {
+          "stop": "MEHADIPATNAM",
+          "students": 3
+        },
+        {
+          "stop": "Girinagar(IDPL)",
+          "students": 3
+        },
+        {
+          "stop": "KRISHNA NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "HAL",
+          "students": 3
+        },
+        {
+          "stop": "SECRETARIAT",
+          "students": 3
+        },
+        {
+          "stop": "USHA MULLAPUDI ARCH",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_13",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "kakatiya hills",
+          "students": 3
+        },
+        {
+          "stop": "KOTHAGUDA X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "Lingampally (BHEL GATE)",
+          "students": 3
+        },
+        {
+          "stop": "JP NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "Bharat petrolbunk(pragathi Ngr)",
+          "students": 3
+        },
+        {
+          "stop": "JEEDIMETLA BUS DEPO",
+          "students": 3
+        },
+        {
+          "stop": "Greenland hotel",
+          "students": 3
+        },
+        {
+          "stop": "R C PURAM",
+          "students": 3
+        },
+        {
+          "stop": "NIZAMPET X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "VENKATAPURAM MAIN ROAD",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_14",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "SANATH NAGAR - CHALLA APARTMENTS",
+          "students": 3
+        },
+        {
+          "stop": "SHAPUR VEGETABLE MARKET",
+          "students": 3
+        },
+        {
+          "stop": "KONDAPUR -RTO",
+          "students": 3
+        },
+        {
+          "stop": "KALIMANDIR",
+          "students": 3
+        },
+        {
+          "stop": "KPHB 6TH PHASE( Telugu Aromas)",
+          "students": 3
+        },
+        {
+          "stop": "JUBLI HILLS CHECK POST",
+          "students": 3
+        },
+        {
+          "stop": "3 Monkeys circle (pragathi nagar)",
+          "students": 3
+        },
+        {
+          "stop": "JNTU",
+          "students": 3
+        },
+        {
+          "stop": "RADHIKA",
+          "students": 3
+        },
+        {
+          "stop": "RTC X ROAD",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    },
+    {
+      "bus_id": "Route_15",
+      "route_type": "actual_data_based",
+      "stops": [
+        {
+          "stop": "BVRITH (COLLEGE CAMPUS)",
+          "students": 0
+        },
+        {
+          "stop": "BALANAGAR(FEROZGUDA)",
+          "students": 3
+        },
+        {
+          "stop": "KHAIRATHABAD X ROAD",
+          "students": 3
+        },
+        {
+          "stop": "KALYAN NAGAR",
+          "students": 3
+        },
+        {
+          "stop": "BEERAMGUDA",
+          "students": 3
+        },
+        {
+          "stop": "KONDAPUR",
+          "students": 3
+        },
+        {
+          "stop": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
+          "students": 3
+        },
+        {
+          "stop": "chef bakers(pragathi nagar)",
+          "students": 3
+        },
+        {
+          "stop": "KUSHAY GUDA BUS DEPOT",
+          "students": 3
+        },
+        {
+          "stop": "MASIDBANDA",
+          "students": 3
+        },
+        {
+          "stop": "BORABANDA",
+          "students": 3
+        }
+      ],
+      "students_served": 39,
+      "capacity_utilization": 1.0,
+      "bus_capacity": 39
+    }
+  ],
+  "summary": {
+    "total_buses_used": 15,
+    "total_students_served": 587,
+    "total_stops_covered": 156,
+    "route_type": "actual_data_based",
+    "description": "Routes based on actual 588 students and 156 stops"
+  }
+}

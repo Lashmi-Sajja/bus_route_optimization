@@ -1,0 +1,59 @@
+{
+  "route_config": {
+    "type": "one_way",
+    "start_point": "BVRITH (COLLEGE CAMPUS)",
+    "description": "All routes start from BVRITH and end at their respective last stops"
+  },
+  "route_patterns": {
+    "1": {
+      "name": "North-West Route",
+      "terminus": "KONDAPUR",
+      "stops": [
+        "BVRITH (COLLEGE CAMPUS)",
+        "MIYAPUR",
+        "BACHUPALLY",
+        "NIZAMPET X ROAD",
+        "BHASHYAM SCHOOL",
+        "HYDERNAGAR",
+        "CALAVARY TEMPLE",
+        "MIYAPUR X ROAD",
+        "ALLWYN COLONY X  ROAD",
+        "HAFEEZPET",
+        "KONDAPUR"
+      ]
+    },
+    "2": {
+      "name": "South-West Route",
+      "terminus": "ISNAPUR",
+      "stops": [
+        "BVRITH (COLLEGE CAMPUS)",
+        "CHANDANAGAR",
+        "MADINAGUDA",
+        "LINGAMPALLY X ROADS",
+        "PATANCHERU",
+        "BEERAMGUDA",
+        "R C PURAM",
+        "MUTHANGI",
+        "ASHOK NAGAR",
+        "SANGAREDDY X ROAD",
+        "ISNAPUR"
+      ]
+    },
+    "3": {
+      "name": "North-East Route",
+      "terminus": "NAGARAM",
+      "stops": [
+        "BVRITH (COLLEGE CAMPUS)",
+        "BACHUPALLY",
+        "KOMPALLY",
+        "SUCHITHRA",
+        "BOWENPALLY",
+        "TIRUMALGIRI",
+        "AS RAO NAGAR",
+        "DAMMAIGUDA",
+        "KUSHAY GUDA BUS DEPOT",
+        "NAGARAM"
+      ]
+    }
+  }
+}
