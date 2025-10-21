@@ -34,6 +34,21 @@ class VRPSolver:
         time_callback_index = self.routing.RegisterTransitCallback(time_callback)
         self.routing.SetArcCostEvaluatorOfAllVehicles(time_callback_index)
         
+        # Add time dimension with 50-90 minute constraints
+        self.routing.AddDimension(
+            time_callback_index,
+            0,  # No slack
+            90,  # Max 90 minutes per route
+            True,  # Start cumul to zero
+            'Time'
+        )
+        time_dimension = self.routing.GetDimensionOrDie('Time')
+        
+        # Enforce 50-90 minute time windows per route
+        for vehicle_id in range(self.data['num_vehicles']):
+            end_index = self.routing.End(vehicle_id)
+            time_dimension.CumulVar(end_index).SetRange(50, 90)
+        
         # STRICT capacity constraints
         def demand_callback(from_index):
             from_node = self.manager.IndexToNode(from_index)
@@ -132,6 +147,10 @@ class VRPSolver:
                 # STRICT validation - reject if ANY violation
                 if route_load > bus_capacity:
                     violations.append(f"Route_{vehicle_id + 1}: {route_load} > {bus_capacity}")
+                
+                # Validate time window (50-90 minutes)
+                if route_time < 50 or route_time > 90:
+                    violations.append(f"Route_{vehicle_id + 1}: {route_time}min outside 50-90min range")
                 
                 routes.append({
                     'bus_id': f'Route_{vehicle_id + 1}',
