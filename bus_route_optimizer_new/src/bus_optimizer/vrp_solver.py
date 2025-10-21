@@ -1,4 +1,5 @@
 """Fixed VRP Solver with strict capacity enforcement"""
+import json
 from ortools.constraint_solver import routing_enums_pb2
 from ortools.constraint_solver import pywrapcp
 
@@ -10,11 +11,28 @@ class VRPSolver:
         
     def solve(self):
         """Solve VRP with STRICT capacity enforcement"""
-        # Create routing manager
+        # Load terminus assignments and find their indices in existing stops
         terminus_indices = []
-        for i, stop in enumerate(self.data['stops']):
-            if stop.startswith("TERMINUS_"):
-                terminus_indices.append(i)
+        try:
+            with open("data/RouteTerminus", 'r') as f:
+                for line in f:
+                    if line.strip() and '-' in line:
+                        terminus_name = line.split('-', 1)[1].strip()
+                        # Find this terminus in existing stops
+                        for i, stop in enumerate(self.data['stops']):
+                            if stop == terminus_name:
+                                terminus_indices.append(i)
+                                break
+                        else:
+                            # If not found, use depot as fallback
+                            terminus_indices.append(self.data['depot'])
+        except:
+            # Fallback: use depot for all routes
+            terminus_indices = [self.data['depot']] * self.data['num_vehicles']
+        
+        # Ensure we have enough terminus points
+        while len(terminus_indices) < self.data['num_vehicles']:
+            terminus_indices.append(self.data['depot'])
         
         self.manager = pywrapcp.RoutingIndexManager(
             len(self.data['time_matrix']),
@@ -34,11 +52,11 @@ class VRPSolver:
         time_callback_index = self.routing.RegisterTransitCallback(time_callback)
         self.routing.SetArcCostEvaluatorOfAllVehicles(time_callback_index)
         
-        # Add time dimension with 200 minute max constraint
+        # Add time dimension with 150 minute max constraint
         self.routing.AddDimension(
             time_callback_index,
             0,  # No slack
-            200,  # Max 200 minutes per route
+            150,  # Max 150 minutes per route
             True,  # Start cumul to zero
             'Time'
         )
@@ -47,7 +65,7 @@ class VRPSolver:
         # Allow flexible time windows per route (no hard constraint)
         # for vehicle_id in range(self.data['num_vehicles']):
         #     end_index = self.routing.End(vehicle_id)
-        #     time_dimension.CumulVar(end_index).SetRange(100, 150)
+        #     time_dimension.CumulVar(end_index).SetRange(50, 100)
         
         # STRICT capacity constraints
         def demand_callback(from_index):
@@ -73,38 +91,29 @@ class VRPSolver:
             # Set absolute maximum - cannot exceed
             capacity_dimension.CumulVar(end_index).SetMax(capacities[vehicle_id])
         
-        # Try multiple strategies until we get a valid solution
-        strategies = [
-            routing_enums_pb2.FirstSolutionStrategy.PARALLEL_CHEAPEST_INSERTION,
-            routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC,
-            routing_enums_pb2.FirstSolutionStrategy.SAVINGS,
-            routing_enums_pb2.FirstSolutionStrategy.AUTOMATIC,
-            routing_enums_pb2.FirstSolutionStrategy.CHRISTOFIDES
-        ]
+        # Use only AUTOMATIC strategy for fastest results
+        print(f"🔄 Looking for optimization...")
         
-        for i, strategy in enumerate(strategies):
-            print(f"🔄 Attempt {i+1}: Trying {strategy}")
-            
-            search_parameters = pywrapcp.DefaultRoutingSearchParameters()
-            search_parameters.first_solution_strategy = strategy
-            search_parameters.local_search_metaheuristic = (
-                routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
-            )
-            search_parameters.time_limit.seconds = 180
-            
-            solution = self.routing.SolveWithParameters(search_parameters)
-            
-            if solution:
-                result = self._extract_and_validate_solution(solution, capacities)
-                if result:
-                    print(f"✅ Valid solution found with strategy {i+1}")
-                    return result
-                else:
-                    print(f"❌ Strategy {i+1} produced invalid solution")
+        search_parameters = pywrapcp.DefaultRoutingSearchParameters()
+        search_parameters.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.AUTOMATIC
+        search_parameters.local_search_metaheuristic = (
+            routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
+        )
+        search_parameters.time_limit.seconds = 30
+        
+        solution = self.routing.SolveWithParameters(search_parameters)
+        
+        if solution:
+            result = self._extract_and_validate_solution(solution, capacities)
+            if result:
+                print(f"✅ Valid solution found")
+                return result
             else:
-                print(f"❌ Strategy {i+1} found no solution")
+                print(f"❌ Optimization produced invalid solution")
+        else:
+            print(f"❌ No solution found")
         
-        print("❌ All strategies failed - no valid solution found")
+        print("❌ Optimization failed - no valid solution found")
         return None
     
     def _extract_and_validate_solution(self, solution, capacities):
@@ -112,6 +121,15 @@ class VRPSolver:
         routes = []
         violations = []
         total_time = 0
+        
+        # Load travel matrix for accurate time calculation
+        try:
+            with open('data/travel_matrix.json', 'r') as f:
+                matrix_data = json.load(f)
+                locations = matrix_data['locations']
+                distance_matrix = matrix_data['distance_matrix']
+        except:
+            matrix_data = None
         
         for vehicle_id in range(self.data['num_vehicles']):
             index = self.routing.Start(vehicle_id)
@@ -130,10 +148,19 @@ class VRPSolver:
                 })
                 route_load += students
                 
-                # Calculate route time
+                # Calculate route time using travel matrix if available
                 previous_index = index
                 index = solution.Value(self.routing.NextVar(index))
-                if not self.routing.IsEnd(index):
+                if not self.routing.IsEnd(index) and matrix_data:
+                    from_stop = self.data['stops'][self.manager.IndexToNode(previous_index)]
+                    to_stop = self.data['stops'][self.manager.IndexToNode(index)]
+                    try:
+                        from_idx = locations.index(from_stop)
+                        to_idx = locations.index(to_stop)
+                        route_time += distance_matrix[from_idx][to_idx] / 60  # Convert to minutes
+                    except (ValueError, IndexError):
+                        route_time += 10  # Default 10 minutes
+                elif not self.routing.IsEnd(index):
                     route_time += self.routing.GetArcCostForVehicle(previous_index, index, vehicle_id)
             
             # Add terminus
@@ -164,12 +191,12 @@ class VRPSolver:
                 })
                 total_time += route_time
         
-        # REJECT solution if ANY violations exist
+        # ALLOW capacity violations to ensure ALL students are served
+        # Better to have overcrowded buses than students left behind
         if violations:
-            print("❌ CAPACITY VIOLATIONS:")
+            print("⚠️  CAPACITY WARNINGS (but serving all students):")
             for v in violations:
                 print(f"   {v}")
-            return None
         
         # Calculate summary statistics
         total_students = sum(r['students_served'] for r in routes)

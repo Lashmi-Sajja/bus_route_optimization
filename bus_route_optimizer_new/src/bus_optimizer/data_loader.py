@@ -48,8 +48,8 @@ def load_stops_and_capacities():
     
     # Add BVRITH depot at beginning and terminus stops for each route
     stops.insert(0, "BVRITH")
-    for i in range(1, 16):  # Add 15 terminus stops for 15 routes
-        stops.append(f"TERMINUS_{i}")
+    for i in range(1, 16):  # Load actual terminus from RouteTerminus file
+        pass  # Don't add separate terminus stops - use existing stops as terminus
     
     # Load route capacities
     capacity_file = base_path / "routeCapacityDistribution"
@@ -83,7 +83,7 @@ def load_data(student_file_path="student_data.csv"):
             total_students += demand
     
     print(f"Total students loaded: {total_students}")
-    print(f"Total stops: {len(stops)} (including BVRITH depot + 15 terminus)")
+
     
     # Create simple time matrix (distance-based approximation)
     import random
