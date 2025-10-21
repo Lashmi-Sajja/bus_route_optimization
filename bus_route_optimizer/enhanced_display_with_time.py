@@ -27,6 +27,12 @@ def calculate_route_time(stops, matrix_data):
     
     return total_time / 60  # Convert to minutes
 
+def get_original_route_time(route_index, original_data, matrix_data):
+    """Get the original time for a specific route"""
+    if route_index < len(original_data['routes']):
+        return calculate_route_time(original_data['routes'][route_index]['stops'], matrix_data)
+    return 0
+
 def get_students_for_stop(student_df, route_num, stop_name):
     """Get list of students boarding at a specific stop"""
     # Clean stop name for matching
@@ -97,9 +103,17 @@ for i, route in enumerate(optimized_data['routes'], 1):
     students = route['students_served']
     capacity = route['bus_capacity']
     
-    route_time = calculate_route_time(route['stops'], matrix_data)
+    # Calculate optimized time for this route
+    optimized_route_time = calculate_route_time(route['stops'], matrix_data)
     
-    print(f"\n{route['bus_id']}: {students} students, {route_time:.0f} min, {capacity} capacity")
+    # Get original time for this route
+    original_route_time = get_original_route_time(i-1, original_data, matrix_data)
+    
+    # Calculate time saved for this route
+    route_time_saved = original_route_time - optimized_route_time
+    
+    print(f"\n{route['bus_id']}: {students} students, {capacity} capacity")
+    print(f"      ⏱️  Before: {original_route_time:.0f} min → After: {optimized_route_time:.0f} min (Saved: {route_time_saved:.0f} min)")
     
     # Show route
     stop_names = [stop['stop'] for stop in stops_with_students]
