@@ -2,6 +2,7 @@
 import json
 from datetime import datetime
 import pandas as pd
+import csv
 
 def load_student_data():
     """Load student data to map students to stops"""
@@ -79,8 +80,9 @@ for route in original_data['routes']:
 time_saved = original_total_time - optimized_total_time
 time_saved_percent = (time_saved / original_total_time) * 100
 
-# Display results
+# Display results and prepare CSV data
 current_time = datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")
+csv_data = []
 
 print("🚌 Bus Route Optimization System")
 print("=" * 60)
@@ -126,10 +128,26 @@ for i, route in enumerate(optimized_data['routes'], 1):
         if stop['students'] > 0:
             students_at_stop = get_students_for_stop(student_df, i, stop['stop'])
             print(f"         📍 {stop['stop']}: {stop['students']} students")
-            for student in students_at_stop[:3]:  # Show first 3 students
+            for student in students_at_stop:  # Show all students
                 print(f"            • {student['name']} ({student['roll_no']})")
-            if len(students_at_stop) > 3:
-                print(f"            • ... and {len(students_at_stop) - 3} more")
+                csv_data.append({
+                    'Bus_ID': route['bus_id'],
+                    'Stop_Name': stop['stop'],
+                    'Student_Name': student['name'],
+                    'Roll_Number': student['roll_no'],
+                    'Route_Original_Time': f"{original_route_time:.0f}",
+                    'Route_Optimized_Time': f"{optimized_route_time:.0f}",
+                    'Time_Saved': f"{route_time_saved:.0f}"
+                })
 
 print(f"\n✅ Optimization Complete!")
 print("=" * 60)
+
+# Save to CSV
+with open('detailed_route_output.csv', 'w', newline='', encoding='utf-8') as csvfile:
+    fieldnames = ['Bus_ID', 'Stop_Name', 'Student_Name', 'Roll_Number', 'Route_Original_Time', 'Route_Optimized_Time', 'Time_Saved']
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(csv_data)
+
+print(f"📄 Output saved to: detailed_route_output.csv")
