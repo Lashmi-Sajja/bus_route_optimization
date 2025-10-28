@@ -1,0 +1,1416 @@
+{
+  "summary": {
+    "total_buses": 15,
+    "total_students": 588,
+    "generation_date": "Original route structure before optimization",
+    "description": "Before optimization routes with student assignments"
+  },
+  "routes": [
+    {
+      "bus_id": "Route_1",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BHASHYAM SCHOOL",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "Ramayanam Lahari",
+              "roll_no": "23WH1A04B4"
+            }
+          ]
+        },
+        {
+          "stop_name": "NIZAMPET X ROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "HYDERNAGAR",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "SESETTI BRAHMANI",
+              "roll_no": "25WH1A0522"
+            }
+          ]
+        },
+        {
+          "stop_name": "CALAVARY TEMPLE",
+          "student_count": 6,
+          "students": [
+            {
+              "name": "Sambangi Jahnavi",
+              "roll_no": "25WH1A05L8"
+            },
+            {
+              "name": "GEETHIKA ALLADA",
+              "roll_no": "25WH1A05G6"
+            },
+            {
+              "name": "MADDA RIDA GRACY",
+              "roll_no": "25WH1A0538"
+            },
+            {
+              "name": "RATHOD DEEKSHITHA",
+              "roll_no": "24WH1A05AH"
+            },
+            {
+              "name": "MURAKONDA PANVITHA CHOWDARY",
+              "roll_no": "24WH1A0534"
+            },
+            {
+              "name": "KHAJA PARINAYA SRI",
+              "roll_no": "23WH1A0543"
+            }
+          ]
+        },
+        {
+          "stop_name": "MIYAPUR X ROAD",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "Alla Venkata Naga Mani Laxmi Vaishanavi",
+              "roll_no": "25WH1A05T0"
+            },
+            {
+              "name": "Naga Jahnavi Bandarupalli",
+              "roll_no": "25WH1A05D1"
+            },
+            {
+              "name": "NAMBURI PRAVALLIKA",
+              "roll_no": "24WH1A05D2"
+            },
+            {
+              "name": "Damarla Rekha",
+              "roll_no": "23WH1A6656"
+            },
+            {
+              "name": "R.K. Lasya",
+              "roll_no": "22WH1A0512"
+            }
+          ]
+        },
+        {
+          "stop_name": "MIYAPUR",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "KOLASANI VYSHNAVI",
+              "roll_no": "23WH1A0519"
+            }
+          ]
+        },
+        {
+          "stop_name": "ALLWYN COLONY X ROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KONDAPUR -RTO",
+          "student_count": 3,
+          "students": [
+            {
+              "name": "VEMPALLI NAINIKA REDDY",
+              "roll_no": "23WH1A0583"
+            },
+            {
+              "name": "AKANKSHA BANDI",
+              "roll_no": "23WH1A05D1"
+            },
+            {
+              "name": "Pranjal Mundada",
+              "roll_no": "22WH1A0540"
+            }
+          ]
+        },
+        {
+          "stop_name": "HAFEEZPET",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "TAMBALI NIKHITHA",
+              "roll_no": "25WH1A05P3"
+            },
+            {
+              "name": "BHAKTI TAKEY",
+              "roll_no": "25WH1A05L9"
+            },
+            {
+              "name": "SHAHNAZ",
+              "roll_no": "23WH1A0418"
+            },
+            {
+              "name": "Valeti malleshwari",
+              "roll_no": "23WH1A1229"
+            },
+            {
+              "name": "UPPATI Mani Kumari",
+              "roll_no": "23WH1A1287"
+            }
+          ]
+        },
+        {
+          "stop_name": "KONDAPUR",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "Guntur Hema Ashrita",
+              "roll_no": "23WH1A6627"
+            },
+            {
+              "name": "ISUKAPALLI THANVI SHREYA",
+              "roll_no": "22WH1A05A2"
+            },
+            {
+              "name": "Godugu srujana",
+              "roll_no": "22WH1A05H8"
+            },
+            {
+              "name": "Anusha V Kumar",
+              "roll_no": "22WH1A0416"
+            },
+            {
+              "name": "Yalamanchili Gunavardhini",
+              "roll_no": "22WH1A0421"
+            }
+          ]
+        },
+        {
+          "stop_name": "KOTHAGUDA X ROAD",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "AMANCHA DHANUSYASREE",
+              "roll_no": "24WH1A04B3"
+            },
+            {
+              "name": "TANGUTUR SNEHA",
+              "roll_no": "22WH1A1207"
+            }
+          ]
+        },
+        {
+          "stop_name": "CHIREC",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "GACHIBOWLI",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KALIMANDIR",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "GUNAGANURU SIRISHA",
+              "roll_no": "23WH1A0522"
+            },
+            {
+              "name": "TARAGALLA NAGA PRAJNYA VARSHINI",
+              "roll_no": "22WH1A0495"
+            }
+          ]
+        },
+        {
+          "stop_name": "Suncity",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "THOTA SRI HANSIKA",
+              "roll_no": "252513139"
+            },
+            {
+              "name": "GOLLAPOTHU PRANAVI",
+              "roll_no": "24WH1A0225"
+            }
+          ]
+        },
+        {
+          "stop_name": "LANGAR HOUSE",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Upperpally Pillar no 175",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_2",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MIYAPUR BUS DEPOT",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "JP NAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MIYAPUR",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "SRIDIVYA DAMARLA",
+              "roll_no": "25WH1A05C8"
+            }
+          ]
+        },
+        {
+          "stop_name": "ALLWYN COLONYROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MADINAGUDA",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "CHANDANAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "LINGAMPALLY X ROADS",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "JYOTHI THEATRE",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "ASHOK NAGAR",
+          "student_count": 4,
+          "students": [
+            {
+              "name": "GOLAKOTI SRI LAKSHMI TULASI",
+              "roll_no": "25WH1A0207"
+            },
+            {
+              "name": "HARSITHA",
+              "roll_no": "25WH1A0201"
+            },
+            {
+              "name": "SIMHADRI YUVIKA SAI",
+              "roll_no": "23WH1A05G7"
+            },
+            {
+              "name": "Purvisha Jagana",
+              "roll_no": "23WH1A0482"
+            }
+          ]
+        },
+        {
+          "stop_name": "BEERAMGUDA",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "Mamidigari Nishitha",
+              "roll_no": "23WH1A1248"
+            },
+            {
+              "name": "SOPPAROLLA SWETHA",
+              "roll_no": "23WH1A6661"
+            }
+          ]
+        },
+        {
+          "stop_name": "R C PURAM",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MUTHANGI",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "Kanjarla Aradhya",
+              "roll_no": "25WH1A05L7"
+            },
+            {
+              "name": "GANDHAVALLA SIVA DURGA",
+              "roll_no": "23WH1A0529"
+            }
+          ]
+        },
+        {
+          "stop_name": "PATANCHERU",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "HASINI MURTHY",
+              "roll_no": "25WH1A04A4"
+            },
+            {
+              "name": "Vunyala Sreshtitha",
+              "roll_no": "23WH1A6644"
+            }
+          ]
+        },
+        {
+          "stop_name": "ISNAPUR ROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "ISNAPUR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "SANGAREDDY X ROAD",
+          "student_count": 9,
+          "students": [
+            {
+              "name": "PATEL ASHWITHA",
+              "roll_no": "25WH1A0546"
+            },
+            {
+              "name": "BACHOLLA MANOJA",
+              "roll_no": "25WH1A0523"
+            },
+            {
+              "name": "MALEESE LIKHITHA SREE",
+              "roll_no": "25WH1A04C4"
+            },
+            {
+              "name": "PATLOLLA AKSHARA SAI",
+              "roll_no": "24WH1A05AQ"
+            },
+            {
+              "name": "RAM REDDY GARI SHLOKA REDDY",
+              "roll_no": "24WH1A04A6"
+            },
+            {
+              "name": "ALAMPALLY LAHARI",
+              "roll_no": "23WH1A05F6"
+            },
+            {
+              "name": "Banoth Anu",
+              "roll_no": "23WH1A0205"
+            },
+            {
+              "name": "Thonduru Sanjana",
+              "roll_no": "23WH1A0416"
+            },
+            {
+              "name": "BATHINI PRADEEPTHI",
+              "roll_no": "22WH1A1214"
+            }
+          ]
+        },
+        {
+          "stop_name": "Sangareddy",
+          "student_count": 8,
+          "students": [
+            {
+              "name": "DHARAVATH HARSHITHA",
+              "roll_no": "252501267"
+            },
+            {
+              "name": "G DEEPTHI NEELOTHPALA",
+              "roll_no": "252304012"
+            },
+            {
+              "name": "KOTHAGOLLA MANOGNA",
+              "roll_no": "25WH1A0460"
+            },
+            {
+              "name": "MAMIDI VASAVI",
+              "roll_no": "24WH1A05P9"
+            },
+            {
+              "name": "Machepally yashashwini",
+              "roll_no": "24WH1A0236"
+            },
+            {
+              "name": "GOUDICHERLA KEERTHANA",
+              "roll_no": "23WH1A0211"
+            },
+            {
+              "name": "Matam Ananya",
+              "roll_no": "23WH1A0470"
+            },
+            {
+              "name": "Bairi Divya Bhavani",
+              "roll_no": "22WH1A0462"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_3",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BACHUPALLY",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BAHADOORPALLY",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "Saggidi Varunika",
+              "roll_no": "25WH1A6645"
+            },
+            {
+              "name": "Nadendla Manasa Venkata Lalitha",
+              "roll_no": "25WH1A66A0"
+            }
+          ]
+        },
+        {
+          "stop_name": "FOREST ACADEMY",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KOMPALLY",
+          "student_count": 12,
+          "students": [
+            {
+              "name": "ARIKA YASHASWETHA",
+              "roll_no": "25WH1A0420"
+            },
+            {
+              "name": "KODURI HARIKA REDDY",
+              "roll_no": "24WH1A05AU"
+            },
+            {
+              "name": "PITALE PRIYANKA",
+              "roll_no": "24WH1A05N6"
+            },
+            {
+              "name": "Casula Kavya",
+              "roll_no": "23WH1A0403"
+            },
+            {
+              "name": "Minumula Hyndavi",
+              "roll_no": "23WH1A04B3"
+            },
+            {
+              "name": "Mamidi Adithi",
+              "roll_no": "23WH1A1285"
+            },
+            {
+              "name": "Upadhyay Vaishnavi",
+              "roll_no": "22WH1A0571"
+            },
+            {
+              "name": "Bodepudi Sai Rishitha",
+              "roll_no": "22WH1A05F7"
+            },
+            {
+              "name": "Bandaru Smriti Rao",
+              "roll_no": "22WH1A05D0"
+            },
+            {
+              "name": "PUNURI MEENAKSHI",
+              "roll_no": "22WH1A12A7"
+            },
+            {
+              "name": "Rangayyagari Teja Sri",
+              "roll_no": "22WH1A12B9"
+            },
+            {
+              "name": "Bolloju Sai Lakshmi Pravallika",
+              "roll_no": "23WH5A1212"
+            }
+          ]
+        },
+        {
+          "stop_name": "NCL NORTH",
+          "student_count": 7,
+          "students": [
+            {
+              "name": "ILLURI SRIVIDYA",
+              "roll_no": "25WH1A04B7"
+            },
+            {
+              "name": "KANUMURI GAYATRI PRAHARSHITA",
+              "roll_no": "24WH1A6627"
+            },
+            {
+              "name": "Komsani Sri Karuna Reddy",
+              "roll_no": "23WH1A05H6"
+            },
+            {
+              "name": "VAZRALA AKSHAYA REDDY",
+              "roll_no": "23WH1A05E6"
+            },
+            {
+              "name": "Danthuluri Greeshma Satyavathi",
+              "roll_no": "23WH1A6636"
+            },
+            {
+              "name": "Ankam Keerthana",
+              "roll_no": "22WH1A05I9"
+            },
+            {
+              "name": "Ganta Amala",
+              "roll_no": "22WH1A0588"
+            }
+          ]
+        },
+        {
+          "stop_name": "JEEDIMETLA",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "SUCHITHRA",
+          "student_count": 7,
+          "students": [
+            {
+              "name": "Asma Jahangeer Noor Basha",
+              "roll_no": "25WH1A05G1"
+            },
+            {
+              "name": "Tridandapani Dhruthi",
+              "roll_no": "2459203179"
+            },
+            {
+              "name": "Tummanapalli Keerthi",
+              "roll_no": "24WH1A0552"
+            },
+            {
+              "name": "PERUKA SARAH SAMEERA",
+              "roll_no": "23WH1A0517"
+            },
+            {
+              "name": "Erry Nischala Reddy",
+              "roll_no": "23WH1A05B5"
+            },
+            {
+              "name": "ALLORI DEEKSHITHA",
+              "roll_no": "22WH1A05E4"
+            },
+            {
+              "name": "R LAKSHMI TULASI",
+              "roll_no": "22WH1A0432"
+            }
+          ]
+        },
+        {
+          "stop_name": "BAPUJI NAGAR PETROL PUMP",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BOWENPALLY MARKET",
+          "student_count": 3,
+          "students": [
+            {
+              "name": "VEERAMALLY HASINI",
+              "roll_no": "24WH1A0489"
+            },
+            {
+              "name": "siddamsetti Anvitha",
+              "roll_no": "23WH1A0589"
+            },
+            {
+              "name": "AADHIMULAM SWAPNA",
+              "roll_no": "23WH1A1219"
+            }
+          ]
+        },
+        {
+          "stop_name": "BOWENPALLY",
+          "student_count": 4,
+          "students": [
+            {
+              "name": "MOHAMMED MEHARUNNISA BEGUM",
+              "roll_no": "24WH1A05A8"
+            },
+            {
+              "name": "SALANDRI SNEHA",
+              "roll_no": "24WH1A0521"
+            },
+            {
+              "name": "Basvannagari Vaishnavbi",
+              "roll_no": "23WH1A05C1"
+            },
+            {
+              "name": "B. Sowmya",
+              "roll_no": "23WH1A12B1"
+            }
+          ]
+        },
+        {
+          "stop_name": "TIRUMALGIRI",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "NEREDMET OLD POLICE STN",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "SAINIKPURI",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "AS RAO NAGAR",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "Akiti Sanjana",
+              "roll_no": "25WH1A05T3"
+            },
+            {
+              "name": "PASHIKANTI LOHITHA",
+              "roll_no": "252109018"
+            },
+            {
+              "name": "CHINTAPALLI SREE NIDHI",
+              "roll_no": "25WH1A6680"
+            },
+            {
+              "name": "KALIGINEEDI NAGA ANUSHRI",
+              "roll_no": "25WH1A6643"
+            },
+            {
+              "name": "KAVALI POOJA",
+              "roll_no": "24WH1A0593"
+            }
+          ]
+        },
+        {
+          "stop_name": "RADHIKA",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "AKELLA SAI GAYATHRI KEERTHANA",
+              "roll_no": "23WH1A0401"
+            },
+            {
+              "name": "S.Cynthana",
+              "roll_no": "23WH1A0419"
+            }
+          ]
+        },
+        {
+          "stop_name": "DAMMAIGUDA",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "THARUNI NAGULA",
+              "roll_no": "252501090"
+            },
+            {
+              "name": "Nagula Harshitha",
+              "roll_no": "22WH1A0454"
+            }
+          ]
+        },
+        {
+          "stop_name": "KUSHAY GUDA BUS DEPOT",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "NAGARAM",
+          "student_count": 4,
+          "students": [
+            {
+              "name": "PUTREVU SATYA SAHITHI",
+              "roll_no": "25WH1A05H4"
+            },
+            {
+              "name": "Malka Sahaja",
+              "roll_no": "25WH1A6658"
+            },
+            {
+              "name": "RUTHWIKA THOTA",
+              "roll_no": "24WH1A0540"
+            },
+            {
+              "name": "BHUKYA BHAVANA",
+              "roll_no": "22WH1A05F0"
+            }
+          ]
+        },
+        {
+          "stop_name": "KUSHAY GUDA CHARLLA PALLI X ROAD",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_4",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "NIZAMPET X ROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "JNTU",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "RYTHU BAZAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Forum Mall",
+          "student_count": 6,
+          "students": [
+            {
+              "name": "DATLA NEHA VAISHNAVI",
+              "roll_no": "25WH1A05G8"
+            },
+            {
+              "name": "SARANGI ANINDITA",
+              "roll_no": "24WH1A05N5"
+            },
+            {
+              "name": "SHUBHI SAXENA",
+              "roll_no": "24WH1A05M3"
+            },
+            {
+              "name": "MACHIRAJU SOWMYA MADHURI",
+              "roll_no": "23WH1A0551"
+            },
+            {
+              "name": "MACHIRAJU SRAVYA MADHURI",
+              "roll_no": "23WH1A0597"
+            },
+            {
+              "name": "MATUKUMALLI SATYA SAI ANOOHYA",
+              "roll_no": "23WH1A05D4"
+            }
+          ]
+        },
+        {
+          "stop_name": "Gokul Plots",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "VASA SAI SATHYA SHIVANI",
+              "roll_no": "252607082"
+            },
+            {
+              "name": "DEVARAKONDA ANJALI DEVARAKONDA ANJALI",
+              "roll_no": "25WH1A6644"
+            },
+            {
+              "name": "RAMU PUJITHA",
+              "roll_no": "24WH1A0597"
+            },
+            {
+              "name": "MULAGAPATY SANJANA",
+              "roll_no": "24WH1A05R6"
+            },
+            {
+              "name": "NADIMPALLI SRI NAVYA",
+              "roll_no": "24WH1A0515"
+            }
+          ]
+        },
+        {
+          "stop_name": "VASANTH NAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KPHB 9 PHASE",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "SAVARAM LEKHANA LAKSHMI",
+              "roll_no": "252207074"
+            },
+            {
+              "name": "GUNJI LAHARI",
+              "roll_no": "252402110"
+            },
+            {
+              "name": "CHALLAGUNDLA CHARVI",
+              "roll_no": "24WH1A0583"
+            },
+            {
+              "name": "TIYYAGURA SAI SIRI",
+              "roll_no": "23WH1A0509"
+            },
+            {
+              "name": "ALAPATI VAIBHAWI",
+              "roll_no": "23WH1A0486"
+            }
+          ]
+        },
+        {
+          "stop_name": "KPHB 6TH PHASE",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KPHB 8th Phase (ANKUR HOSPITAL)",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "TELIKICHERLA LAKSHMI RAJA HAMSA",
+              "roll_no": "24WH1A05AJ"
+            }
+          ]
+        },
+        {
+          "stop_name": "HYDERNAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MALAYSIAN TOWNSHIP",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "PARNITHA AVVARI",
+              "roll_no": "252411252"
+            }
+          ]
+        },
+        {
+          "stop_name": "USAV RESTARENT",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KAVURI HILLS",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "KRISHNA NAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "YSR STATUE (AYYAPPA SOCIETY)",
+          "student_count": 3,
+          "students": [
+            {
+              "name": "Penmetsa Aruna Naga Srija",
+              "roll_no": "25WH1A05P2"
+            },
+            {
+              "name": "U.Sakshitha",
+              "roll_no": "23WH1A0443"
+            },
+            {
+              "name": "Vennapusa Likitha Reddy",
+              "roll_no": "23WH1A0406"
+            }
+          ]
+        },
+        {
+          "stop_name": "MADHAPUR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "HITECHCITY",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BIODIVERSITY",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Tolichowki",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Attapur pillar 67",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "DARGA (Sunshine hospitals)",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Attapur Pillar 143",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "DARGA",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "AASIFA ZAINA",
+              "roll_no": "25WH1A05E2"
+            },
+            {
+              "name": "Bhemireddy Hari Priya Reddy",
+              "roll_no": "23WH1A6625"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_5",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "V V NAGAR",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "BHASHYAM SCHOOL",
+          "student_count": 9,
+          "students": [
+            {
+              "name": "BUDARAPU HAASINI",
+              "roll_no": "25WH1A05C5"
+            },
+            {
+              "name": "Jonnala Kavya Sree",
+              "roll_no": "25WH1A05F5"
+            },
+            {
+              "name": "GURRAM VENKATA TANVI",
+              "roll_no": "25WH1A0586"
+            },
+            {
+              "name": "KONUKATI AASHRITHA",
+              "roll_no": "25WH1A05F7"
+            },
+            {
+              "name": "BANGARU JASRITHA NAGA PRAGNA",
+              "roll_no": "25WH1A0404"
+            },
+            {
+              "name": "RAYAPATI SONY SMITHA",
+              "roll_no": "252612164"
+            },
+            {
+              "name": "J HANSINI",
+              "roll_no": "25WH1A0441"
+            },
+            {
+              "name": "Medepalli Bhavishya Chowdary",
+              "roll_no": "22WH1A0580"
+            },
+            {
+              "name": "Abbineni Abhisri",
+              "roll_no": "22WH1A0587"
+            }
+          ]
+        },
+        {
+          "stop_name": "ALLWYN COLONY X ROAD",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
+          "student_count": 9,
+          "students": [
+            {
+              "name": "Thulishamolla Keerthi",
+              "roll_no": "25WH1A0515"
+            },
+            {
+              "name": "PALLA MADHULIKA REDDY",
+              "roll_no": "25WH1A0592"
+            },
+            {
+              "name": "KONA KEERTHIKA",
+              "roll_no": "25WH1A05Q2"
+            },
+            {
+              "name": "HIMANI DASARI",
+              "roll_no": "25WH1A0226"
+            },
+            {
+              "name": "KATTUPALLI AISHWARYA",
+              "roll_no": "25WH1A66B1"
+            },
+            {
+              "name": "JAVVADHI CHETANA",
+              "roll_no": "24WH1A05P5"
+            },
+            {
+              "name": "PULLA SAHASRA",
+              "roll_no": "24WH1A05W9"
+            },
+            {
+              "name": "SERU SHIVANI",
+              "roll_no": "24WH1A04C2"
+            },
+            {
+              "name": "PUTTI.AMITHASREE Putti Amithasree",
+              "roll_no": "24WH5A1211"
+            }
+          ]
+        },
+        {
+          "stop_name": "PJR Statue(Jagathgiri Gutta)",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "TAMMISHETTY BHUDEVI",
+              "roll_no": "25WH1A05Q6"
+            },
+            {
+              "name": "VATAMBE THRIVENI",
+              "roll_no": "23WH1A0257"
+            }
+          ]
+        },
+        {
+          "stop_name": "Papi Reddy Nagar(Jagathgiri Gutta)",
+          "student_count": 4,
+          "students": [
+            {
+              "name": "VADLA SHRUTHI",
+              "roll_no": "25WH1A05A1"
+            },
+            {
+              "name": "Matti Pranathi",
+              "roll_no": "25WH1A05P8"
+            },
+            {
+              "name": "KOTHAPALLI SANDHYA",
+              "roll_no": "25WH1A6629"
+            },
+            {
+              "name": "TADAKALA TEJASWINI REDDY",
+              "roll_no": "24WH1A05R9"
+            }
+          ]
+        },
+        {
+          "stop_name": "Sanjaypuri Colony,JAGADGIRIGUTTA",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "TATIKONDA DARSHANA",
+              "roll_no": "252506219"
+            }
+          ]
+        },
+        {
+          "stop_name": "Girinagar(IDPL)",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "N RAVI CHANDANA",
+              "roll_no": "24WH1A0243"
+            }
+          ]
+        },
+        {
+          "stop_name": "GANDHI NAGAR(IDPL)",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "SIDDULA BHAVYA",
+              "roll_no": "252502472"
+            }
+          ]
+        },
+        {
+          "stop_name": "APHB Colony Arch,IDPL Cross Roads",
+          "student_count": 5,
+          "students": [
+            {
+              "name": "SEELAM VENKATA NAINIKA",
+              "roll_no": "25WH1A05A7"
+            },
+            {
+              "name": "CHOCHIPATI SNEHA",
+              "roll_no": "25WH1A0426"
+            },
+            {
+              "name": "MUNUGOTI AMULYA",
+              "roll_no": "24WH1A05X0"
+            },
+            {
+              "name": "CHAGANTIPATI LAKSHMI RASAGNA PRIYA",
+              "roll_no": "23WH1A05F7"
+            },
+            {
+              "name": "Sala Pavani",
+              "roll_no": "21WH1A0483"
+            }
+          ]
+        },
+        {
+          "stop_name": "HAL",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "Thota Shravya",
+              "roll_no": "23WH1A1288"
+            }
+          ]
+        },
+        {
+          "stop_name": "IDPL (NTR statue)",
+          "student_count": 2,
+          "students": [
+            {
+              "name": "NAGIREDDY YOSHITHA",
+              "roll_no": "25WH1A0565"
+            },
+            {
+              "name": "GUNUPUTI LAKSHMI PRANATHI",
+              "roll_no": "25WH1A6674"
+            }
+          ]
+        },
+        {
+          "stop_name": "BOWENPALLY",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "Bejjanki Manogna",
+              "roll_no": "25WH1A0497"
+            }
+          ]
+        },
+        {
+          "stop_name": "TADBUND",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "PARADISE",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "PATNY",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Sangeeth( Iskon temple)",
+          "student_count": 3,
+          "students": [
+            {
+              "name": "EMANDI SHRI BHAVANI",
+              "roll_no": "24WH1A05J7"
+            },
+            {
+              "name": "GUGULOTHU VAISHNAVI",
+              "roll_no": "24WH1A0511"
+            },
+            {
+              "name": "G Sai Bhavana",
+              "roll_no": "23WH1A12C7"
+            }
+          ]
+        },
+        {
+          "stop_name": "METTUGUDA",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "Tarnaka",
+          "student_count": 4,
+          "students": [
+            {
+              "name": "RASALA SAMSTHUTHA",
+              "roll_no": "252214029"
+            },
+            {
+              "name": "Mohammaed Muskan",
+              "roll_no": "23WH1A05A2"
+            },
+            {
+              "name": "Telaprolu Savya",
+              "roll_no": "22WH1A0515"
+            },
+            {
+              "name": "LABALA LAXMI VARSHITHA",
+              "roll_no": "22WH1A1272"
+            }
+          ]
+        },
+        {
+          "stop_name": "Lalapet",
+          "student_count": 0,
+          "students": []
+        },
+        {
+          "stop_name": "MOULALI",
+          "student_count": 3,
+          "students": [
+            {
+              "name": "Jashwitha",
+              "roll_no": "2559273187"
+            },
+            {
+              "name": "M.Vaishnavi Prasad",
+              "roll_no": "23WH1A6614"
+            },
+            {
+              "name": "OLETI HARSHITHA",
+              "roll_no": "22WH1A0594"
+            }
+          ]
+        },
+        {
+          "stop_name": "KUSHAY GUDA BUS DEPOT",
+          "student_count": 1,
+          "students": [
+            {
+              "name": "Chowtapalli Manvitha",
+              "roll_no": "22WH1A0597"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_6",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_7",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_8",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_9",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_10",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_11",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_12",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_13",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_14",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    },
+    {
+      "bus_id": "Route_15",
+      "stops": [
+        {
+          "stop_name": "BVRITH",
+          "student_count": 0,
+          "students": []
+        }
+      ]
+    }
+  ]
+}
