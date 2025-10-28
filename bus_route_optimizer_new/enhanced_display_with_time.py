@@ -2,6 +2,7 @@
 import json
 from datetime import datetime
 import pandas as pd
+import csv
 
 def load_student_data():
     """Load student data to map students to stops"""
@@ -26,6 +27,12 @@ def calculate_route_time(stops, matrix_data):
             total_time += 600  # 10 minutes estimate
     
     return total_time / 60  # Convert to minutes
+
+def get_original_route_time(route_index, original_data, matrix_data):
+    """Get the original time for a specific route"""
+    if route_index < len(original_data['routes']):
+        return calculate_route_time(original_data['routes'][route_index]['stops'], matrix_data)
+    return 0
 
 def get_students_for_stop(student_df, route_num, stop_name):
     """Get list of students boarding at a specific stop"""
@@ -52,43 +59,46 @@ def get_students_for_stop(student_df, route_num, stop_name):
 with open('optimized_existing_routes.json', 'r') as f:
     optimized_data = json.load(f)
 
+with open('optimization_results.json.backup', 'r') as f:
+    original_data = json.load(f)
+
 with open('travel_matrix.json', 'r') as f:
     matrix_data = json.load(f)
 
 student_df = load_student_data()
 
-# Calculate total optimized time and capacity utilization
+# Calculate times
 optimized_total_time = 0
-total_capacity = 0
-total_students = 0
+original_total_time = 0
 
 for route in optimized_data['routes']:
     optimized_total_time += calculate_route_time(route['stops'], matrix_data)
-    total_capacity += route['bus_capacity']
-    total_students += route['students_served']
 
-avg_capacity_utilization = total_students / total_capacity if total_capacity > 0 else 0
+for route in original_data['routes']:
+    original_total_time += calculate_route_time(route['stops'], matrix_data)
 
-# Display results matching detailed_optimization_report.txt format
+time_saved = original_total_time - optimized_total_time
+time_saved_percent = (time_saved / original_total_time) * 100
+
+# Display results and prepare CSV data
 current_time = datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")
+csv_data = []
 
-print("🚌 Bus Route Optimization System - Detailed Report")
+print("🚌 Bus Route Optimization System")
 print("=" * 60)
 print(f"📅 Generated on: {current_time}")
 print("=" * 60)
 
-print()
 print("📊 OPTIMIZATION SUMMARY")
 print("=" * 60)
 print(f"   Buses used: {optimized_data['summary']['total_buses_used']}")
 print(f"   Students served: {optimized_data['summary']['total_students_served']}")
-print(f"   Total optimized time: {optimized_total_time:.0f} minutes")
-print(f"   Average capacity utilization: {avg_capacity_utilization:.1%}")
+print(f"   Optimized total time: {optimized_total_time:.0f} minutes")
+print(f"   Original total time: {original_total_time:.0f} minutes")
+print(f"   ⏱️  Time saved: {time_saved:.0f} minutes ({time_saved_percent:.1f}% reduction)")
 
 print(f"\n🚌 DETAILED ROUTE ANALYSIS")
 print("=" * 60)
-print()
-print()
 
 for i, route in enumerate(optimized_data['routes'], 1):
     stops_with_students = [stop for stop in route['stops'] if stop['students'] > 0]
@@ -98,27 +108,19 @@ for i, route in enumerate(optimized_data['routes'], 1):
     # Calculate optimized time for this route
     optimized_route_time = calculate_route_time(route['stops'], matrix_data)
     
-    print(f"{route['bus_id']}: {students} students, {optimized_route_time:.0f} min, {capacity} capacity")
+    # Get original time for this route
+    original_route_time = get_original_route_time(i-1, original_data, matrix_data)
     
-    # Show route with line breaks for long routes
+    # Calculate time saved for this route
+    route_time_saved = original_route_time - optimized_route_time
+    
+    print(f"\n{route['bus_id']}: {students} students, {capacity} capacity")
+    print(f"      ⏱️  Before: {original_route_time:.0f} min → After: {optimized_route_time:.0f} min (Saved: {route_time_saved:.0f} min)")
+    
+    # Show route
     stop_names = [stop['stop'] for stop in stops_with_students]
     route_str = "BVRITH → " + " → ".join(stop_names)
-    
-    if len(route_str) > 70:
-        words = route_str.split(" → ")
-        line = "      Route: "
-        for j, word in enumerate(words):
-            if len(line + word) > 70 and j > 0:
-                print(line)
-                line = "             " + word
-            else:
-                if j > 0:
-                    line += " → " + word
-                else:
-                    line += word
-        print(line)
-    else:
-        print(f"      Route: {route_str}")
+    print(f"      Route: {route_str}")
     
     # Show student boarding details
     print(f"      👥 Student Boarding Details:")
@@ -126,15 +128,26 @@ for i, route in enumerate(optimized_data['routes'], 1):
         if stop['students'] > 0:
             students_at_stop = get_students_for_stop(student_df, i, stop['stop'])
             print(f"         📍 {stop['stop']}: {stop['students']} students")
-            
-            if students_at_stop:
-                # Show actual student names if found
-                for student in students_at_stop:
-                    print(f"            • {student['name']} ({student['roll_no']})")
-            else:
-                # Show generic message if no specific students found
-                print(f"            • {stop['students']} students boarding at this stop")
-    print()
+            for student in students_at_stop:  # Show all students
+                print(f"            • {student['name']} ({student['roll_no']})")
+                csv_data.append({
+                    'Bus_ID': route['bus_id'],
+                    'Stop_Name': stop['stop'],
+                    'Student_Name': student['name'],
+                    'Roll_Number': student['roll_no'],
+                    'Route_Original_Time': f"{original_route_time:.0f}",
+                    'Route_Optimized_Time': f"{optimized_route_time:.0f}",
+                    'Time_Saved': f"{route_time_saved:.0f}"
+                })
 
-print(f"✅ Optimization Complete!")
+print(f"\n✅ Optimization Complete!")
 print("=" * 60)
+
+# Save to CSV
+with open('detailed_route_output.csv', 'w', newline='', encoding='utf-8') as csvfile:
+    fieldnames = ['Bus_ID', 'Stop_Name', 'Student_Name', 'Roll_Number', 'Route_Original_Time', 'Route_Optimized_Time', 'Time_Saved']
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(csv_data)
+
+print(f"📄 Output saved to: detailed_route_output.csv")

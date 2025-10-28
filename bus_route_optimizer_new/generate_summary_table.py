@@ -30,14 +30,15 @@ with open('optimization_results.json.backup', 'r') as f:
 with open('travel_matrix.json', 'r') as f:
     matrix_data = json.load(f)
 
-print("🚌 Bus Route Optimization Summary")
 print("=" * 80)
-print(f"{'Bus Route':<12} {'Before Optimization':<20} {'After Optimization':<19} {'Time Saved':<15}")
+print("📊 ROUTE SUMMARY TABLE")
+print("=" * 80)
+print(f"{'Route':<10} {'Before':<8} {'After':<8} {'Saved':<8} {'Capacity':<10}")
 print("-" * 80)
 
 total_before = 0
 total_after = 0
-routes_data = []
+total_saved = 0
 
 for i, route in enumerate(optimized_data['routes']):
     # Calculate optimized time
@@ -50,33 +51,14 @@ for i, route in enumerate(optimized_data['routes']):
         before_time = 0
     
     saved_time = before_time - after_time
-    saved_percent = (saved_time / before_time * 100) if before_time > 0 else 0
+    capacity = route['bus_capacity']
     
     total_before += before_time
     total_after += after_time
+    total_saved += saved_time
     
-    routes_data.append({
-        'route': route['bus_id'],
-        'before': before_time,
-        'after': after_time,
-        'saved': saved_time,
-        'percent': saved_percent
-    })
-
-# Sort by time saved (descending)
-routes_data.sort(key=lambda x: x['saved'], reverse=True)
-
-for route_data in routes_data:
-    print(f"{route_data['route']:<12} {route_data['before']:<8.0f} min{'':<11} {route_data['after']:<8.0f} min{'':<10} {route_data['saved']:<8.0f} min ({route_data['percent']:.1f}%)")
-
-total_saved = total_before - total_after
-total_percent = (total_saved / total_before * 100) if total_before > 0 else 0
+    print(f"{route['bus_id']:<10} {before_time:<8.0f} {after_time:<8.0f} {saved_time:<8.0f} {capacity:<10}")
 
 print("-" * 80)
-print(f"{'TOTAL':<12} {total_before:<8.0f} min{'':<11} {total_after:<8.0f} min{'':<10} {total_saved:<8.0f} min ({total_percent:.1f}%)")
+print(f"{'TOTAL':<10} {total_before:<8.0f} {total_after:<8.0f} {total_saved:<8.0f}")
 print("=" * 80)
-print(f"\n📈 Summary:")
-print(f"   Total buses: {len(optimized_data['routes'])}")
-print(f"   Students served: {optimized_data['summary']['total_students_served']}")
-print(f"   Time saved: {total_saved:.0f} minutes ({total_percent:.1f}% reduction)")
-print(f"   Average capacity utilization: 100.0%")
