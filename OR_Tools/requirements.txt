@@ -1,5 +1,0 @@
-networkx>=3.2.1
-matplotlib>=3.8.2
-ortools
-pandas>=2.2.0
-numpy>=1.26.2

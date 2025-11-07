@@ -112,16 +112,20 @@
           "students": 0
         },
         {
-          "stop": "PUNJAGUTTA",
-          "students": 1
-        },
-        {
-          "stop": "KONDAPUR -RTO",
+          "stop": "BHEL MIG",
           "students": 3
         },
         {
-          "stop": "GANGARAM",
-          "students": 5
+          "stop": "NCL NORTH",
+          "students": 7
+        },
+        {
+          "stop": "Tolichowki bus stop",
+          "students": 3
+        },
+        {
+          "stop": "Ramnagar",
+          "students": 3
         },
         {
           "stop": "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
@@ -160,9 +164,9 @@
           "students": 0
         }
       ],
-      "total_time_minutes": 74.56666666666666,
-      "students_served": 44,
-      "capacity_utilization": 0.8627450980392157,
+      "total_time_minutes": 92.53333333333333,
+      "students_served": 51,
+      "capacity_utilization": 1.0,
       "bus_capacity": 51,
       "valid": true
     },
@@ -236,72 +240,6 @@
           "students": 0
         },
         {
-          "stop": "BHEL MIG",
-          "students": 3
-        },
-        {
-          "stop": "NCL NORTH",
-          "students": 7
-        },
-        {
-          "stop": "Tolichowki bus stop",
-          "students": 3
-        },
-        {
-          "stop": "Ramnagar",
-          "students": 3
-        },
-        {
-          "stop": "BEERAMGUDA",
-          "students": 2
-        },
-        {
-          "stop": "Godavari cuts(Ayyappa society)",
-          "students": 2
-        },
-        {
-          "stop": "I.G.Statue",
-          "students": 9
-        },
-        {
-          "stop": "PRAGATHI NAGAR KAMAN",
-          "students": 2
-        },
-        {
-          "stop": "USHA MULLAPUDI ARCH",
-          "students": 1
-        },
-        {
-          "stop": "Lingampally (BHEL GATE)",
-          "students": 3
-        },
-        {
-          "stop": "SANATH NAGAR",
-          "students": 4
-        },
-        {
-          "stop": "Papi Reddy Nagar(Jagathgiri Gutta)",
-          "students": 4
-        },
-        {
-          "stop": "KUSHAY GUDA BUS DEPOT",
-          "students": 0
-        }
-      ],
-      "total_time_minutes": 65.93333333333334,
-      "students_served": 43,
-      "capacity_utilization": 0.8431372549019608,
-      "bus_capacity": 51,
-      "valid": true
-    },
-    {
-      "bus_id": "Route_6",
-      "stops": [
-        {
-          "stop": "BVRITH",
-          "students": 0
-        },
-        {
           "stop": "ESI",
           "students": 3
         },
@@ -338,8 +276,70 @@
           "students": 2
         },
         {
-          "stop": "MADINAGUDA (Mythrinagar)",
+          "stop": "SANATH NAGAR",
           "students": 4
+        },
+        {
+          "stop": "Papi Reddy Nagar(Jagathgiri Gutta)",
+          "students": 4
+        },
+        {
+          "stop": "KUSHAY GUDA BUS DEPOT",
+          "students": 0
+        }
+      ],
+      "total_time_minutes": 101.51666666666667,
+      "students_served": 36,
+      "capacity_utilization": 0.7058823529411765,
+      "bus_capacity": 51,
+      "valid": true
+    },
+    {
+      "bus_id": "Route_6",
+      "stops": [
+        {
+          "stop": "BVRITH",
+          "students": 0
+        },
+        {
+          "stop": "PUNJAGUTTA",
+          "students": 1
+        },
+        {
+          "stop": "KONDAPUR -RTO",
+          "students": 3
+        },
+        {
+          "stop": "GANGARAM",
+          "students": 5
+        },
+        {
+          "stop": "BEERAMGUDA",
+          "students": 2
+        },
+        {
+          "stop": "Lingampally (BHEL GATE)",
+          "students": 3
+        },
+        {
+          "stop": "elephant circle",
+          "students": 5
+        },
+        {
+          "stop": "Godavari cuts(Ayyappa society)",
+          "students": 2
+        },
+        {
+          "stop": "I.G.Statue",
+          "students": 9
+        },
+        {
+          "stop": "PRAGATHI NAGAR KAMAN",
+          "students": 2
+        },
+        {
+          "stop": "USHA MULLAPUDI ARCH",
+          "students": 1
         },
         {
           "stop": "HYDERNAGAR",
@@ -350,9 +350,9 @@
           "students": 0
         }
       ],
-      "total_time_minutes": 92.36666666666666,
-      "students_served": 33,
-      "capacity_utilization": 0.9705882352941176,
+      "total_time_minutes": 46.78333333333333,
+      "students_served": 34,
+      "capacity_utilization": 1.0,
       "bus_capacity": 34,
       "valid": true
     },
@@ -462,8 +462,16 @@
           "students": 7
         },
         {
-          "stop": "elephant circle",
-          "students": 5
+          "stop": "RTC X ROAD",
+          "students": 1
+        },
+        {
+          "stop": "Lodha Apartment",
+          "students": 1
+        },
+        {
+          "stop": "MADINAGUDA (Mythrinagar)",
+          "students": 4
         },
         {
           "stop": "TIRUMALGIRI",
@@ -474,9 +482,9 @@
           "students": 0
         }
       ],
-      "total_time_minutes": 55.11666666666666,
-      "students_served": 44,
-      "capacity_utilization": 0.9777777777777777,
+      "total_time_minutes": 57.81666666666666,
+      "students_served": 45,
+      "capacity_utilization": 1.0,
       "bus_capacity": 45,
       "valid": true
     },
@@ -486,10 +494,6 @@
         {
           "stop": "BVRITH",
           "students": 0
-        },
-        {
-          "stop": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
-          "students": 3
         },
         {
           "stop": "MADINAGUDA",
@@ -528,9 +532,9 @@
           "students": 0
         }
       ],
-      "total_time_minutes": 35.25,
-      "students_served": 29,
-      "capacity_utilization": 1.0,
+      "total_time_minutes": 25.25,
+      "students_served": 26,
+      "capacity_utilization": 0.896551724137931,
       "bus_capacity": 29,
       "valid": true
     },
@@ -542,16 +546,8 @@
           "students": 0
         },
         {
-          "stop": "SR NAGAR",
-          "students": 7
-        },
-        {
-          "stop": "SHAPUR VEGETABLE MARKET",
-          "students": 1
-        },
-        {
-          "stop": "CHIREC",
-          "students": 6
+          "stop": "MIYAPUR ALLWYN COLONY \u2018X\u2019 ROAD",
+          "students": 3
         },
         {
           "stop": "AS RAO NAGAR",
@@ -582,13 +578,21 @@
           "students": 2
         },
         {
+          "stop": "IDPL (NTR statue)",
+          "students": 2
+        },
+        {
+          "stop": "agra sweets gajularamaram",
+          "students": 8
+        },
+        {
           "stop": "UPPAL depot",
           "students": 0
         }
       ],
-      "total_time_minutes": 61.333333333333336,
-      "students_served": 32,
-      "capacity_utilization": 1.0,
+      "total_time_minutes": 62.28333333333334,
+      "students_served": 31,
+      "capacity_utilization": 0.96875,
       "bus_capacity": 32,
       "valid": true
     },
@@ -770,20 +774,16 @@
           "students": 0
         },
         {
-          "stop": "IDPL (NTR statue)",
-          "students": 2
+          "stop": "SR NAGAR",
+          "students": 7
         },
         {
-          "stop": "agra sweets gajularamaram",
-          "students": 8
-        },
-        {
-          "stop": "RTC X ROAD",
+          "stop": "SHAPUR VEGETABLE MARKET",
           "students": 1
         },
         {
-          "stop": "Lodha Apartment",
-          "students": 1
+          "stop": "CHIREC",
+          "students": 6
         },
         {
           "stop": "JP NAGAR",
@@ -822,9 +822,9 @@
           "students": 0
         }
       ],
-      "total_time_minutes": 110.83333333333333,
-      "students_served": 36,
-      "capacity_utilization": 0.9230769230769231,
+      "total_time_minutes": 91.71666666666667,
+      "students_served": 38,
+      "capacity_utilization": 0.9743589743589743,
       "bus_capacity": 39,
       "valid": true
     }
@@ -832,7 +832,7 @@
   "summary": {
     "total_buses_used": 14,
     "total_students_served": 544,
-    "total_time_minutes": 994.4500000000002,
+    "total_time_minutes": 976.9499999999999,
     "average_capacity_utilization": 0.9411764705882353,
     "all_constraints_valid": true
   }

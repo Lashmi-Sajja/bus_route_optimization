@@ -1,13 +1,13 @@
 🚌 Bus Route Optimization System - Detailed Report
 ============================================================
-📅 Generated on: Wednesday, October 22, 2025 at 02:30 AM
+📅 Generated on: Thursday, October 23, 2025 at 11:31 AM
 ============================================================
 
 📊 OPTIMIZATION SUMMARY
 ============================================================
    Buses used: 14
    Students served: 544
-   Total optimized time: 1079 minutes
+   Total optimized time: 1071 minutes
    Average capacity utilization: 94.1%
 
 🚌 DETAILED ROUTE ANALYSIS
@@ -67,18 +67,27 @@ Route_2: 29 students, 53 min, 33 capacity
          📍 Forum Mall: 6 students
             • 6 students boarding at this stop
 
-Route_3: 44 students, 85 min, 51 capacity
-      Route: BVRITH → PUNJAGUTTA → KONDAPUR -RTO → GANGARAM
-             Allwyn colony Phase 1(JAGATHGIRI GUTTA) → MUTHANGI → NAGARAM
-             LEVEN PHARMACY(pragathi ngr) → YSR STATUE (AYYAPPA SOCIETY)
-             KOTHAGUDA X ROAD → Suncity → VASANTH NAGAR BUS STOP
+Route_3: 51 students, 103 min, 51 capacity
+      Route: BVRITH → BHEL MIG → NCL NORTH → Tolichowki bus stop
+             Ramnagar → Allwyn colony Phase 1(JAGATHGIRI GUTTA)
+             MUTHANGI → NAGARAM → LEVEN PHARMACY(pragathi ngr)
+             YSR STATUE (AYYAPPA SOCIETY) → KOTHAGUDA X ROAD → Suncity
+             VASANTH NAGAR BUS STOP
       👥 Student Boarding Details:
-         📍 PUNJAGUTTA: 1 students
-            • 1 students boarding at this stop
-         📍 KONDAPUR -RTO: 3 students
+         📍 BHEL MIG: 3 students
             • 3 students boarding at this stop
-         📍 GANGARAM: 5 students
-            • 5 students boarding at this stop
+         📍 NCL NORTH: 7 students
+            • ILLURI SRIVIDYA (25WH1A04B7)
+            • KANUMURI GAYATRI PRAHARSHITA (24WH1A6627)
+            • Komsani Sri Karuna Reddy (23WH1A05H6)
+            • VAZRALA AKSHAYA REDDY (23WH1A05E6)
+            • Danthuluri Greeshma Satyavathi (23WH1A6636)
+            • Ankam Keerthana (22WH1A05I9)
+            • Ganta Amala (22WH1A0588)
+         📍 Tolichowki bus stop: 3 students
+            • 3 students boarding at this stop
+         📍 Ramnagar: 3 students
+            • 3 students boarding at this stop
          📍 Allwyn colony Phase 1(JAGATHGIRI GUTTA): 9 students
             • 9 students boarding at this stop
          📍 MUTHANGI: 2 students
@@ -128,46 +137,11 @@ Route_4: 42 students, 57 min, 43 capacity
          📍 kakatiya hills: 1 students
             • 1 students boarding at this stop
 
-Route_5: 43 students, 76 min, 51 capacity
-      Route: BVRITH → BHEL MIG → NCL NORTH → Tolichowki bus stop
-             Ramnagar → BEERAMGUDA → Godavari cuts(Ayyappa society)
-             I.G.Statue → PRAGATHI NAGAR KAMAN → USHA MULLAPUDI ARCH
-             Lingampally (BHEL GATE) → SANATH NAGAR
-             Papi Reddy Nagar(Jagathgiri Gutta)
-      👥 Student Boarding Details:
-         📍 BHEL MIG: 3 students
-            • 3 students boarding at this stop
-         📍 NCL NORTH: 7 students
-            • 7 students boarding at this stop
-         📍 Tolichowki bus stop: 3 students
-            • 3 students boarding at this stop
-         📍 Ramnagar: 3 students
-            • 3 students boarding at this stop
-         📍 BEERAMGUDA: 2 students
-            • 2 students boarding at this stop
-         📍 Godavari cuts(Ayyappa society): 2 students
-            • 2 students boarding at this stop
-         📍 I.G.Statue: 9 students
-            • 9 students boarding at this stop
-         📍 PRAGATHI NAGAR KAMAN: 2 students
-            • 2 students boarding at this stop
-         📍 USHA MULLAPUDI ARCH: 1 students
-            • Chowtapalli Manvitha (22WH1A0597)
-         📍 Lingampally (BHEL GATE): 3 students
-            • 3 students boarding at this stop
-         📍 SANATH NAGAR: 4 students
-            • 4 students boarding at this stop
-         📍 Papi Reddy Nagar(Jagathgiri Gutta): 4 students
-            • VADLA SHRUTHI (25WH1A05A1)
-            • Matti Pranathi (25WH1A05P8)
-            • KOTHAPALLI SANDHYA (25WH1A6629)
-            • TADAKALA TEJASWINI REDDY (24WH1A05R9)
-
-Route_6: 33 students, 102 min, 34 capacity
+Route_5: 36 students, 112 min, 51 capacity
       Route: BVRITH → ESI → HAFEEZPET → Bharat petrolbunk(pragathi Ngr)
              BORABANDA → JEEDIMETLA BUS DEPO → BEERAMMAGUDA-bus 15
-             OLD ALWAL → KRISHNA NAGAR → cococola
-             MADINAGUDA (Mythrinagar) → HYDERNAGAR
+             OLD ALWAL → KRISHNA NAGAR → cococola → SANATH NAGAR
+             Papi Reddy Nagar(Jagathgiri Gutta)
       👥 Student Boarding Details:
          📍 ESI: 3 students
             • 3 students boarding at this stop
@@ -187,8 +161,42 @@ Route_6: 33 students, 102 min, 34 capacity
             • 4 students boarding at this stop
          📍 cococola: 2 students
             • 2 students boarding at this stop
-         📍 MADINAGUDA (Mythrinagar): 4 students
+         📍 SANATH NAGAR: 4 students
             • 4 students boarding at this stop
+         📍 Papi Reddy Nagar(Jagathgiri Gutta): 4 students
+            • VADLA SHRUTHI (25WH1A05A1)
+            • Matti Pranathi (25WH1A05P8)
+            • KOTHAPALLI SANDHYA (25WH1A6629)
+            • TADAKALA TEJASWINI REDDY (24WH1A05R9)
+
+Route_6: 34 students, 57 min, 34 capacity
+      Route: BVRITH → PUNJAGUTTA → KONDAPUR -RTO → GANGARAM → BEERAMGUDA
+             Lingampally (BHEL GATE) → elephant circle
+             Godavari cuts(Ayyappa society) → I.G.Statue
+             PRAGATHI NAGAR KAMAN → USHA MULLAPUDI ARCH → HYDERNAGAR
+      👥 Student Boarding Details:
+         📍 PUNJAGUTTA: 1 students
+            • 1 students boarding at this stop
+         📍 KONDAPUR -RTO: 3 students
+            • 3 students boarding at this stop
+         📍 GANGARAM: 5 students
+            • 5 students boarding at this stop
+         📍 BEERAMGUDA: 2 students
+            • 2 students boarding at this stop
+         📍 Lingampally (BHEL GATE): 3 students
+            • 3 students boarding at this stop
+         📍 elephant circle: 5 students
+            • 5 students boarding at this stop
+         📍 Godavari cuts(Ayyappa society): 2 students
+            • 2 students boarding at this stop
+         📍 I.G.Statue: 9 students
+            • 9 students boarding at this stop
+         📍 PRAGATHI NAGAR KAMAN: 2 students
+            • 2 students boarding at this stop
+         📍 USHA MULLAPUDI ARCH: 1 students
+            • Kondapuram Datta Phanikesha Taruni Chandra (25WH1A0495)
+            • MALIHA MUBEEN (24WH1A05P3)
+            • PRACHI CHAKRE (24WH1A04B9)
          📍 HYDERNAGAR: 1 students
             • 1 students boarding at this stop
 
@@ -224,11 +232,12 @@ Route_7: 41 students, 94 min, 46 capacity
          📍 JUBLI HILLS CHECK POST: 2 students
             • 2 students boarding at this stop
 
-Route_8: 44 students, 56 min, 45 capacity
+Route_8: 45 students, 59 min, 45 capacity
       Route: BVRITH → BACHUPALLY → BOWENPALLY → BOWENPALLY MARKET
              GSM Mall(Madinaguda) → RAMANTHAAPUR
              Y JUNCTION & KUKATPALLY METRO → Anutex → KPHB TEMPLE BUSSTOP
-             elephant circle → TIRUMALGIRI
+             RTC X ROAD → Lodha Apartment → MADINAGUDA (Mythrinagar)
+             TIRUMALGIRI
       👥 Student Boarding Details:
          📍 BACHUPALLY: 4 students
             • Chitipotu Poojitha (24WH1A05N9)
@@ -256,18 +265,19 @@ Route_8: 44 students, 56 min, 45 capacity
             • 2 students boarding at this stop
          📍 KPHB TEMPLE BUSSTOP: 7 students
             • 7 students boarding at this stop
-         📍 elephant circle: 5 students
-            • 5 students boarding at this stop
+         📍 RTC X ROAD: 1 students
+            • 1 students boarding at this stop
+         📍 Lodha Apartment: 1 students
+            • 1 students boarding at this stop
+         📍 MADINAGUDA (Mythrinagar): 4 students
+            • 4 students boarding at this stop
          📍 TIRUMALGIRI: 1 students
             • 1 students boarding at this stop
 
-Route_9: 29 students, 45 min, 29 capacity
-      Route: BVRITH → MIYAPUR ALLWYN COLONY ‘X’ ROAD → MADINAGUDA
-             KING KOTI X ROAD → JNTU → DAMMAIGUDA → MIYAPUR → KALIMANDIR
-             KOMPALLY → NARAYANAGUDA
+Route_9: 26 students, 35 min, 29 capacity
+      Route: BVRITH → MADINAGUDA → KING KOTI X ROAD → JNTU → DAMMAIGUDA
+             MIYAPUR → KALIMANDIR → KOMPALLY → NARAYANAGUDA
       👥 Student Boarding Details:
-         📍 MIYAPUR ALLWYN COLONY ‘X’ ROAD: 3 students
-            • 3 students boarding at this stop
          📍 MADINAGUDA: 3 students
             • 3 students boarding at this stop
          📍 KING KOTI X ROAD: 2 students
@@ -285,24 +295,14 @@ Route_9: 29 students, 45 min, 29 capacity
          📍 NARAYANAGUDA: 1 students
             • 1 students boarding at this stop
 
-Route_10: 32 students, 62 min, 32 capacity
-      Route: BVRITH → SR NAGAR → SHAPUR VEGETABLE MARKET → CHIREC
-             AS RAO NAGAR → MALAYSIAN TOWNSHIP → Musharambagh
-             VENKATAPURAM MAIN ROAD → APHB Colony Arch → NIZAMPET X ROAD
-             PATANCHERU
+Route_10: 31 students, 72 min, 32 capacity
+      Route: BVRITH → MIYAPUR ALLWYN COLONY ‘X’ ROAD → AS RAO NAGAR
+             MALAYSIAN TOWNSHIP → Musharambagh → VENKATAPURAM MAIN ROAD
+             APHB Colony Arch → NIZAMPET X ROAD → PATANCHERU
+             IDPL (NTR statue) → agra sweets gajularamaram
       👥 Student Boarding Details:
-         📍 SR NAGAR: 7 students
-            • Pentrala Bhuvana Kruthi (25WH1A05K9)
-            • Moola Himaja Reddy (25WH1A05AV)
-            • Moola Himani Reddy (2560205134)
-            • Korasikha Harshitha (25WH1A05J7)
-            • K Jeeshita (2560202109)
-            • ANAMARLAPUDI TEJASWI (25WH1A0456)
-            • Peddi Rajasree (25WH1A66A6)
-         📍 SHAPUR VEGETABLE MARKET: 1 students
-            • 1 students boarding at this stop
-         📍 CHIREC: 6 students
-            • 6 students boarding at this stop
+         📍 MIYAPUR ALLWYN COLONY ‘X’ ROAD: 3 students
+            • 3 students boarding at this stop
          📍 AS RAO NAGAR: 5 students
             • 5 students boarding at this stop
          📍 MALAYSIAN TOWNSHIP: 1 students
@@ -317,6 +317,10 @@ Route_10: 32 students, 62 min, 32 capacity
             • 1 students boarding at this stop
          📍 PATANCHERU: 2 students
             • 2 students boarding at this stop
+         📍 IDPL (NTR statue): 2 students
+            • 2 students boarding at this stop
+         📍 agra sweets gajularamaram: 8 students
+            • 8 students boarding at this stop
 
 Route_11: 50 students, 93 min, 51 capacity
       Route: BVRITH → KPHB 9 PHASE → EENADU COLONY → KUKATPALLY
@@ -421,20 +425,23 @@ Route_13: 40 students, 33 min, 41 capacity
          📍 MONTESSORI SCHOOL: 3 students
             • 3 students boarding at this stop
 
-Route_15: 36 students, 121 min, 39 capacity
-      Route: BVRITH → IDPL (NTR statue) → agra sweets gajularamaram
-             RTC X ROAD → Lodha Apartment → JP NAGAR → ANANDBAGH
-             R C PURAM → MOTI NAGAR → chef bakers(pragathi nagar) → HAL
-             SURARAM COLONY MAIN ROAD → Banjara hills (Road no:12)
+Route_15: 38 students, 102 min, 39 capacity
+      Route: BVRITH → SR NAGAR → SHAPUR VEGETABLE MARKET → CHIREC
+             JP NAGAR → ANANDBAGH → R C PURAM → MOTI NAGAR
+             chef bakers(pragathi nagar) → HAL → SURARAM COLONY MAIN ROAD
+             Banjara hills (Road no:12)
       👥 Student Boarding Details:
-         📍 IDPL (NTR statue): 2 students
-            • 2 students boarding at this stop
-         📍 agra sweets gajularamaram: 8 students
-            • 8 students boarding at this stop
-         📍 RTC X ROAD: 1 students
+         📍 SR NAGAR: 7 students
+            • 7 students boarding at this stop
+         📍 SHAPUR VEGETABLE MARKET: 1 students
             • 1 students boarding at this stop
-         📍 Lodha Apartment: 1 students
-            • 1 students boarding at this stop
+         📍 CHIREC: 6 students
+            • Sai Sahasra Cherlo (25WH1A05Q4)
+            • Boorla Sai Kritika (25WH1A05E0)
+            • NEERUKONDA SRI SANJANA (24WH1A05K5)
+            • SAI HASINI SUNKARA (24WH1A0576)
+            • MAMIDI SRIVAISHNAVI (23WH1A0526)
+            • Sagi Naga Venkata Sahasra (23WH1A1203)
          📍 JP NAGAR: 1 students
             • PEETLA LAHARI (24WH1A6644)
          📍 ANANDBAGH: 1 students

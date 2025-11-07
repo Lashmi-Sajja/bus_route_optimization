@@ -1,9 +1,0 @@
-### Requirements Statement
-
-The system must support **annual re-initialization and optimization** of bus routes while **reusing existing infrastructure and configurations**. Specifically, it should:
-
-1. **Setup for New Academic Year:** Initialize all required folders, configurations, and parameters for the new year **using the existing system setup**.
-2. **Add and Load Student Data:** Accept, validate, and format the latest student registration dataset to replace the previous year’s data.
-3. **Run Route Optimization:** Execute the existing **CVRP-based optimization algorithm** to generate the most efficient bus routes under defined capacity and time constraints.
-4. **View and Verify Results:** Instantly display the optimized routes for verification, reporting, and potential manual adjustments before finalization.
-5. i want you to refactor the current files that i should only be providing the data set for every year, which consists of student id, stop name ( MATCHES THE 159 STOPS WE HAVE IN THE DATABASE) 
