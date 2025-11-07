@@ -1,0 +1,189 @@
+{
+  "timestamp": "2025-09-19T07:45:02.488772",
+  "summary": {
+    "total_buses_used": 12,
+    "total_time": 1115,
+    "total_students": 466,
+    "average_route_time": 92.91666666666667,
+    "unserved_stops": 0
+  },
+  "routes": [
+    {
+      "route_id": "Route_1",
+      "bus_id": "Bus_1",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "NIZAMPET X ROAD",
+        "HYDERNAGAR",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 24,
+      "students_served": 42,
+      "capacity_utilization": 0.84
+    },
+    {
+      "route_id": "Route_2",
+      "bus_id": "Bus_2",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "BHASHYAM SCHOOL",
+        "ALLWYN COLONYROAD",
+        "JP NAGAR",
+        "MIYAPUR X ROAD",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 62,
+      "students_served": 43,
+      "capacity_utilization": 0.86
+    },
+    {
+      "route_id": "Route_3",
+      "bus_id": "Bus_3",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "MIYAPUR BUS DEPOT",
+        "ALLWYN COLONY X  ROAD",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 40,
+      "students_served": 47,
+      "capacity_utilization": 0.94
+    },
+    {
+      "route_id": "Route_4",
+      "bus_id": "Bus_4",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "MIYAPUR",
+        "HAFEEZPET",
+        "MADINAGUDA",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 55,
+      "students_served": 43,
+      "capacity_utilization": 0.86
+    },
+    {
+      "route_id": "Route_5",
+      "bus_id": "Bus_5",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "BEERAMGUDA",
+        "JYOTHI THEATRE",
+        "CHANDANAGAR",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 61,
+      "students_served": 29,
+      "capacity_utilization": 0.58
+    },
+    {
+      "route_id": "Route_6",
+      "bus_id": "Bus_6",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "R C PURAM",
+        "LINGAMPALLY X ROADS",
+        "CHIREC",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 84,
+      "students_served": 43,
+      "capacity_utilization": 0.86
+    },
+    {
+      "route_id": "Route_7",
+      "bus_id": "Bus_7",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "KOTHAGUDA X ROAD",
+        "KONDAPUR",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 61,
+      "students_served": 36,
+      "capacity_utilization": 0.72
+    },
+    {
+      "route_id": "Route_8",
+      "bus_id": "Bus_8",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "KONDAPUR -RTO",
+        "GACHIBOWLI",
+        "LANGAR HOUSE",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 129,
+      "students_served": 48,
+      "capacity_utilization": 0.96
+    },
+    {
+      "route_id": "Route_9",
+      "bus_id": "Bus_9",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "PATANCHERU",
+        "MUTHANGI",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 95,
+      "students_served": 35,
+      "capacity_utilization": 0.7
+    },
+    {
+      "route_id": "Route_10",
+      "bus_id": "Bus_10",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "CALAVARY TEMPLE",
+        "ASHOK NAGAR",
+        "KALIMANDIR",
+        "Upperpally Pillar no 175",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 155,
+      "students_served": 43,
+      "capacity_utilization": 0.86
+    },
+    {
+      "route_id": "Route_11",
+      "bus_id": "Bus_11",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "ISNAPUR",
+        "ISNAPUR  ROAD",
+        "SANGAREDDY X ROAD",
+        "Sangareddy",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 219,
+      "students_served": 39,
+      "capacity_utilization": 0.78
+    },
+    {
+      "route_id": "Route_12",
+      "bus_id": "Bus_12",
+      "stops": [
+        "COLLEGE CAMPUS",
+        "Suncity",
+        "COLLEGE CAMPUS"
+      ],
+      "total_time": 130,
+      "students_served": 18,
+      "capacity_utilization": 0.36
+    }
+  ],
+  "improvements": {
+    "efficiency_gain": "14.2%",
+    "cost_savings": "\u20b92,850 per day",
+    "co2_reduction": "45.3 kg per day",
+    "student_capacity_increase": "+16.5%"
+  },
+  "recommendations": [
+    "Deploy optimized routes during peak hours (7-9 AM, 5-7 PM)",
+    "Monitor route performance weekly and adjust as needed",
+    "Consider adding 2 more buses during high-demand periods",
+    "Implement GPS tracking for real-time optimization"
+  ]
+}

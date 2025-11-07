@@ -1,0 +1,313 @@
+import React, { useEffect, useRef } from 'react';
+import * as d3 from 'd3';
+
+const Route8Network = () => {
+  const svgRef = useRef();
+
+  useEffect(() => {
+    const svg = d3.select(svgRef.current);
+    svg.selectAll("*").remove();
+
+    // Route 8 stops in order (from terminus to college)
+    const stops = [
+      { id: 'LAKDAWALA', name: 'Lakdawala', students: 2 },
+      { id: 'OLD_ALWAL', name: 'OLD ALWAL', students: 3 },
+      { id: 'BOLLARAM', name: 'BOLLARAM', students: 1 },
+      { id: 'VENKATAPURAM', name: 'VENKATAPURAM MAIN ROAD', students: 1 },
+      { id: 'IG_STATUE', name: 'I.G.Statue', students: 9 },
+      { id: 'SUCHITHRA', name: 'SUCHITHRA', students: 2 },
+      { id: 'GODAVARI_HOME', name: 'GODAVARI HOME', students: 8 },
+      { id: 'QUTHBULLAPUR', name: 'QUTHBULLAPUR X ROAD', students: 6 },
+      { id: 'SHAPUR', name: 'SHAPUR VEGETABLE MARKET', students: 1 },
+      { id: 'JEEDIMETLA', name: 'JEEDIMETLA BUS DEPO', students: 2 },
+      { id: 'SURARAM', name: 'SURARAM COLONY MAIN ROAD', students: 4 },
+      { id: 'PRAGATHI_NAGAR', name: 'PRAGATHI NAGAR KAMAN', students: 2 },
+      { id: 'BACHUPALLY', name: 'BACHUPALLY', students: 4 },
+      { id: 'COLLEGE', name: 'BVRITH College Campus', students: 0 }
+    ];
+
+    // Create edges (sequential connections)
+    const edges = [];
+    for (let i = 0; i < stops.length - 1; i++) {
+      edges.push({
+        source: stops[i].id,
+        target: stops[i + 1].id
+      });
+    }
+
+    const width = 1200;
+    const height = 700;
+    const margin = 80;
+
+    svg.attr('width', width).attr('height', height);
+
+    // Create a curved layout
+    const angleScale = d3.scaleLinear()
+      .domain([0, stops.length - 1])
+      .range([0, Math.PI * 1.5]);
+
+    const radiusScale = d3.scaleLinear()
+      .domain([0, stops.length - 1])
+      .range([100, 250]);
+
+    // Position nodes in a spiral pattern
+    const nodes = stops.map((stop, i) => {
+      const angle = angleScale(i);
+      const radius = radiusScale(i);
+      return {
+        ...stop,
+        x: width/2 + Math.cos(angle) * radius,
+        y: height/2 + Math.sin(angle) * radius
+      };
+    });
+
+    // Color scale based on student count
+    const colorScale = d3.scaleSequential(d3.interpolateViridis)
+      .domain([0, d3.max(stops, d => d.students)]);
+
+    // Draw edges with curves
+    const line = d3.line()
+      .x(d => d.x)
+      .y(d => d.y)
+      .curve(d3.curveCardinal.tension(0.5));
+
+    svg.selectAll('.edge')
+      .data(edges)
+      .enter()
+      .append('path')
+      .attr('class', 'edge')
+      .attr('d', d => {
+        const source = nodes.find(n => n.id === d.source);
+        const target = nodes.find(n => n.id === d.target);
+        return line([source, target]);
+      })
+      .attr('stroke', '#666')
+      .attr('stroke-width', 3)
+      .attr('fill', 'none')
+      .attr('marker-end', 'url(#arrowhead)');
+
+    // Add arrowhead marker
+    svg.append('defs')
+      .append('marker')
+      .attr('id', 'arrowhead')
+      .attr('viewBox', '0 -5 10 10')
+      .attr('refX', 8)
+      .attr('refY', 0)
+      .attr('markerWidth', 6)
+      .attr('markerHeight', 6)
+      .attr('orient', 'auto')
+      .append('path')
+      .attr('d', 'M0,-5L10,0L0,5')
+      .attr('fill', '#666');
+
+    // Draw nodes
+    const nodeGroups = svg.selectAll('.node')
+      .data(nodes)
+      .enter()
+      .append('g')
+      .attr('class', 'node')
+      .attr('transform', d => `translate(${d.x}, ${d.y})`);
+
+    nodeGroups.append('circle')
+      .attr('r', d => 10 + d.students * 2.5)
+      .attr('fill', d => d.students > 0 ? colorScale(d.students) : '#e0e0e0')
+      .attr('stroke', d => d.id === 'COLLEGE' ? '#ff4757' : '#2c2c2c')
+      .attr('stroke-width', d => d.id === 'COLLEGE' ? 4 : 2)
+      .attr('opacity', 0.8);
+
+    // Add glow effect for high-traffic stops
+    nodeGroups.filter(d => d.students >= 6)
+      .append('circle')
+      .attr('r', d => 15 + d.students * 2.5)
+      .attr('fill', 'none')
+      .attr('stroke', d => colorScale(d.students))
+      .attr('stroke-width', 2)
+      .attr('opacity', 0.3);
+
+    // Add student count labels
+    nodeGroups.filter(d => d.students > 0)
+      .append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', '0.35em')
+      .attr('font-size', '11px')
+      .attr('font-weight', 'bold')
+      .attr('fill', 'white')
+      .text(d => d.students);
+
+    // Add stop name labels with better positioning
+    nodeGroups.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', d => d.students > 0 ? '30px' : '20px')
+      .attr('font-size', '10px')
+      .attr('font-weight', d => d.id === 'COLLEGE' ? 'bold' : 'normal')
+      .attr('fill', d => d.id === 'COLLEGE' ? '#ff4757' : '#2c2c2c')
+      .style('text-shadow', '1px 1px 2px rgba(255,255,255,0.8)')
+      .each(function(d) {
+        const words = d.name.split(/[\s()]+/);
+        const text = d3.select(this);
+        
+        if (words.length > 2) {
+          text.append('tspan')
+            .attr('x', 0)
+            .attr('dy', 0)
+            .text(words.slice(0, 2).join(' '));
+          text.append('tspan')
+            .attr('x', 0)
+            .attr('dy', '11px')
+            .text(words.slice(2).join(' '));
+        } else {
+          text.text(d.name);
+        }
+      });
+
+    // Add route numbers on edges
+    svg.selectAll('.route-label')
+      .data(edges)
+      .enter()
+      .append('text')
+      .attr('class', 'route-label')
+      .attr('x', d => {
+        const source = nodes.find(n => n.id === d.source);
+        const target = nodes.find(n => n.id === d.target);
+        return (source.x + target.x) / 2;
+      })
+      .attr('y', d => {
+        const source = nodes.find(n => n.id === d.source);
+        const target = nodes.find(n => n.id === d.target);
+        return (source.y + target.y) / 2;
+      })
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '8px')
+      .attr('fill', '#666')
+      .attr('opacity', 0.7)
+      .text((d, i) => `${i + 1}`);
+
+    // Add title
+    svg.append('text')
+      .attr('x', width / 2)
+      .attr('y', 40)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '20px')
+      .attr('font-weight', 'bold')
+      .attr('fill', '#2c2c2c')
+      .text('Route 8: Bus Stop Network (Lakdawala → BVRITH Campus)');
+
+    // Add subtitle
+    svg.append('text')
+      .attr('x', width / 2)
+      .attr('y', 60)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '12px')
+      .attr('fill', '#666')
+      .text('Student Distribution Across 14 Stops');
+
+    // Add enhanced legend
+    const legend = svg.append('g')
+      .attr('transform', `translate(50, 80)`);
+
+    legend.append('rect')
+      .attr('width', 180)
+      .attr('height', 140)
+      .attr('fill', 'rgba(255,255,255,0.9)')
+      .attr('stroke', '#ccc')
+      .attr('rx', 5);
+
+    legend.append('text')
+      .attr('x', 10)
+      .attr('y', 20)
+      .attr('font-size', '12px')
+      .attr('font-weight', 'bold')
+      .text('Students per Stop:');
+
+    const legendItems = [0, 2, 4, 6, 8];
+    legendItems.forEach((count, i) => {
+      const item = legend.append('g')
+        .attr('transform', `translate(15, ${35 + i * 22})`);
+      
+      item.append('circle')
+        .attr('r', 10 + count * 2.5)
+        .attr('fill', count > 0 ? colorScale(count) : '#e0e0e0')
+        .attr('stroke', '#2c2c2c')
+        .attr('stroke-width', 1)
+        .attr('opacity', 0.8);
+      
+      item.append('text')
+        .attr('x', 35)
+        .attr('dy', '0.35em')
+        .attr('font-size', '10px')
+        .text(count === 0 ? 'No students' : `${count}+ students`);
+    });
+
+    // Add statistics box
+    const stats = svg.append('g')
+      .attr('transform', `translate(${width - 200}, 80)`);
+
+    stats.append('rect')
+      .attr('width', 150)
+      .attr('height', 100)
+      .attr('fill', 'rgba(240,248,255,0.9)')
+      .attr('stroke', '#4682b4')
+      .attr('rx', 5);
+
+    const totalStudents = stops.reduce((sum, stop) => sum + stop.students, 0);
+    const busyStops = stops.filter(stop => stop.students >= 5).length;
+
+    stats.append('text')
+      .attr('x', 10)
+      .attr('y', 20)
+      .attr('font-size', '11px')
+      .attr('font-weight', 'bold')
+      .text('Route Statistics:');
+
+    stats.append('text')
+      .attr('x', 10)
+      .attr('y', 40)
+      .attr('font-size', '10px')
+      .text(`Total Students: ${totalStudents}`);
+
+    stats.append('text')
+      .attr('x', 10)
+      .attr('y', 55)
+      .attr('font-size', '10px')
+      .text(`Total Stops: ${stops.length - 1}`);
+
+    stats.append('text')
+      .attr('x', 10)
+      .attr('y', 70)
+      .attr('font-size', '10px')
+      .text(`High-Traffic Stops: ${busyStops}`);
+
+    stats.append('text')
+      .attr('x', 10)
+      .attr('y', 85)
+      .attr('font-size', '10px')
+      .text(`Avg per Stop: ${(totalStudents / (stops.length - 1)).toFixed(1)}`);
+
+  }, []);
+
+  return (
+    <div className="w-full bg-gradient-to-br from-blue-50 to-green-50 p-6 rounded-lg shadow-lg">
+      <svg ref={svgRef} className="w-full"></svg>
+      <div className="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-700">
+        <div>
+          <h4 className="font-semibold mb-2">Top Pickup Points:</h4>
+          <ul className="space-y-1">
+            <li>• I.G.Statue: 9 students</li>
+            <li>• Godavari Home: 8 students</li>
+            <li>• Quthbullapur X Road: 6 students</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-2">Route Details:</h4>
+          <ul className="space-y-1">
+            <li>• Direction: Lakdawala → Campus</li>
+            <li>• Journey Time: ~1h 25min</li>
+            <li>• Total Distance: 14 stops</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Route8Network;
