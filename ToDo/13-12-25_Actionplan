@@ -1,0 +1,4 @@
+1.  **Fix the core optimization logic** by using actual travel time data.
+2.  **Improve student-to-stop matching** for better accuracy.
+3.  **Centralize all configuration parameters** into a single config file.
+4.  **Refactor and clean the codebase** to improve maintainability and readability.
