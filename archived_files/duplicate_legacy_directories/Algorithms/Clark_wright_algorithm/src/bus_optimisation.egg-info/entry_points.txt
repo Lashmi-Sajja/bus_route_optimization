@@ -1,0 +1,2 @@
+[console_scripts]
+bus_optimisation = bus_optimisation.main:app

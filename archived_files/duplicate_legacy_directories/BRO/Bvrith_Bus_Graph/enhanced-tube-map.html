@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BVRIT Enhanced Bus Network Map</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body { margin: 0; padding: 20px; font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        #map { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .route-line { fill: none; stroke-width: 6; stroke-linecap: round; }
+        .station { fill: white; stroke-width: 3; }
+        .station-label { font-size: 11px; font-weight: 500; }
+        .legend { background: rgba(255,255,255,0.95); border-radius: 6px; padding: 15px; }
+        .route-3 { stroke: #e74c3c; }
+        .route-4 { stroke: #3498db; }
+        .route-5 { stroke: #2ecc71; }
+        .route-6 { stroke: #f39c12; }
+        .route-7 { stroke: #9b59b6; }
+        .route-8 { stroke: #34495e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚌 BVRIT Bus Network Map</h1>
+        <svg id="map" width="1200" height="800"></svg>
+    </div>
+
+    <script>
+        // Load and process data
+        const routes = {
+            "route_3": {
+                "stops": ["COLLEGE CAMPUS", "BACHUPALLY", "BAHADOORPALLY", "FOREST ACADEMY", "KOMPALLY", "NCL NORTH", "JEEDIMETLA", "SUCHITHRA", "BAPUJI NAGAR PETROL PUMP", "BOWENPALLY MARKET", "BOWENPALLY", "TIRUMALGIRI", "NEREDMET OLD POLICE STN", "SAINIKPURI", "AS RAO NAGAR", "RADHIKA", "DAMMAIGUDA", "KUSHAY GUDA BUS DEPOT", "NAGARAM", "KUSHAY GUDA CHARLLA PALLI X ROAD"]
+            },
+            "route_4": {
+                "stops": ["COLLEGE CAMPUS", "NIZAMPET X ROAD", "JNTU", "RYTHU BAZAR", "Forum Mall", "Gokul Plots", "VASANTH NAGAR", "KPHB 9 PHASE", "KPHB 6TH PHASE", "KPHB 8th Phase (ANKUR HOSPITAL)", "HYDERNAGAR", "MALAYSIAN TOWNSHIP", "USAV RESTAURENT", "KAVURI HILLS", "KRISHNA NAGAR", "YSR STATUE (AYYAPPA SOCIETY)", "MADHAPUR", "HITECHCITY", "BIODIVERSITY", "Tolichowki", "Attapur pillar 67", "DARGA (Sunshine hospitals)", "Attapur Pillar 143", "DARGA", "Attapur pillar 117", "NARSINGI", "LANGAR HOUSE"]
+            }
+        };
+
+        const coordinates = {
+            "COLLEGE CAMPUS": {lat: 17.5189, lng: 78.3964},
+            "BACHUPALLY": {lat: 17.5543, lng: 78.3635},
+            "BAHADOORPALLY": {lat: 17.5400, lng: 78.3700},
+            "FOREST ACADEMY": {lat: 17.5300, lng: 78.3800},
+            "KOMPALLY": {lat: 17.5200, lng: 78.4000},
+            "NCL NORTH": {lat: 17.5100, lng: 78.4200},
+            "JEEDIMETLA": {lat: 17.5000, lng: 78.4400},
+            "SUCHITHRA": {lat: 17.4900, lng: 78.4600},
+            "BAPUJI NAGAR PETROL PUMP": {lat: 17.4800, lng: 78.4800},
+            "BOWENPALLY MARKET": {lat: 17.4700, lng: 78.5000},
+            "BOWENPALLY": {lat: 17.4650, lng: 78.5100},
+            "TIRUMALGIRI": {lat: 17.4600, lng: 78.5200},
+            "NEREDMET OLD POLICE STN": {lat: 17.4550, lng: 78.5300},
+            "SAINIKPURI": {lat: 17.4500, lng: 78.5400},
+            "AS RAO NAGAR": {lat: 17.4792, lng: 78.5596},
+            "RADHIKA": {lat: 17.4400, lng: 78.5600},
+            "DAMMAIGUDA": {lat: 17.4300, lng: 78.5700},
+            "KUSHAY GUDA BUS DEPOT": {lat: 17.4200, lng: 78.5800},
+            "NAGARAM": {lat: 17.4100, lng: 78.5900},
+            "KUSHAY GUDA CHARLLA PALLI X ROAD": {lat: 17.4000, lng: 78.6000},
+            "NIZAMPET X ROAD": {lat: 17.5100, lng: 78.3800},
+            "JNTU": {lat: 17.4900, lng: 78.3900},
+            "RYTHU BAZAR": {lat: 17.4800, lng: 78.4000},
+            "Forum Mall": {lat: 17.4700, lng: 78.4100},
+            "Gokul Plots": {lat: 17.4600, lng: 78.4200},
+            "VASANTH NAGAR": {lat: 17.4500, lng: 78.4300},
+            "KPHB 9 PHASE": {lat: 17.4400, lng: 78.4400},
+            "KPHB 6TH PHASE": {lat: 17.4300, lng: 78.4500},
+            "KPHB 8th Phase (ANKUR HOSPITAL)": {lat: 17.4200, lng: 78.4600},
+            "HYDERNAGAR": {lat: 17.4100, lng: 78.4700},
+            "MALAYSIAN TOWNSHIP": {lat: 17.4000, lng: 78.4800},
+            "USAV RESTAURENT": {lat: 17.3900, lng: 78.4900},
+            "KAVURI HILLS": {lat: 17.3800, lng: 78.5000},
+            "KRISHNA NAGAR": {lat: 17.3700, lng: 78.5100},
+            "YSR STATUE (AYYAPPA SOCIETY)": {lat: 17.3600, lng: 78.5200},
+            "MADHAPUR": {lat: 17.3500, lng: 78.5300},
+            "HITECHCITY": {lat: 17.3400, lng: 78.5400},
+            "BIODIVERSITY": {lat: 17.3300, lng: 78.5500},
+            "Tolichowki": {lat: 17.3200, lng: 78.5600},
+            "Attapur pillar 67": {lat: 17.3100, lng: 78.5700},
+            "DARGA (Sunshine hospitals)": {lat: 17.3000, lng: 78.5800},
+            "Attapur Pillar 143": {lat: 17.2900, lng: 78.5900},
+            "DARGA": {lat: 17.2800, lng: 78.6000},
+            "Attapur pillar 117": {lat: 17.2700, lng: 78.6100},
+            "NARSINGI": {lat: 17.2600, lng: 78.6200},
+            "LANGAR HOUSE": {lat: 17.2500, lng: 78.6300}
+        };
+
+        const svg = d3.select("#map");
+        const width = 1200;
+        const height = 800;
+        const padding = 60;
+
+        // Calculate bounds
+        const lats = Object.values(coordinates).map(d => d.lat);
+        const lngs = Object.values(coordinates).map(d => d.lng);
+        const minLat = d3.min(lats), maxLat = d3.max(lats);
+        const minLng = d3.min(lngs), maxLng = d3.max(lngs);
+
+        // Scale functions
+        const xScale = d3.scaleLinear()
+            .domain([minLng, maxLng])
+            .range([padding, width - padding]);
+        
+        const yScale = d3.scaleLinear()
+            .domain([minLat, maxLat])
+            .range([height - padding, padding]);
+
+        // Route colors
+        const routeColors = {
+            'route_3': '#e74c3c',
+            'route_4': '#3498db',
+            'route_5': '#2ecc71',
+            'route_6': '#f39c12',
+            'route_7': '#9b59b6',
+            'route_8': '#34495e'
+        };
+
+        // Draw routes
+        Object.entries(routes).forEach(([routeId, routeData]) => {
+            const line = d3.line()
+                .x(d => xScale(coordinates[d].lng))
+                .y(d => yScale(coordinates[d].lat))
+                .curve(d3.curveCardinal.tension(0.3));
+
+            const validStops = routeData.stops.filter(stop => coordinates[stop]);
+            
+            svg.append("path")
+                .datum(validStops)
+                .attr("class", `route-line ${routeId}`)
+                .attr("d", line)
+                .style("stroke", routeColors[routeId]);
+        });
+
+        // Collect all unique stations
+        const allStations = new Set();
+        Object.values(routes).forEach(route => {
+            route.stops.forEach(stop => {
+                if (coordinates[stop]) allStations.add(stop);
+            });
+        });
+
+        // Draw stations
+        svg.selectAll(".station")
+            .data(Array.from(allStations))
+            .enter()
+            .append("circle")
+            .attr("class", "station")
+            .attr("cx", d => xScale(coordinates[d].lng))
+            .attr("cy", d => yScale(coordinates[d].lat))
+            .attr("r", 8)
+            .style("stroke", "#2c3e50");
+
+        // Add station labels
+        svg.selectAll(".station-label")
+            .data(Array.from(allStations))
+            .enter()
+            .append("text")
+            .attr("class", "station-label")
+            .attr("x", d => xScale(coordinates[d].lng) + 12)
+            .attr("y", d => yScale(coordinates[d].lat) + 4)
+            .text(d => d)
+            .style("fill", "#2c3e50");
+
+        // Add legend
+        const legend = svg.append("g")
+            .attr("class", "legend")
+            .attr("transform", "translate(20, 20)");
+
+        legend.append("rect")
+            .attr("width", 180)
+            .attr("height", 120)
+            .style("fill", "rgba(255,255,255,0.95)")
+            .style("stroke", "#bdc3c7")
+            .style("rx", 6);
+
+        legend.append("text")
+            .attr("x", 15)
+            .attr("y", 25)
+            .text("Bus Routes")
+            .style("font-size", "16px")
+            .style("font-weight", "bold")
+            .style("fill", "#2c3e50");
+
+        Object.entries(routeColors).forEach(([routeId, color], i) => {
+            const y = 45 + i * 20;
+            
+            legend.append("line")
+                .attr("x1", 15)
+                .attr("y1", y)
+                .attr("x2", 40)
+                .attr("y2", y)
+                .style("stroke", color)
+                .style("stroke-width", 4);
+            
+            legend.append("text")
+                .attr("x", 50)
+                .attr("y", y + 4)
+                .text(routeId.replace('_', ' ').toUpperCase())
+                .style("font-size", "12px")
+                .style("fill", "#2c3e50");
+        });
+    </script>
+</body>
+</html>

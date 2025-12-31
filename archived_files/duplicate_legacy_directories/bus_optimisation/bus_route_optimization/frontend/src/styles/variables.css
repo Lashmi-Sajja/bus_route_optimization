@@ -1,0 +1,19 @@
+
+:root {
+  --primary-blue: #2563EB;
+  --success-green: #10B981;
+  --warning-orange: #F59E0B;
+  --error-red: #EF4444;
+  --neutral-gray: #6B7280;
+
+  --light-background: #F8FAFC;
+  --card-background: #FFFFFF;
+  --subtle-accent: #F1F5F9;
+  --dark-mode: #1E293B;
+
+  --route-a: #3B82F6;
+  --route-b: #10B981;
+  --route-c: #F59E0B;
+  --route-d: #8B5CF6;
+  --route-e: #EC4899;
+}

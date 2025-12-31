@@ -1,0 +1,10 @@
+Himayat Nagar: 5
+Punjagutta: 6
+Ameerpet: 4
+SR Nagar: 2
+Erragadda: 3
+Bharat Nagar: 1
+Moosapet: 3
+Kphb: 2
+jntu: 2
+Nizampet: 2

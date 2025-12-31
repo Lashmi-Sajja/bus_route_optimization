@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BVRIT Complete Bus Network Map</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 20px; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50; 
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        #map { 
+            background: #f8f9fa; 
+            border-radius: 8px; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+        }
+        .route-line { 
+            fill: none; 
+            stroke-width: 5; 
+            stroke-linecap: round;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        .route-line:hover {
+            stroke-width: 8;
+            opacity: 1;
+        }
+        .station { 
+            fill: white; 
+            stroke-width: 3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .station:hover {
+            r: 12;
+            stroke-width: 4;
+        }
+        .station-label { 
+            font-size: 10px; 
+            font-weight: 500;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        .legend { 
+            background: rgba(255,255,255,0.95); 
+            border-radius: 8px; 
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .route-info {
+            position: absolute;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚌 BVRIT Complete Bus Network Map</h1>
+        <svg id="map" width="1200" height="800"></svg>
+        <div class="route-info" id="tooltip"></div>
+    </div>
+
+    <script>
+        const routes = {
+  "route_3": {
+    "stops": [
+      "COLLEGE CAMPUS",
+      "BACHUPALLY",
+      "BAHADOORPALLY",
+      "FOREST ACADEMY",
+      "KOMPALLY",
+      "NCL NORTH",
+      "JEEDIMETLA",
+      "SUCHITHRA",
+      "BAPUJI NAGAR PETROL PUMP",
+      "BOWENPALLY MARKET",
+      "BOWENPALLY",
+      "TIRUMALGIRI",
+      "NEREDMET OLD POLICE STN",
+      "SAINIKPURI",
+      "AS RAO NAGAR",
+      "RADHIKA",
+      "DAMMAIGUDA",
+      "KUSHAY GUDA BUS DEPOT",
+      "NAGARAM",
+      "KUSHAY GUDA CHARLLA PALLI X ROAD"
+    ]
+  },
+  "route_4": {
+    "stops": [
+      "COLLEGE CAMPUS",
+      "NIZAMPET X ROAD",
+      "JNTU",
+      "RYTHU BAZAR",
+      "Forum Mall",
+      "Gokul Plots",
+      "VASANTH NAGAR",
+      "KPHB 9 PHASE",
+      "KPHB 6TH PHASE",
+      "KPHB 8th Phase (ANKUR HOSPITAL)",
+      "HYDERNAGAR",
+      "MALAYSIAN TOWNSHIP",
+      "USAV RESTAURENT",
+      "KAVURI HILLS",
+      "KRISHNA NAGAR",
+      "YSR STATUE (AYYAPPA SOCIETY)",
+      "MADHAPUR",
+      "HITECHCITY",
+      "BIODIVERSITY",
+      "Tolichowki",
+      "Attapur pillar 67",
+      "DARGA (Sunshine hospitals)",
+      "Attapur Pillar 143",
+      "DARGA",
+      "Attapur pillar 117",
+      "NARSINGI",
+      "LANGAR HOUSE"
+    ]
+  },
+  "route_7": {
+    "stops": [
+      "COLLEGE CAMPUS",
+      "V V NAGAR",
+      "BHASHYAM SCHOOL",
+      "ALLWYN COLONY X ROAD",
+      "Allwyn colony Phase 1(JAGATHGIRI GUTTA)",
+      "PJR Statue(Jagathgiri Gutta)",
+      "Papi Reddy Nagar(Jagathgiri Gutta)",
+      "Sanjaypuri Colony,JAGADGIRIGUTTA",
+      "Girinagar(IDPL)",
+      "GANDHI NAGAR(IDPL)",
+      "APHB Colony Arch,IDPL Cross Roads",
+      "HAL",
+      "IDPL (NTR statue)",
+      "BOWENPALLY",
+      "TADBUND",
+      "PARADISE",
+      "PATNY",
+      "Sangeeth( Iskon temple)",
+      "METTUGUDA",
+      "Tarnaka",
+      "Lalapet",
+      "MOULALI",
+      "KUSHAY GUDA BUS DEPOT"
+    ]
+  },
+  "route_8": {
+    "stops": [
+      "COLLEGE CAMPUS",
+      "JNTU",
+      "KUKATPALLY",
+      "BHARATH NAGAR",
+      "ERRAGADDA",
+      "SANATH NAGAR – CHALLA APARTMENTS",
+      "SANATH NAGAR",
+      "BALKAMPET",
+      "Greenland hotel",
+      "KHAIRATHABAD X ROAD",
+      "KING KOTI X ROAD",
+      "NALGONDA X ROAD",
+      "Musharambagh",
+      "KOTHAPET X ROAD",
+      "DILSUKHNAGAR",
+      "Astalaxmi arch",
+      "LB NAGAR X ROAD",
+      "L.B.Nagar",
+      "SAGAR X ROAD"
+    ]
+  }
+};
+        const coordinates = {
+  "3 Monkeys circle (pragathi nagar)": {
+    "lat": 17.5189,
+    "lng": 78.3964
+  },
+  "AMEERPET": {
+    "lat": 17.4375,
+    "lng": 78.4483
+  },
+  "ANANDBAGH": {
+    "lat": 17.4491,
+    "lng": 78.5463
+  },
+  "AS RAO NAGAR": {
+    "lat": 17.4792,
+    "lng": 78.5596
+  },
+  "ASHOK NAGAR": {
+    "lat": 17.406,
+    "lng": 78.4863
+  },
+  "Allwyn colony Phase 1(JAGATHGIRI GUTTA)": {
+    "lat": 17.5103,
+    "lng": 78.4132
+  },
+  "Anutex": {
+    "lat": 17.423,
+    "lng": 78.5154
+  },
+  "BACHUPALLY": {
+    "lat": 17.5543,
+    "lng": 78.3635
+  },
+  "BAHADOORPALLY": {
+    "lat": 17.5917,
+    "lng": 78.4247
+  },
+  "BALANAGAR(FEROZGUDA)": {
+    "lat": 17.4715,
+    "lng": 78.449
+  },
+  "BALKAMPET": {
+    "lat": 17.4464,
+    "lng": 78.4447
+  },
+  "BEERAMGUDA": {
+    "lat": 17.5208,
+    "lng": 78.316
+  },
+  "BEERAMMAGUDA-bus 15": {
+    "lat": 17.5246,
+    "lng": 78.3191
+  },
+  "BHASHYAM SCHOOL": {
+    "lat": 17.5059,
+    "lng": 78.3952
+  },
+  "BHEL (LIG)": {
+    "lat": 17.4975,
+    "lng": 78.3076
+  },
+  "BHEL MIG": {
+    "lat": 17.4988,
+    "lng": 78.3064
+  },
+  "BHEL Metro enclave(Beeramguda)": {
+    "lat": 17.5229,
+    "lng": 78.3172
+  },
+  "BOLLARAM MAIN ROAD": {
+    "lat": 17.5552,
+    "lng": 78.4079
+  },
+  "BORABANDA": {
+    "lat": 17.4582,
+    "lng": 78.4201
+  },
+  "BOWENPALLY": {
+    "lat": 17.4737,
+    "lng": 78.4781
+  },
+  "BOWENPALLY MARKET": {
+    "lat": 17.4756,
+    "lng": 78.4822
+  },
+  "Banjara hills (Road no:12)": {
+    "lat": 17.414,
+    "lng": 78.4344
+  },
+  "Bharat petrolbunk(pragathi Ngr)": {
+    "lat": 17.5207,
+    "lng": 78.3948
+  },
+  "CALAVARY TEMPLE": {
+    "lat": 17.4439,
+    "lng": 78.487
+  },
+  "CHANDANAGAR": {
+    "lat": 17.4932,
+    "lng": 78.3266
+  },
+  "CHINTAL": {
+    "lat": 17.4909,
+    "lng": 78.4488
+  },
+  "CHIREC": {
+    "lat": 17.4634,
+    "lng": 78.3591
+  },
+  "College Campus": {
+    "lat": 17.545,
+    "lng": 78.57
+  },
+  "DAMMAIGUDA": {
+    "lat": 17.5283,
+    "lng": 78.61
+  },
+  "DARGA": {
+    "lat": 17.4202,
+    "lng": 78.3847
+  },
+  "DILSUKHNAGAR": {
+    "lat": 17.3685,
+    "lng": 78.5247
+  },
+  "Dmart": {
+    "lat": 17.4937,
+    "lng": 78.3271
+  },
+  "EENADU COLONY": {
+    "lat": 17.5286,
+    "lng": 78.4025
+  },
+  "ERRAGADDA": {
+    "lat": 17.4477,
+    "lng": 78.4367
+  },
+  "ESI": {
+    "lat": 17.4434,
+    "lng": 78.4369
+  },
+  "Forum Mall": {
+    "lat": 17.4468,
+    "lng": 78.3774
+  },
+  "GACHIBOWLI": {
+    "lat": 17.4401,
+    "lng": 78.3489
+  },
+  "GAJULARAMARAM": {
+    "lat": 17.5228,
+    "lng": 78.4345
+  },
+  "GANDHI NAGAR(IDPL)": {
+    "lat": 17.4846,
+    "lng": 78.4523
+  },
+  "GANESH NAGAR (CHINTAL)": {
+    "lat": 17.4965,
+    "lng": 78.452
+  },
+  "GANGARAM": {
+    "lat": 17.496,
+    "lng": 78.332
+  },
+  "GODAVARI HOME": {
+    "lat": 17.4935,
+    "lng": 78.3262
+  },
+  "GSM Mall(Madinaguda)": {
+    "lat": 17.4939,
+    "lng": 78.3335
+  },
+  "Girinagar(IDPL)": {
+    "lat": 17.4856,
+    "lng": 78.4539
+  },
+  "Godavari cuts(Ayyappa society)": {
+    "lat": 17.4483,
+    "lng": 78.381
+  },
+  "Gokul Plots": {
+    "lat": 17.4924,
+    "lng": 78.3909
+  },
+  "Greenland hotel": {
+    "lat": 17.493,
+    "lng": 78.3986
+  },
+  "HAFEEZPET": {
+    "lat": 17.4936,
+    "lng": 78.3568
+  },
+  "HAL": {
+    "lat": 17.4496,
+    "lng": 78.3811
+  },
+  "HMT Hills": {
+    "lat": 17.5016,
+    "lng": 78.3907
+  },
+  "HUDA PARK": {
+    "lat": 17.5034,
+    "lng": 78.401
+  },
+  "HYDERNAGAR": {
+    "lat": 17.5119,
+    "lng": 78.3944
+  },
+  "I.G.Statue": {
+    "lat": 17.4007,
+    "lng": 78.4866
+  },
+  "IDPL (NTR statue)": {
+    "lat": 17.4873,
+    "lng": 78.4527
+  },
+  "ISNAPUR ‘X’ ROAD": {
+    "lat": 17.5611,
+    "lng": 78.2648
+  },
+  "JEEDIMETLA BUS DEPO": {
+    "lat": 17.5176,
+    "lng": 78.4602
+  },
+  "JNTU": {
+    "lat": 17.4933,
+    "lng": 78.3915
+  },
+  "JP NAGAR": {
+    "lat": 17.5,
+    "lng": 78.42
+  },
+  "JUBLI HILLS CHECK POST": {
+    "lat": 17.4235,
+    "lng": 78.4205
+  },
+  "KALIMANDIR": {
+    "lat": 17.3902,
+    "lng": 78.4721
+  },
+  "KALYAN NAGAR": {
+    "lat": 17.4469,
+    "lng": 78.4967
+  },
+  "KHAIRATHABAD X ROAD": {
+    "lat": 17.4124,
+    "lng": 78.46
+  },
+  "KING KOTI X ROAD": {
+    "lat": 17.4004,
+    "lng": 78.4878
+  },
+  "KOMPALLY": {
+    "lat": 17.5377,
+    "lng": 78.4912
+  },
+  "KONDAPUR": {
+    "lat": 17.4584,
+    "lng": 78.3729
+  },
+  "KONDAPUR -RTO": {
+    "lat": 17.4573,
+    "lng": 78.3672
+  },
+  "KOTHAGUDA X ROAD": {
+    "lat": 17.4695,
+    "lng": 78.373
+  },
+  "KPHB 6TH PHASE( Telugu Aromas)": {
+    "lat": 17.4944,
+    "lng": 78.3998
+  },
+  "KPHB 8th Phase (ANKUR HOSPITAL)": {
+    "lat": 17.5022,
+    "lng": 78.3964
+  },
+  "KPHB 9 PHASE": {
+    "lat": 17.5047,
+    "lng": 78.3936
+  },
+  "KPHB TEMPLE BUSSTOP": {
+    "lat": 17.4948,
+    "lng": 78.4025
+  },
+  "KRISHNA NAGAR": {
+    "lat": 17.4137,
+    "lng": 78.435
+  },
+  "KS Bakers": {
+    "lat": 17.4926,
+    "lng": 78.392
+  },
+  "KUKATPALLY": {
+    "lat": 17.4922,
+    "lng": 78.3996
+  },
+  "KUSHAY GUDA BUS DEPOT": {
+    "lat": 17.4849,
+    "lng": 78.5618
+  },
+  "KUSHAY GUDA – CHARLLA PALLI ‘X’ ROAD": {
+    "lat": 17.494,
+    "lng": 78.5733
+  },
+  "L.B.Nagar": {
+    "lat": 17.355,
+    "lng": 78.5521
+  },
+  "LEVEN PHARMACY(pragathi ngr)": {
+    "lat": 17.5169,
+    "lng": 78.3985
+  },
+  "LINGAMPALLY(vijetha)": {
+    "lat": 17.4984,
+    "lng": 78.3193
+  },
+  "Lakdawala": {
+    "lat": 17.5002,
+    "lng": 78.307
+  },
+  "Lingampally (BHEL GATE)": {
+    "lat": 17.4947,
+    "lng": 78.321
+  },
+  "Lodha Apartment": {
+    "lat": 17.4549,
+    "lng": 78.3792
+  },
+  "MADINAGUDA": {
+    "lat": 17.4931,
+    "lng": 78.3332
+  },
+  "MADINAGUDA (MYHOME)": {
+    "lat": 17.4955,
+    "lng": 78.3337
+  },
+  "MADINAGUDA (Mythrinagar)": {
+    "lat": 17.4922,
+    "lng": 78.3355
+  },
+  "MADINAGUDA(Deepthisrinagar)": {
+    "lat": 17.4907,
+    "lng": 78.3358
+  },
+  "MALAYSIAN TOWNSHIP": {
+    "lat": 17.4973,
+    "lng": 78.3577
+  },
+  "MALKAJGIRI": {
+    "lat": 17.4562,
+    "lng": 78.537
+  },
+  "MASIDBANDA": {
+    "lat": 17.4744,
+    "lng": 78.3651
+  },
+  "MEHADIPATNAM": {
+    "lat": 17.395,
+    "lng": 78.4401
+  },
+  "MIYAPUR": {
+    "lat": 17.4933,
+    "lng": 78.3635
+  },
+  "MIYAPUR ALLWYN COLONY ‘X’ ROAD": {
+    "lat": 17.5009,
+    "lng": 78.3762
+  },
+  "MIYAPUR X ROAD": {
+    "lat": 17.493,
+    "lng": 78.3694
+  },
+  "MONTESSORI SCHOOL": {
+    "lat": 17.5011,
+    "lng": 78.3198
+  },
+  "MOOSAPET SIGNAL": {
+    "lat": 17.4635,
+    "lng": 78.4232
+  },
+  "MOTI NAGAR": {
+    "lat": 17.4569,
+    "lng": 78.4208
+  },
+  "MOULALI": {
+    "lat": 17.456,
+    "lng": 78.5646
+  },
+  "MUTHANGI": {
+    "lat": 17.5696,
+    "lng": 78.262
+  },
+  "Musharambagh": {
+    "lat": 17.3846,
+    "lng": 78.5134
+  },
+  "NAGARAM": {
+    "lat": 17.5187,
+    "lng": 78.611
+  },
+  "NARAYANAGUDA": {
+    "lat": 17.399,
+    "lng": 78.4865
+  },
+  "NCL NORTH": {
+    "lat": 17.5722,
+    "lng": 78.3997
+  },
+  "NIZAMPET X ROAD": {
+    "lat": 17.5271,
+    "lng": 78.3848
+  },
+  "Neredmet X Roads": {
+    "lat": 17.4656,
+    "lng": 78.5551
+  },
+  "ODF (ending)": {
+    "lat": 17.51,
+    "lng": 78.399
+  },
+  "OLD ALWAL": {
+    "lat": 17.5097,
+    "lng": 78.5132
+  },
+  "PATANCHERU": {
+    "lat": 17.5315,
+    "lng": 78.2645
+  },
+  "PJR Statue(Jagathgiri Gutta)": {
+    "lat": 17.506,
+    "lng": 78.4082
+  },
+  "PRAGATHI NAGAR KAMAN": {
+    "lat": 17.5202,
+    "lng": 78.3955
+  },
+  "PRAGATI NAGAR": {
+    "lat": 17.5184,
+    "lng": 78.3979
+  },
+  "PUNJAGUTTA": {
+    "lat": 17.4239,
+    "lng": 78.4524
+  },
+  "Papi Reddy Nagar(Jagathgiri Gutta)": {
+    "lat": 17.5081,
+    "lng": 78.4072
+  },
+  "QUTHBULLAPUR X ROAD": {
+    "lat": 17.5172,
+    "lng": 78.4518
+  },
+  "R C PURAM": {
+    "lat": 17.5311,
+    "lng": 78.3074
+  },
+  "RADHIKA": {
+    "lat": 17.4648,
+    "lng": 78.5453
+  },
+  "RAMANTHAAPUR": {
+    "lat": 17.4014,
+    "lng": 78.545
+  },
+  "REHMATH NAGAR": {
+    "lat": 17.4312,
+    "lng": 78.4143
+  },
+  "RTC X ROAD": {
+    "lat": 17.4064,
+    "lng": 78.4906
+  },
+  "Rainbow vistas": {
+    "lat": 17.4936,
+    "lng": 78.3882
+  },
+  "Ramnagar": {
+    "lat": 17.4067,
+    "lng": 78.5045
+  },
+  "SAGAR ‘X’ ROAD": {
+    "lat": 17.3525,
+    "lng": 78.5526
+  },
+  "SANATH NAGAR": {
+    "lat": 17.4566,
+    "lng": 78.4455
+  },
+  "SANATH NAGAR - CHALLA APARTMENTS": {
+    "lat": 17.4549,
+    "lng": 78.4441
+  },
+  "SANGAREDDY X ROAD": {
+    "lat": 17.6143,
+    "lng": 78.0812
+  },
+  "SECRETARIAT": {
+    "lat": 17.4149,
+    "lng": 78.4669
+  },
+  "SHAPUR VEGETABLE MARKET": {
+    "lat": 17.5292,
+    "lng": 78.4481
+  },
+  "SHIVAM ROAD": {
+    "lat": 17.4071,
+    "lng": 78.511
+  },
+  "SR NAGAR": {
+    "lat": 17.4429,
+    "lng": 78.4489
+  },
+  "SUCHITHRA": {
+    "lat": 17.5258,
+    "lng": 78.4783
+  },
+  "SURARAM COLONY MAIN ROAD": {
+    "lat": 17.528,
+    "lng": 78.4568
+  },
+  "Sangareddy": {
+    "lat": 17.615,
+    "lng": 78.0815
+  },
+  "Sangeeth( Iskon temple)": {
+    "lat": 17.4364,
+    "lng": 78.5018
+  },
+  "St. Anns school": {
+    "lat": 17.4144,
+    "lng": 78.434
+  },
+  "Suncity": {
+    "lat": 17.3533,
+    "lng": 78.4014
+  },
+  "TIRUMALGIRI": {
+    "lat": 17.4773,
+    "lng": 78.51
+  },
+  "Tarnaka": {
+    "lat": 17.4295,
+    "lng": 78.5323
+  },
+  "Tolichowki bus stop": {
+    "lat": 17.3987,
+    "lng": 78.4239
+  },
+  "Trends(Beeramguda)": {
+    "lat": 17.5242,
+    "lng": 78.3184
+  },
+  "UPPAL depot": {
+    "lat": 17.4039,
+    "lng": 78.5597
+  },
+  "USHA MULLAPUDI ARCH": {
+    "lat": 17.5159,
+    "lng": 78.4505
+  },
+  "V V NAGAR ARCH": {
+    "lat": 17.4789,
+    "lng": 78.4508
+  },
+  "VASANTH NAGAR BUS STOP": {
+    "lat": 17.5001,
+    "lng": 78.4065
+  },
+  "VENKATAPURAM MAIN ROAD": {
+    "lat": 17.5186,
+    "lng": 78.5178
+  },
+  "Vani nagar": {
+    "lat": 17.4762,
+    "lng": 78.5284
+  },
+  "Vijetha (Beeramguda)": {
+    "lat": 17.5227,
+    "lng": 78.317
+  },
+  "Y JUNCTION & KUKATPALLY METRO": {
+    "lat": 17.4937,
+    "lng": 78.3994
+  },
+  "YASHODA HOSPITALS": {
+    "lat": 17.4381,
+    "lng": 78.4486
+  },
+  "YOUSUF GUDA CHECKPOST": {
+    "lat": 17.4359,
+    "lng": 78.4296
+  },
+  "YSR STATUE (AYYAPPA SOCIETY)": {
+    "lat": 17.4507,
+    "lng": 78.3815
+  },
+  "agra sweets gajularamaram": {
+    "lat": 17.5235,
+    "lng": 78.4317
+  },
+  "astalakshmi arch": {
+    "lat": 17.449,
+    "lng": 78.38
+  },
+  "chef bakers(pragathi nagar)": {
+    "lat": 17.5197,
+    "lng": 78.3962
+  },
+  "cococola": {
+    "lat": 17.493,
+    "lng": 78.4032
+  },
+  "elephant circle": {
+    "lat": 17.5172,
+    "lng": 78.3975
+  },
+  "kakatiya hills": {
+    "lat": 17.4487,
+    "lng": 78.3792
+  },
+  "Upperpally Pillar no 175": {
+    "lat": 17.3564,
+    "lng": 78.4113
+  },
+  "LANGAR HOUSE": {
+    "lat": 17.37815,
+    "lng": 78.42078
+  },
+  "ALLWYN COLONY X  ROAD": {
+    "lat": 17.4945,
+    "lng": 78.3522
+  },
+  "ISNAPUR": {
+    "lat": 17.5496,
+    "lng": 78.2049
+  },
+  "ISNAPUR  ROAD": {
+    "lat": 17.52185,
+    "lng": 78.2016
+  },
+  "JYOTHI THEATRE": {
+    "lat": 17.50285,
+    "lng": 78.31227
+  },
+  "LINGAMPALLY X ROADS": {
+    "lat": 17.483,
+    "lng": 78.3168
+  },
+  "MIYAPUR BUS DEPOT": {
+    "lat": 17.5129,
+    "lng": 78.3601
+  },
+  "ALLWYN COLONYROAD": {
+    "lat": 17.5022,
+    "lng": 78.4228
+  },
+  "COLLEGE CAMPUS": {
+    "lat": 17.54865,
+    "lng": 78.3856
+  },
+  "FOREST ACADEMY": {
+    "lat": 17.45,
+    "lng": 78.45
+  },
+  "JEEDIMETLA": {
+    "lat": 17.45,
+    "lng": 78.46000000000001
+  },
+  "BAPUJI NAGAR PETROL PUMP": {
+    "lat": 17.45,
+    "lng": 78.47
+  },
+  "NEREDMET OLD POLICE STN": {
+    "lat": 17.45,
+    "lng": 78.48
+  },
+  "SAINIKPURI": {
+    "lat": 17.45,
+    "lng": 78.49000000000001
+  },
+  "KUSHAY GUDA CHARLLA PALLI X ROAD": {
+    "lat": 17.45,
+    "lng": 78.5
+  },
+  "RYTHU BAZAR": {
+    "lat": 17.45,
+    "lng": 78.51
+  },
+  "VASANTH NAGAR": {
+    "lat": 17.45,
+    "lng": 78.52
+  },
+  "KPHB 6TH PHASE": {
+    "lat": 17.45,
+    "lng": 78.53
+  },
+  "USAV RESTAURENT": {
+    "lat": 17.45,
+    "lng": 78.54
+  },
+  "KAVURI HILLS": {
+    "lat": 17.46,
+    "lng": 78.45
+  },
+  "MADHAPUR": {
+    "lat": 17.46,
+    "lng": 78.46000000000001
+  },
+  "HITECHCITY": {
+    "lat": 17.46,
+    "lng": 78.47
+  },
+  "BIODIVERSITY": {
+    "lat": 17.46,
+    "lng": 78.48
+  },
+  "Tolichowki": {
+    "lat": 17.46,
+    "lng": 78.49000000000001
+  },
+  "Attapur pillar 67": {
+    "lat": 17.46,
+    "lng": 78.5
+  },
+  "DARGA (Sunshine hospitals)": {
+    "lat": 17.46,
+    "lng": 78.51
+  },
+  "Attapur Pillar 143": {
+    "lat": 17.46,
+    "lng": 78.52
+  },
+  "Attapur pillar 117": {
+    "lat": 17.46,
+    "lng": 78.53
+  },
+  "NARSINGI": {
+    "lat": 17.46,
+    "lng": 78.54
+  },
+  "V V NAGAR": {
+    "lat": 17.47,
+    "lng": 78.45
+  },
+  "ALLWYN COLONY X ROAD": {
+    "lat": 17.47,
+    "lng": 78.46000000000001
+  },
+  "Sanjaypuri Colony,JAGADGIRIGUTTA": {
+    "lat": 17.47,
+    "lng": 78.47
+  },
+  "APHB Colony Arch,IDPL Cross Roads": {
+    "lat": 17.47,
+    "lng": 78.48
+  },
+  "TADBUND": {
+    "lat": 17.47,
+    "lng": 78.49000000000001
+  },
+  "PARADISE": {
+    "lat": 17.47,
+    "lng": 78.5
+  },
+  "PATNY": {
+    "lat": 17.47,
+    "lng": 78.51
+  },
+  "METTUGUDA": {
+    "lat": 17.47,
+    "lng": 78.52
+  },
+  "Lalapet": {
+    "lat": 17.47,
+    "lng": 78.53
+  },
+  "BHARATH NAGAR": {
+    "lat": 17.47,
+    "lng": 78.54
+  },
+  "SANATH NAGAR – CHALLA APARTMENTS": {
+    "lat": 17.48,
+    "lng": 78.45
+  },
+  "NALGONDA X ROAD": {
+    "lat": 17.48,
+    "lng": 78.46000000000001
+  },
+  "KOTHAPET X ROAD": {
+    "lat": 17.48,
+    "lng": 78.47
+  },
+  "Astalaxmi arch": {
+    "lat": 17.48,
+    "lng": 78.48
+  },
+  "LB NAGAR X ROAD": {
+    "lat": 17.48,
+    "lng": 78.49000000000001
+  },
+  "SAGAR X ROAD": {
+    "lat": 17.48,
+    "lng": 78.5
+  }
+};
+        const routeColors = {
+  "route_3": "#e74c3c",
+  "route_4": "#3498db",
+  "route_5": "#2ecc71",
+  "route_6": "#f39c12",
+  "route_7": "#9b59b6",
+  "route_8": "#34495e",
+  "route_9": "#e67e22",
+  "route_10": "#1abc9c",
+  "route_13": "#f1c40f",
+  "route_14": "#8e44ad",
+  "route_15": "#95a5a6"
+};
+
+        const svg = d3.select("#map");
+        const tooltip = d3.select("#tooltip");
+        const width = 1200;
+        const height = 800;
+        const padding = 80;
+
+        // Calculate bounds
+        const lats = Object.values(coordinates).map(d => d.lat);
+        const lngs = Object.values(coordinates).map(d => d.lng);
+        const minLat = d3.min(lats), maxLat = d3.max(lats);
+        const minLng = d3.min(lngs), maxLng = d3.max(lngs);
+
+        // Scale functions
+        const xScale = d3.scaleLinear()
+            .domain([minLng, maxLng])
+            .range([padding, width - padding]);
+        
+        const yScale = d3.scaleLinear()
+            .domain([minLat, maxLat])
+            .range([height - padding, padding]);
+
+        // Draw routes
+        Object.entries(routes).forEach(([routeId, routeData]) => {
+            const color = routeColors[routeId] || '#95a5a6';
+            
+            const line = d3.line()
+                .x(d => xScale(coordinates[d].lng))
+                .y(d => yScale(coordinates[d].lat))
+                .curve(d3.curveCardinal.tension(0.2));
+
+            const validStops = routeData.stops.filter(stop => coordinates[stop]);
+            
+            if (validStops.length > 1) {
+                svg.append("path")
+                    .datum(validStops)
+                    .attr("class", `route-line ${routeId}`)
+                    .attr("d", line)
+                    .style("stroke", color)
+                    .on("mouseover", function(event) {
+                        tooltip.style("opacity", 1)
+                            .html(`<strong>${routeId.toUpperCase()}</strong><br/>Stops: ${validStops.length}`)
+                            .style("left", (event.pageX + 10) + "px")
+                            .style("top", (event.pageY - 10) + "px");
+                    })
+                    .on("mouseout", function() {
+                        tooltip.style("opacity", 0);
+                    });
+            }
+        });
+
+        // Collect all unique stations
+        const allStations = new Set();
+        Object.values(routes).forEach(route => {
+            route.stops.forEach(stop => {
+                if (coordinates[stop]) allStations.add(stop);
+            });
+        });
+
+        // Draw stations
+        svg.selectAll(".station")
+            .data(Array.from(allStations))
+            .enter()
+            .append("circle")
+            .attr("class", "station")
+            .attr("cx", d => xScale(coordinates[d].lng))
+            .attr("cy", d => yScale(coordinates[d].lat))
+            .attr("r", 6)
+            .style("stroke", "#2c3e50")
+            .on("mouseover", function(event, d) {
+                d3.select(this).attr("r", 10);
+                tooltip.style("opacity", 1)
+                    .html(`<strong>${d}</strong>`)
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top", (event.pageY - 10) + "px");
+            })
+            .on("mouseout", function() {
+                d3.select(this).attr("r", 6);
+                tooltip.style("opacity", 0);
+            });
+
+        // Add station labels (only for major stations to avoid clutter)
+        const majorStations = ["COLLEGE CAMPUS", "JNTU", "HITECHCITY", "MADHAPUR", "AMEERPET"];
+        svg.selectAll(".station-label")
+            .data(Array.from(allStations).filter(station => 
+                majorStations.includes(station) || 
+                station.includes("COLLEGE") ||
+                station.length < 15
+            ))
+            .enter()
+            .append("text")
+            .attr("class", "station-label")
+            .attr("x", d => xScale(coordinates[d].lng) + 8)
+            .attr("y", d => yScale(coordinates[d].lat) + 3)
+            .text(d => d.length > 20 ? d.substring(0, 17) + "..." : d)
+            .style("fill", "#2c3e50");
+
+        // Add legend
+        const legend = svg.append("g")
+            .attr("class", "legend")
+            .attr("transform", "translate(20, 20)");
+
+        const legendHeight = Object.keys(routes).length * 25 + 40;
+        legend.append("rect")
+            .attr("width", 200)
+            .attr("height", legendHeight)
+            .style("fill", "rgba(255,255,255,0.95)")
+            .style("stroke", "#bdc3c7")
+            .style("rx", 8);
+
+        legend.append("text")
+            .attr("x", 15)
+            .attr("y", 25)
+            .text("Bus Routes")
+            .style("font-size", "16px")
+            .style("font-weight", "bold")
+            .style("fill", "#2c3e50");
+
+        Object.entries(routes).forEach(([routeId, routeData], i) => {
+            const y = 45 + i * 25;
+            const color = routeColors[routeId] || '#95a5a6';
+            
+            legend.append("line")
+                .attr("x1", 15)
+                .attr("y1", y)
+                .attr("x2", 45)
+                .attr("y2", y)
+                .style("stroke", color)
+                .style("stroke-width", 5);
+            
+            legend.append("text")
+                .attr("x", 55)
+                .attr("y", y + 4)
+                .text(`${routeId.replace('_', ' ').toUpperCase()} (${routeData.stops.length} stops)`)
+                .style("font-size", "12px")
+                .style("fill", "#2c3e50");
+        });
+
+        // Add title
+        svg.append("text")
+            .attr("x", width / 2)
+            .attr("y", 30)
+            .attr("text-anchor", "middle")
+            .text("Interactive Bus Route Network")
+            .style("font-size", "18px")
+            .style("font-weight", "bold")
+            .style("fill", "#34495e");
+    </script>
+</body>
+</html>

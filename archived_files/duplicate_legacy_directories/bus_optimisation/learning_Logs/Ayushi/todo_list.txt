@@ -1,0 +1,20 @@
+to do list structure
+Wordle Bot Refactoring Tasks
+
+
+1. Initialize uv project with pyproject.toml
+2. Refactor WordleBot class - improve class variable handling
+3. Extract configuration to separate module
+4. Improve error handling and logging
+5. Refactor word filtering logic into a separate class
+6. Create a separate class for regsitering, creating game and sending guess and
+collecting response
+7. Add type hints and docstrings
+8.Create main entry point and CLI support
+
+ Refactoring Goals:
+1 Better separation of concerns
+2 - Improved error handling
+3- More maintainable code structure
+4 - Proper dependency management with uy
+5 - Enhanced testability

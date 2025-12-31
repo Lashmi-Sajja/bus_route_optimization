@@ -1,0 +1,28 @@
+.routeCard {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--subtle-accent);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s ease-out;
+}
+
+.routeCard:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+   border-color: var(--primary-blue);
+}
+
+.routeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.routeTime {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}

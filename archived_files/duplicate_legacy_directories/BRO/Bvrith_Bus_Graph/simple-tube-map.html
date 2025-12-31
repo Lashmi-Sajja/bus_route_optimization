@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BVRIT Bus Network Map</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 20px; 
+            font-family: Arial, sans-serif; 
+            background: #f0f0f0;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 20px;
+        }
+        .map-container {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .route-line { 
+            fill: none; 
+            stroke-width: 6; 
+            stroke-linecap: round;
+        }
+        .station { 
+            fill: white; 
+            stroke: #333; 
+            stroke-width: 3;
+        }
+        .station-label { 
+            font-family: Arial, sans-serif; 
+            font-size: 11px; 
+            fill: #333; 
+            font-weight: bold;
+        }
+        .route-3 { stroke: #e74c3c; }
+        .route-4 { stroke: #3498db; }
+        .route-7 { stroke: #9b59b6; }
+        .route-8 { stroke: #34495e; }
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+        .legend-line {
+            display: inline-block;
+            width: 30px;
+            height: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚌 BVRIT Bus Network Map</h1>
+        <div class="map-container">
+            <svg width="1200" height="600" viewBox="0 0 1200 600">
+                <!-- Background -->
+                <rect width="1200" height="600" fill="#fafafa"/>
+                
+                <!-- Route 3 (Red) -->
+                <path d="M 100 300 Q 200 250 300 280 Q 400 320 500 300 Q 600 280 700 300 Q 800 320 900 300 Q 1000 280 1100 300" 
+                      class="route-line route-3"/>
+                
+                <!-- Route 4 (Blue) -->
+                <path d="M 100 200 Q 200 180 300 200 Q 400 220 500 200 Q 600 180 700 200 Q 800 220 900 200 Q 1000 180 1100 200" 
+                      class="route-line route-4"/>
+                
+                <!-- Route 7 (Purple) -->
+                <path d="M 100 400 Q 200 420 300 400 Q 400 380 500 400 Q 600 420 700 400 Q 800 380 900 400 Q 1000 420 1100 400" 
+                      class="route-line route-7"/>
+                
+                <!-- Route 8 (Dark Gray) -->
+                <path d="M 100 500 Q 200 480 300 500 Q 400 520 500 500 Q 600 480 700 500 Q 800 520 900 500 Q 1000 480 1100 500" 
+                      class="route-line route-8"/>
+                
+                <!-- Stations Route 3 -->
+                <circle cx="100" cy="300" r="8" class="station"/>
+                <text x="110" y="295" class="station-label">COLLEGE CAMPUS</text>
+                
+                <circle cx="200" cy="250" r="6" class="station"/>
+                <text x="210" y="245" class="station-label">BACHUPALLY</text>
+                
+                <circle cx="300" cy="280" r="6" class="station"/>
+                <text x="310" y="275" class="station-label">BAHADOORPALLY</text>
+                
+                <circle cx="400" cy="320" r="6" class="station"/>
+                <text x="410" y="315" class="station-label">FOREST ACADEMY</text>
+                
+                <circle cx="500" cy="300" r="6" class="station"/>
+                <text x="510" y="295" class="station-label">KOMPALLY</text>
+                
+                <circle cx="600" cy="280" r="6" class="station"/>
+                <text x="610" y="275" class="station-label">NCL NORTH</text>
+                
+                <circle cx="700" cy="300" r="6" class="station"/>
+                <text x="710" y="295" class="station-label">JEEDIMETLA</text>
+                
+                <circle cx="800" cy="320" r="6" class="station"/>
+                <text x="810" y="315" class="station-label">SUCHITHRA</text>
+                
+                <circle cx="900" cy="300" r="6" class="station"/>
+                <text x="910" y="295" class="station-label">BOWENPALLY</text>
+                
+                <circle cx="1000" cy="280" r="6" class="station"/>
+                <text x="1010" y="275" class="station-label">SAINIKPURI</text>
+                
+                <circle cx="1100" cy="300" r="6" class="station"/>
+                <text x="1110" y="295" class="station-label">AS RAO NAGAR</text>
+                
+                <!-- Stations Route 4 -->
+                <circle cx="100" cy="200" r="8" class="station"/>
+                <text x="110" y="195" class="station-label">COLLEGE CAMPUS</text>
+                
+                <circle cx="200" cy="180" r="6" class="station"/>
+                <text x="210" y="175" class="station-label">NIZAMPET X ROAD</text>
+                
+                <circle cx="300" cy="200" r="6" class="station"/>
+                <text x="310" y="195" class="station-label">JNTU</text>
+                
+                <circle cx="400" cy="220" r="6" class="station"/>
+                <text x="410" y="215" class="station-label">RYTHU BAZAR</text>
+                
+                <circle cx="500" cy="200" r="6" class="station"/>
+                <text x="510" y="195" class="station-label">Forum Mall</text>
+                
+                <circle cx="600" cy="180" r="6" class="station"/>
+                <text x="610" y="175" class="station-label">KPHB 9 PHASE</text>
+                
+                <circle cx="700" cy="200" r="6" class="station"/>
+                <text x="710" y="195" class="station-label">HYDERNAGAR</text>
+                
+                <circle cx="800" cy="220" r="6" class="station"/>
+                <text x="810" y="215" class="station-label">MADHAPUR</text>
+                
+                <circle cx="900" cy="200" r="6" class="station"/>
+                <text x="910" y="195" class="station-label">HITECHCITY</text>
+                
+                <circle cx="1000" cy="180" r="6" class="station"/>
+                <text x="1010" y="175" class="station-label">BIODIVERSITY</text>
+                
+                <circle cx="1100" cy="200" r="6" class="station"/>
+                <text x="1110" y="195" class="station-label">LANGAR HOUSE</text>
+                
+                <!-- Stations Route 7 -->
+                <circle cx="100" cy="400" r="8" class="station"/>
+                <text x="110" y="395" class="station-label">COLLEGE CAMPUS</text>
+                
+                <circle cx="200" cy="420" r="6" class="station"/>
+                <text x="210" y="415" class="station-label">V V NAGAR</text>
+                
+                <circle cx="300" cy="400" r="6" class="station"/>
+                <text x="310" y="395" class="station-label">BHASHYAM SCHOOL</text>
+                
+                <circle cx="400" cy="380" r="6" class="station"/>
+                <text x="410" y="375" class="station-label">ALLWYN COLONY</text>
+                
+                <circle cx="500" cy="400" r="6" class="station"/>
+                <text x="510" y="395" class="station-label">JAGATHGIRI GUTTA</text>
+                
+                <circle cx="600" cy="420" r="6" class="station"/>
+                <text x="610" y="415" class="station-label">IDPL</text>
+                
+                <circle cx="700" cy="400" r="6" class="station"/>
+                <text x="710" y="395" class="station-label">HAL</text>
+                
+                <circle cx="800" cy="380" r="6" class="station"/>
+                <text x="810" y="375" class="station-label">PARADISE</text>
+                
+                <circle cx="900" cy="400" r="6" class="station"/>
+                <text x="910" y="395" class="station-label">METTUGUDA</text>
+                
+                <circle cx="1000" cy="420" r="6" class="station"/>
+                <text x="1010" y="415" class="station-label">MOULALI</text>
+                
+                <circle cx="1100" cy="400" r="6" class="station"/>
+                <text x="1110" y="395" class="station-label">KUSHAY GUDA</text>
+                
+                <!-- Title -->
+                <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">
+                    BVRIT Bus Network Map
+                </text>
+                
+                <!-- Legend Box -->
+                <rect x="50" y="50" width="200" height="120" fill="white" stroke="#ddd" stroke-width="2" rx="8"/>
+                <text x="60" y="75" font-size="16" font-weight="bold" fill="#333">Bus Routes</text>
+                
+                <line x1="60" y1="90" x2="90" y2="90" class="route-line route-3"/>
+                <text x="100" y="95" font-size="12" fill="#333">Route 3</text>
+                
+                <line x1="60" y1="110" x2="90" y2="110" class="route-line route-4"/>
+                <text x="100" y="115" font-size="12" fill="#333">Route 4</text>
+                
+                <line x1="60" y1="130" x2="90" y2="130" class="route-line route-7"/>
+                <text x="100" y="135" font-size="12" fill="#333">Route 7</text>
+                
+                <line x1="60" y1="150" x2="90" y2="150" class="route-line route-8"/>
+                <text x="100" y="155" font-size="12" fill="#333">Route 8</text>
+            </svg>
+        </div>
+        
+        <div class="legend">
+            <h3>Route Information</h3>
+            <div class="legend-item">
+                <span class="legend-line" style="background-color: #e74c3c;"></span>
+                <strong>Route 3:</strong> College Campus → AS Rao Nagar (20 stops)
+            </div>
+            <div class="legend-item">
+                <span class="legend-line" style="background-color: #3498db;"></span>
+                <strong>Route 4:</strong> College Campus → Langar House (27 stops)
+            </div>
+            <div class="legend-item">
+                <span class="legend-line" style="background-color: #9b59b6;"></span>
+                <strong>Route 7:</strong> College Campus → Kushay Guda (23 stops)
+            </div>
+            <div class="legend-item">
+                <span class="legend-line" style="background-color: #34495e;"></span>
+                <strong>Route 8:</strong> Additional Route
+            </div>
+        </div>
+    </div>
+</body>
+</html>

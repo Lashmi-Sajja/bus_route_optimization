@@ -1,0 +1,8 @@
+pandas
+openpyxl
+networkx
+matplotlib
+
+[dev]
+pytest
+black
