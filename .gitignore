@@ -19,3 +19,14 @@ __pycache__/
 # Project specific
 JaiShreeRouteBaba/
 bus_route_optimizer/
+
+*.swp
+.gitignore.swp
+archived_files/
+bus_route_optimizer_new/optimization_results.json: This
+bus_route_optimizer_new/detailed_optimization_comparison.csv
+bus_route_optimizer_new/route_summary.csv
+bus_route_optimizer_new/final_routes.csv
+bus_route_optimizer_new/detailed_route_output.csv
+bus_route_optimizer_new/detailed_optimization_report.txt
+     
