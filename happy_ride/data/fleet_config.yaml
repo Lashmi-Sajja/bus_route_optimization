@@ -1,0 +1,9 @@
+fleet:
+  buses:
+    - id: 1
+      capacity: 50
+    - id: 2
+      capacity: 50
+    - id: 3
+      capacity: 45
+  # Add more buses as needed

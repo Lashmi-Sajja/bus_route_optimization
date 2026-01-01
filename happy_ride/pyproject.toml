@@ -1,0 +1,15 @@
+[project]
+name = "happy-ride"
+version = "0.1.0"
+description = "Bus Route Enhancement System"
+requires-python = ">=3.8"
+dependencies = [
+    "ortools",
+    "pandas",
+    "matplotlib",
+    "pyyaml"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
