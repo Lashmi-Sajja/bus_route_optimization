@@ -1,24 +1,24 @@
 # Bus Route Enhancement System - Complete TODO List
 
 ## Setup and Environment
-- [ ] Install Python 3.8+
-- [ ] Install uv package manager
-- [ ] Install Google OR-Tools (`uv add ortools`)
-- [ ] Install pandas (`uv add pandas`)
-- [ ] Install matplotlib (`uv add matplotlib`)
-- [ ] Install PyYAML (`uv add pyyaml`)
-- [ ] Create project directory structure
-- [ ] Set up virtual environment with uv (`uv venv`)
+- [X] Install Python 3.8+
+- [X] Install uv package manager
+- [X] Install Google OR-Tools (`uv add ortools`)
+- [X] Install pandas (`uv add pandas`)
+- [X] Install matplotlib (`uv add matplotlib`)
+- [X] Install PyYAML (`uv add pyyaml`)
+- [X] Create project directory structure
+- [X] Set up virtual environment with uv (`uv venv`)
 
 ## Data Preparation
-- [ ] Create `students.csv` file with columns: Student ID, Student name, Pickup location
-- [ ] Populate student data with real pickup locations
-- [ ] Create `fleet_config.yaml` file
-- [ ] Define number of buses in fleet config
-- [ ] Define capacity for each bus in fleet config
-- [ ] Validate CSV file format and data integrity
-- [ ] Check for duplicate student entries
-- [ ] Verify pickup location consistency
+- [X] Create `students.csv` file with columns: Student ID, Student name, Pickup location
+- [X] Populate student data with real pickup locations
+- [X] Create `fleet_config.yaml` file
+- [X] Define number of buses in fleet config
+- [X] Define capacity for each bus in fleet config
+- [X] Validate CSV file format and data integrity
+- [X] Check for duplicate student entries
+- [X] Verify pickup location consistency
 
 ## Data Processing Module
 - [ ] Create data ingestion script

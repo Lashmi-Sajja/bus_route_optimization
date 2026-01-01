@@ -1,9 +1,49 @@
-fleet:
-  buses:
-    - id: 1
-      capacity: 50
-    - id: 2
-      capacity: 50
-    - id: 3
-      capacity: 45
-  # Add more buses as needed
+buses:
+  - route: 1
+    seat_capacity: 50
+
+  - route: 2
+    seat_capacity: 50
+
+  - route: 3
+    seat_capacity: 50
+
+  - route: 4
+    seat_capacity: 40
+
+  - route: 5
+    seat_capacity: 50
+
+  - route: 6
+    seat_capacity: 40
+
+  - route: 7
+    seat_capacity: 50
+
+  - route: 8
+    seat_capacity: 50
+
+  - route: 9
+    seat_capacity: 40
+
+  - route: 10
+    seat_capacity: 50
+
+  - route: 11
+    seat_capacity: 50
+
+  - route: 12
+    seat_capacity: 40
+
+  - route: 13
+    seat_capacity: 50
+
+  - route: 14
+    seat_capacity: 50
+
+  - route: 15
+    seat_capacity: 40
+
+  - route: 16
+    seat_capacity: 50
+
