@@ -110,42 +110,7 @@ bus_optimisation/
 -   **Pytest** - For testing
 -   **uv**, **black**, **flake8** - For environment management and code quality
 
-## Team Members
 
-**BVRITH College CSE Team:**
-
-- **Trupti** - Project Lead & System Architecture
-- **Avanti** - Algorithm Implementation & Route Enhancement
-- **Durga** - Data Processing & Validation
-- **Pavani** - Route Analysis & MILP Design
-- **Ayushi** - Data Foundation & Testing
-- **Harini** - Algorithm Research & Development
-- **Lakshmi** - Advanced Algorithms & Simulated Annealing
-
-## Project Timeline
-
-**Duration:** August - October
-
-- **Initial Phase**: Problem analysis and algorithm research
-- **Development Phase**: Graph implementation and data processing
-- **Core Phase**: Enhancement system development
-- **Visualization Phase**: Tube map generation and interface design
-- **Final Phase**: Testing, validation, and documentation
-
-## Results & Impact
-
-### Immediate Benefits
-- **Reduced travel time** for students and buses
-- **Better resource utilization** with high average capacity
-- **Clear visual documentation** for route planning decisions
-- **Scalable system** for future route adjustments
-
-### Learning Outcomes
-- Advanced route enhancement algorithm implementation
-- Professional data visualization techniques
-- Large-scale data processing and validation
-- System integration and user interface design
-- Project management and team collaboration
 
 ## Future Enhancements
 
