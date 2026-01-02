@@ -1,7 +1,0 @@
-The Time Savings Algorithm Specialist will focus on researching the Clarke & Wright algorithm, 
-implementing savings calculations, building the savings matrix, and developing sorting functionality. 
-Their primary goal will be to optimize and integrate the core savings engine within algorithms/clarke_wright.py. 
-Meanwhile, the Route Merging Engineer will be responsible for designing route compatibility checks and merging logic, 
-ensuring that capacity constraints and endpoint validations are properly enforced. 
-They will also handle testing edge cases and optimizing performance, with all route merging functions 
-implemented in algorithms/clarke_wright.py.

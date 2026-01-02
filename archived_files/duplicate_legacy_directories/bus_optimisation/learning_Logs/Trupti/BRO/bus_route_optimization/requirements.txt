@@ -1,4 +1,0 @@
-google-ortools
-pandas
-numpy
-folium
