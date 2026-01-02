@@ -6,6 +6,7 @@ from src.data_processor import DataProcessor
 from src.route_optimizer import RouteOptimizer
 from src.student_assigner import StudentAssigner
 from src.visualizer import Visualizer
+from src.reporter import Reporter
 
 
 def main():
@@ -54,9 +55,10 @@ def main():
         visualizer = Visualizer(optimization_data, optimized_solution)
         visualizer.generate_route_maps()
         
-        # 5. Generate reports (TODO)
+        # 5. Generate reports
         print("\n[5/5] Generating reports...")
-        print("   - Report generation is not yet implemented.")
+        reporter = Reporter(optimization_data, optimized_solution, assignments)
+        reporter.generate_reports()
         
         print("\n✨ Optimization process complete! ✨")
 
