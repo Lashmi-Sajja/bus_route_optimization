@@ -7,6 +7,7 @@ from src.route_optimizer import RouteOptimizer
 from src.student_assigner import StudentAssigner
 from src.visualizer import Visualizer
 from src.reporter import Reporter
+from src.validator import SystemValidator
 
 
 def main():
@@ -60,7 +61,15 @@ def main():
         reporter = Reporter(optimization_data, optimized_solution, assignments)
         reporter.generate_reports()
         
-        print("\n✨ Optimization process complete! ✨")
+        # 6. Perform system validation
+        print("\n[6/6] Performing system validation...")
+        validator = SystemValidator(optimization_data, optimized_solution, assignments)
+        validation_passed = validator.run_all_validations()
+        
+        if validation_passed:
+            print("\n✨ Optimization process complete and validated successfully! ✨")
+        else:
+            print("\n❌ Optimization process completed, but validation failed. Please check errors above. ❌")
 
     except (FileNotFoundError, ValueError) as e:
         print(f"\n❌ An error occurred: {e}")
