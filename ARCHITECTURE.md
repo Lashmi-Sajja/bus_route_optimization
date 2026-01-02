@@ -1,54 +1,37 @@
-# Bus Route Optimization System - Directory Architecture
+# Happy Ride - Bus Route Enhancement System Architecture
 
-## Current Active Structure
+## Current Project Structure
 
 ```
 bus_optimisation/
-├── 📁 bus_route_optimizer_new/          # 🎯 MAIN WORKING SYSTEM
-│   ├── 📁 data/                         # Core data files
-│   │   ├── student_data.csv             # Student information
-│   │   ├── locations_with_coords.csv    # Stop coordinates
-│   │   ├── travel_matrix.json           # Travel time matrix
-│   │   ├── optimized_existing_routes.json
-│   │   └── final_model_data.json
-│   ├── 📁 src/bus_optimizer/            # Core optimization engine
-│   │   ├── main.py                      # Main entry point
-│   │   ├── vrp_solver.py               # VRP algorithm
-│   │   ├── data_loader.py              # Data processing
-│   │   └── report_generator.py         # Output generation
-│   ├── 🎯 Entry Points:
-│   │   ├── run.py                      # Simple runner
-│   │   ├── run_complete_system.py      # Full system
-│   │   └── route_menu.py               # Interactive menu
-│   ├── 🎨 Visualization Tools:
-│   │   ├── all_routes_tube_maps.py     # Generate all maps
-│   │   ├── tube_map_generator.py       # Tube map creator
-│   │   ├── enhanced_route_visualizer.py
-│   │   └── interactive_route_visualizer.py
-│   ├── 🔧 Optimization Modules:
-│   │   ├── cvrp_wrapper.py             # CVRP implementation
-│   │   ├── master_solver.py            # Master optimization
-│   │   ├── hybrid_optimizer.py         # Hybrid approach
-│   │   └── full_coverage_cvrp.py       # Full coverage solver
-│   ├── 📊 Analysis & Reports:
-│   │   ├── generate_detailed_report.py
-│   │   ├── verify_student_assignments.py
-│   │   └── detailed_optimization_report.txt
-│   ├── 📋 Configuration:
-│   │   ├── pyproject.toml              # Project config
-│   │   ├── uv.lock                     # Dependencies
-│   │   └── README.md                   # System documentation
-│   └── 📈 Output Files:
-│       ├── optimization_results.json   # Main results
-│       ├── detailed_route_output.csv   # Detailed routes
-│       └── route_summary.csv           # Summary data
+├── 📁 happy_ride/                       # 🎯 MAIN ACTIVE SYSTEM
+│   ├── 📁 src/                         # Core source code
+│   │   ├── data_processor.py           # Data loading & validation
+│   │   ├── route_optimizer.py          # CVRP optimization engine
+│   │   ├── student_assigner.py         # Student assignment logic
+│   │   ├── visualizer.py               # Tube map generation
+│   │   ├── reporter.py                 # Report generation
+│   │   └── validator.py                # System validation
+│   ├── 📁 scripts/                     # Entry point scripts
+│   │   └── main.py                     # Main execution script
+│   ├── 📁 data/                        # Input data files
+│   │   ├── cleaned_students.csv        # Student information
+│   │   ├── fleet_config.yaml           # Bus fleet configuration
+│   │   └── routes/                     # Existing route data
+│   ├── 📁 output/                      # Generated outputs
+│   │   ├── route_maps/                 # PNG visualizations
+│   │   └── reports/                    # CSV and JSON reports
+│   ├── 📁 tests/                       # Unit and integration tests
+│   ├── pyproject.toml                  # Project configuration
+│   └── README.md                       # System documentation
 │
-├── 📁 legacy_systems/                   # 📦 ORGANIZED LEGACY CODE
-│   ├── 📁 BRO/                         # Bus Route Optimizer (old)
+├── 📁 legacy_systems/                   # 📦 PREVIOUS IMPLEMENTATIONS
+│   ├── 📁 bus_route_optimizer_new/     # Previous main system
+│   ├── 📁 BRO/                         # Original Bus Route Optimizer
 │   ├── 📁 Busbrain/                    # Alternative implementation
 │   ├── 📁 OR_Tools/                    # OR-Tools experiments
-│   ├── 📁 streamlit_dashboard/         # Web dashboard
-│   └── 📁 visualization/               # Visualization tools
+│   ├── 📁 streamlit_dashboard/         # Web dashboard prototype
+│   └── 📁 visualization/               # Standalone visualization tools
 │
 ├── 📁 learning_Logs/                    # 📚 TEAM DOCUMENTATION
 │   ├── 📁 Avanti/                      # Algorithm implementation
@@ -57,39 +40,33 @@ bus_optimisation/
 │   ├── 📁 Trupti/                      # Project leadership
 │   ├── 📁 Ayushi/                      # Data foundation
 │   ├── 📁 Harini/                      # Algorithm research
-│   ├── 📁 Lakshmi/                     # Advanced algorithms
-│   └── learnings.md                    # Consolidated learnings
+│   └── 📁 Lakshmi/                     # Advanced algorithms
 │
 ├── 📁 docs/                            # 📖 PROJECT DOCUMENTATION
 │   ├── GENERIC_SYSTEM_SPECIFICATIONS.md
 │   ├── optimization_analysis.md
 │   └── roadmap.md
 │
-├── 📁 archived_files/                  # 🗄️ ARCHIVED UNUSED FILES
-│   ├── 📁 root_level_unused/           # Old root files
-│   ├── 📁 duplicate_legacy_directories/ # Old implementations
-│   ├── 📁 virtual_environments/        # Old Python envs
-│   ├── 📁 keep_directory/              # Previously archived
-│   ├── 📁 temporary_status_files/      # Status tracking
-│   ├── 📁 bus_route_optimizer_new_unused/ # Unused from main
-│   └── README.md                       # Archive documentation
-│
 ├── 📄 README.md                        # 🏠 MAIN PROJECT README
-├── 📄 requirements.txt                 # 📦 Dependencies
-├── 📄 .gitignore                       # 🚫 Git ignore rules
-└── 📁 .git/                           # 🔄 Git repository
+├── 📄 ARCHITECTURE.md                  # 🏗️ THIS FILE
+├── 📄 TODOlist.md                      # ✅ PROJECT CHECKLIST
+├── 📄 main.py                          # Root entry point
+├── 📄 pyproject.toml                   # Root project config
+├── 📄 requirements.txt                 # Dependencies
+└── 📄 uv.lock                         # Dependency lock file
 ```
 
 ## System Flow
 
-### 1. **Main Working System** (`bus_route_optimizer_new/`)
-- **Primary Entry**: `run.py` or `run_complete_system.py`
-- **Core Engine**: `src/bus_optimizer/main.py`
-- **Data Processing**: `data/` directory with all required datasets
-- **Visualization**: Multiple tube map generators and visualizers
-- **Output**: JSON results and CSV reports
+### 1. **Main Active System** (`happy_ride/`)
+- **Primary Entry**: `uv run python -m scripts.main`
+- **Core Engine**: Modular architecture with separate processors
+- **Data Processing**: `data/` directory with student and fleet data
+- **Visualization**: Professional tube map generation
+- **Output**: Comprehensive reports and route visualizations
 
 ### 2. **Legacy Systems** (`legacy_systems/`)
+- **bus_route_optimizer_new**: Previous main implementation
 - **BRO**: Original Bus Route Optimizer implementation
 - **Busbrain**: Alternative optimization approach
 - **OR_Tools**: Direct OR-Tools experiments
@@ -99,52 +76,46 @@ bus_optimisation/
 ### 3. **Documentation & Learning** 
 - **Team Logs**: Individual member contributions and learnings
 - **Project Docs**: System specifications and analysis
-- **Archive**: Organized unused files for reference
+- **Root Documentation**: README, ARCHITECTURE, TODO files
 
 ## Key Features
 
-### ✅ **Active Components**
-- CVRP-based route optimization
+### ✅ **Active Components (Happy Ride)**
+- CVRP-based route optimization using Google OR-Tools
 - Professional tube map visualizations
-- Interactive route selection
-- Comprehensive reporting
-- Student assignment verification
+- Comprehensive student assignment system
+- Detailed CSV and JSON reporting
+- System validation and constraint checking
 
-### 📦 **Archived Components**
+### 📦 **Legacy Components**
 - Multiple algorithm implementations
 - Experimental visualizations
 - Development iterations
-- Status tracking files
+- Interactive menu systems
 
 ## Usage Patterns
 
-### **Quick Start**
+### **Main System (Recommended)**
 ```bash
-cd bus_route_optimizer_new
+cd happy_ride
+uv sync                          # Install dependencies
+uv run python -m scripts.main   # Run complete system
+```
+
+### **Legacy System Exploration**
+```bash
+cd legacy_systems/bus_route_optimizer_new
 python run.py                    # Simple optimization
 python route_menu.py            # Interactive menu
-python all_routes_tube_maps.py  # Generate visualizations
-```
-
-### **Full System**
-```bash
-cd bus_route_optimizer_new
-python run_complete_system.py   # Complete workflow
-```
-
-### **Legacy Exploration**
-```bash
-cd legacy_systems/BRO          # Explore original implementation
-cd legacy_systems/streamlit_dashboard  # Web interface
 ```
 
 ## Architecture Benefits
 
-1. **Clear Separation**: Active vs. legacy vs. archived code
-2. **Organized History**: All development iterations preserved
-3. **Easy Navigation**: Logical directory structure
+1. **Clear Separation**: Active (happy_ride) vs. legacy vs. documentation
+2. **Organized History**: All development iterations preserved in legacy_systems
+3. **Easy Navigation**: Logical directory structure with clear main system
 4. **Comprehensive Documentation**: Team learnings and specifications
-5. **Scalable Structure**: Easy to add new components
+5. **Scalable Structure**: Modular happy_ride system for easy enhancement
 
 ---
-*Generated: December 31, 2025*
+*Updated: January 2, 2026*
