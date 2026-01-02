@@ -60,28 +60,30 @@ class DataProcessor:
         """Create mapping from stop names to indices"""
         return {stop: idx for idx, stop in enumerate(stops)}
     
-    def create_distance_matrix(self, stops: List[str], existing_routes: Dict) -> np.ndarray:
-        """Create distance matrix using existing route sequences"""
+    def create_travel_time_matrix(self, stops: List[str], existing_routes: Dict) -> np.ndarray:
+        """Create travel time matrix using existing route sequences"""
         n = len(stops)
         stop_to_idx = self.create_stop_mapping(stops)
         
-        # Initialize with large distances
+        # Initialize with large travel times (in minutes)
         matrix = np.full((n, n), 999, dtype=int)
         np.fill_diagonal(matrix, 0)
         
-        # Use existing routes to set realistic distances
+        # Use existing routes to set realistic travel times
         for route_stops in existing_routes.values():
             for i in range(len(route_stops) - 1):
                 stop1, stop2 = route_stops[i], route_stops[i + 1]
                 if stop1 in stop_to_idx and stop2 in stop_to_idx:
                     idx1, idx2 = stop_to_idx[stop1], stop_to_idx[stop2]
-                    matrix[idx1][idx2] = matrix[idx2][idx1] = i + 1  # Sequential distance
+                    # Sequential travel time: 3-5 minutes between consecutive stops
+                    matrix[idx1][idx2] = matrix[idx2][idx1] = (i + 1) * 3 + 2
         
-        # Fill remaining with estimated distances
+        # Fill remaining with estimated travel times
         for i in range(n):
             for j in range(i + 1, n):
                 if matrix[i][j] == 999:
-                    matrix[i][j] = matrix[j][i] = abs(i - j) + 10
+                    # Estimate: 5 minutes base + 2 minutes per stop difference
+                    matrix[i][j] = matrix[j][i] = abs(i - j) * 2 + 5
         
         return matrix
     
@@ -136,7 +138,7 @@ class DataProcessor:
         # Process stops and mappings
         all_stops = self.extract_all_unique_stops(students_df, existing_routes)
         stop_mapping = self.create_stop_mapping(all_stops)
-        distance_matrix = self.create_distance_matrix(all_stops, existing_routes)
+        distance_matrix = self.create_travel_time_matrix(all_stops, existing_routes)
         students_by_stop = self.group_students_by_stop(students_df)
         
         # Create demands (students per stop)
@@ -149,7 +151,7 @@ class DataProcessor:
             'students_df': students_df,
             'all_stops': all_stops,
             'stop_mapping': stop_mapping,
-            'distance_matrix': distance_matrix,
+            'travel_time_matrix': distance_matrix,
             'students_by_stop': students_by_stop,
             'demands': demands,
             'bus_capacities': [bus['seat_capacity'] for bus in fleet_config['buses']],

@@ -57,7 +57,7 @@ class Reporter:
             summary_data.append({
                 'bus_id': bus_id,
                 'num_stops': len(route_info['stops']),
-                'distance': route_info['distance'],
+                'travel_time_minutes': route_info['travel_time'],
                 'num_students': load,
                 'capacity': capacity,
                 'capacity_usage_percent': round(capacity_usage, 2)
@@ -99,7 +99,7 @@ class Reporter:
                 })
 
             routes_output[bus_id] = {
-                'distance': route_info['distance'],
+                'travel_time_minutes': route_info['travel_time'],
                 'num_students': route_info['load'],
                 'capacity': route_info['capacity'],
                 'stops': stops_details

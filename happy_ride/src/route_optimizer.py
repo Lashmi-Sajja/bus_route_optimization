@@ -6,7 +6,7 @@ from typing import Dict, List, Tuple, Optional
 class RouteOptimizer:
     def __init__(self, optimization_data: Dict):
         self.data = optimization_data
-        self.distance_matrix = optimization_data['distance_matrix']
+        self.travel_time_matrix = optimization_data['travel_time_matrix']
         self.demands = optimization_data['demands']
         self.bus_capacities = optimization_data['bus_capacities']
         self.num_buses = optimization_data['num_buses']
@@ -15,18 +15,18 @@ class RouteOptimizer:
     def create_data_model(self) -> Dict:
         """Create data model for OR-Tools CVRP solver"""
         return {
-            'distance_matrix': self.distance_matrix.tolist(),
+            'travel_time_matrix': self.travel_time_matrix.tolist(),
             'demands': self.demands,
             'vehicle_capacities': self.bus_capacities,
             'num_vehicles': self.num_buses,
             'depot': self.depot
         }
     
-    def distance_callback(self, manager, from_index: int, to_index: int) -> int:
-        """Distance callback for OR-Tools"""
+    def travel_time_callback(self, manager, from_index: int, to_index: int) -> int:
+        """Travel time callback for OR-Tools"""
         from_node = manager.IndexToNode(from_index)
         to_node = manager.IndexToNode(to_index)
-        return self.distance_matrix[from_node][to_node]
+        return self.travel_time_matrix[from_node][to_node]
     
     def demand_callback(self, manager, from_index: int) -> int:
         """Demand callback for OR-Tools"""
@@ -39,7 +39,7 @@ class RouteOptimizer:
         
         # Create routing index manager
         manager = pywrapcp.RoutingIndexManager(
-            len(data['distance_matrix']),
+            len(data['travel_time_matrix']),
             data['num_vehicles'],
             data['depot']
         )
@@ -47,11 +47,11 @@ class RouteOptimizer:
         # Create routing model
         routing = pywrapcp.RoutingModel(manager)
         
-        # Create distance callback
-        def distance_callback_wrapper(from_index, to_index):
-            return self.distance_callback(manager, from_index, to_index)
+        # Create travel time callback
+        def travel_time_callback_wrapper(from_index, to_index):
+            return self.travel_time_callback(manager, from_index, to_index)
         
-        transit_callback_index = routing.RegisterTransitCallback(distance_callback_wrapper)
+        transit_callback_index = routing.RegisterTransitCallback(travel_time_callback_wrapper)
         routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
         
         # Add capacity constraint
@@ -87,12 +87,12 @@ class RouteOptimizer:
     def extract_solution(self, manager, routing, solution) -> Dict:
         """Extract solution from OR-Tools solver"""
         routes = {}
-        total_distance = 0
+        total_travel_time = 0
         total_load = 0
         
         for vehicle_id in range(self.num_buses):
             index = routing.Start(vehicle_id)
-            route_distance = 0
+            route_travel_time = 0
             route_load = 0
             route_stops = []
             
@@ -103,7 +103,7 @@ class RouteOptimizer:
                 
                 previous_index = index
                 index = solution.Value(routing.NextVar(index))
-                route_distance += routing.GetArcCostForVehicle(
+                route_travel_time += routing.GetArcCostForVehicle(
                     previous_index, index, vehicle_id
                 )
             
@@ -112,17 +112,17 @@ class RouteOptimizer:
             
             routes[vehicle_id + 1] = { # Use 1-indexed bus ID here
                 'stops': route_stops,
-                'distance': route_distance,
+                'travel_time': route_travel_time,
                 'load': route_load,
                 'capacity': self.bus_capacities[vehicle_id]
             }
             
-            total_distance += route_distance
+            total_travel_time += route_travel_time
             total_load += route_load
         
         return {
             'routes': routes,
-            'total_distance': total_distance,
+            'total_travel_time': total_travel_time,
             'total_load': total_load,
             'objective': solution.ObjectiveValue()
         }
@@ -130,13 +130,13 @@ class RouteOptimizer:
     def optimize_routes(self) -> Dict:
         """Main optimization method"""
         print("Starting route optimization...")
-        print(f"Problem size: {len(self.distance_matrix)} stops, {self.num_buses} buses")
+        print(f"Problem size: {len(self.travel_time_matrix)} stops, {self.num_buses} buses")
         
         solution = self.solve_cvrp()
         
         if solution:
             print("✅ Optimization successful!")
-            print(f"Total distance: {solution['total_distance']}")
+            print(f"Total travel time: {solution['total_travel_time']} minutes")
             print(f"Total students: {solution['total_load']}")
             return solution
         else:
