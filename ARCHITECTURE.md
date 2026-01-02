@@ -50,7 +50,6 @@ bus_optimisation/
 ├── 📄 README.md                        # 🏠 MAIN PROJECT README
 ├── 📄 ARCHITECTURE.md                  # 🏗️ THIS FILE
 ├── 📄 TODOlist.md                      # ✅ PROJECT CHECKLIST
-├── 📄 main.py                          # Root entry point
 ├── 📄 pyproject.toml                   # Root project config
 ├── 📄 requirements.txt                 # Dependencies
 └── 📄 uv.lock                         # Dependency lock file
