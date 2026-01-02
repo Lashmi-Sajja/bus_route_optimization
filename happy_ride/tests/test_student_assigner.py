@@ -23,10 +23,9 @@ def test_simple_assignment():
     }
     optimized_routes = {
         'routes': {
-            0: {'stops': [0, 1, 2, 0], 'distance': 10, 'load': 2, 'capacity': 10}
+            1: {'stops': [0, 1, 2, 0], 'distance': 10, 'load': 2, 'capacity': 10}
         }
-    }
-    
+    }    
     assigner = StudentAssigner(optimization_data, optimized_routes)
     assignments, unassigned = assigner.assign_students()
     
@@ -37,9 +36,9 @@ def test_simple_assignment():
     s1_assignment = next(a for a in assignments if a['student_id'] == 'S1')
     s2_assignment = next(a for a in assignments if a['student_id'] == 'S2')
     
-    assert s1_assignment['bus_id'] == 0
+    assert s1_assignment['bus_id'] == 1
     assert s1_assignment['pickup_location'] == 'StopA'
-    assert s2_assignment['bus_id'] == 0
+    assert s2_assignment['bus_id'] == 1
     assert s2_assignment['pickup_location'] == 'StopB'
 
 # Test with multiple buses
@@ -55,11 +54,10 @@ def test_multiple_buses_assignment():
     }
     optimized_routes = {
         'routes': {
-            0: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
-            1: {'stops': [0, 2, 3, 0], 'distance': 8, 'load': 2, 'capacity': 5}
+            1: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
+            2: {'stops': [0, 2, 3, 0], 'distance': 8, 'load': 2, 'capacity': 5}
         }
-    }
-    
+    }    
     assigner = StudentAssigner(optimization_data, optimized_routes)
     assignments, unassigned = assigner.assign_students()
     
@@ -70,9 +68,9 @@ def test_multiple_buses_assignment():
     s2_assignment = next(a for a in assignments if a['student_id'] == 'S2')
     s3_assignment = next(a for a in assignments if a['student_id'] == 'S3')
     
-    assert s1_assignment['bus_id'] == 0
-    assert s2_assignment['bus_id'] == 1
-    assert s3_assignment['bus_id'] == 1
+    assert s1_assignment['bus_id'] == 1
+    assert s2_assignment['bus_id'] == 2
+    assert s3_assignment['bus_id'] == 2
 
 # Test for unassigned students
 def test_unassigned_students():
@@ -87,11 +85,10 @@ def test_unassigned_students():
     }
     optimized_routes = {
         'routes': {
-            0: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
-            1: {'stops': [0, 2, 0], 'distance': 5, 'load': 1, 'capacity': 5}
+            1: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
+            2: {'stops': [0, 2, 0], 'distance': 5, 'load': 1, 'capacity': 5}
         }
-    }
-    
+    }    
     assigner = StudentAssigner(optimization_data, optimized_routes)
     assignments, unassigned = assigner.assign_students()
     
@@ -110,11 +107,10 @@ def test_no_duplicate_assignments():
     }
     optimized_routes = {
         'routes': {
-            0: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
-            1: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5}
+            1: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5},
+            2: {'stops': [0, 1, 0], 'distance': 5, 'load': 1, 'capacity': 5}
         }
-    }
-    
+    }    
     assigner = StudentAssigner(optimization_data, optimized_routes)
     assignments, unassigned = assigner.assign_students()
     
@@ -122,4 +118,4 @@ def test_no_duplicate_assignments():
     assert len(unassigned) == 0
     
     s1_assignment = next(a for a in assignments if a['student_id'] == 'S1')
-    assert s1_assignment['bus_id'] == 0 # Should be assigned to the first bus it encounters
+    assert s1_assignment['bus_id'] == 1 # Should be assigned to the first bus it encounters

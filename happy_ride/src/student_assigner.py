@@ -49,7 +49,7 @@ class StudentAssigner:
                         'student_id': student['student_id'],
                         'student_name': student['student_name'],
                         'pickup_location': stop_name,
-                        'bus_id': bus_id
+                        'bus_id': bus_id # bus_id is now 1-indexed from optimized_routes
                     })
                     assigned_student_ids.add(student['student_id'])
         

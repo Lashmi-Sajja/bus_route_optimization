@@ -110,7 +110,7 @@ class RouteOptimizer:
             # Add final stop (depot)
             route_stops.append(manager.IndexToNode(index))
             
-            routes[vehicle_id] = {
+            routes[vehicle_id + 1] = { # Use 1-indexed bus ID here
                 'stops': route_stops,
                 'distance': route_distance,
                 'load': route_load,
