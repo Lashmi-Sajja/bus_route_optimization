@@ -8,61 +8,91 @@ BVRITH College needed to improve transportation for students across multiple bus
 
 ## Solution
 
-We developed an intelligent bus route enhancement system that:
+We developed an intelligent bus route enhancement system called **Happy Ride** that:
 
-- **Improves bus routes** to minimize total travel time
-- **Serves all students** with proper capacity management
-- **Generates professional tube map visualizations** for easy route analysis
-- **Provides detailed performance comparisons** between original and enhanced routes
-- **Achieves significant time savings** on most routes
+- **Optimizes bus routes** to minimize total travel time using Google OR-Tools.
+- **Assigns all students** to a suitable route, ensuring no student is left behind.
+- **Manages bus capacity** to prevent overcrowding.
+- **Generates professional visualizations** for easy route analysis.
+- **Provides detailed reports** for performance analysis and validation.
+- **Achieves significant time savings** on most routes.
 
 ## Key Features
 
-### Route Enhancement
-- Uses Google OR-Tools for Capacitated Vehicle Routing Problem (CVRP)
-- Handles real-world constraints like bus capacity and route feasibility
-- Focuses on minimum travel time while ensuring complete student coverage
+### Data Processing & Validation
+- Ingests and cleans student data from raw CSV files.
+- Loads fleet configuration from a simple YAML file.
+- Validates data integrity to ensure student-to-capacity matching and data completeness.
+- Creates a unified distance matrix from existing route data for realistic travel time estimation.
 
-### Professional Visualizations
-- London Underground-style tube maps for all routes
-- Interactive route selection system
-- Before/after comparison displays with time savings
-- High-resolution exports for documentation
+### Route Optimization
+- Uses Google OR-Tools to solve the Capacitated Vehicle Routing Problem (CVRP).
+- Handles real-world constraints like bus capacity and depot location.
+- Aims to find the most efficient routes to minimize total travel distance while ensuring all student stops are covered.
 
-### Performance Results
-- **Route improvements** with significant time savings
-- **High capacity utilization** across all routes
-- **Complete student coverage** with efficient assignments
+### Student Assignment & Reporting
+- Assigns each student to an optimized bus route.
+- Generates detailed reports in CSV and JSON format, including:
+    - `student_assignments.csv`: List of each student and their assigned bus.
+    - `route_summary.csv`: High-level statistics for each route (e.g., number of stops, total distance, capacity utilization).
+    - `optimized_routes.json`: A detailed breakdown of each route, including stops and the students at each stop.
+
+### Visualization
+- Creates "tube map" style visualizations for each optimized route using Matplotlib and NetworkX.
+- Each map displays the sequence of stops and the number of students at each stop.
 
 ## How It Works
 
-- **Input Data**: Student locations and bus stop information
-- **Enhancement Engine**: CVRP algorithm finds improved routes
-- **Route Assignment**: Students assigned to most efficient routes
-- **Visualization**: Professional tube maps generated for analysis
-- **Performance Analysis**: Detailed reports show improvements
+The system is composed of several modules that work together:
+
+1.  **Data Processor**: Loads, cleans, and validates student data, fleet configuration, and existing route information. It prepares the data structures needed for optimization.
+2.  **Route Optimizer**: Takes the processed data and uses Google OR-Tools to solve the CVRP, generating a set of optimized routes.
+3.  **Student Assigner**: Assigns individual students to the optimized routes based on their pickup locations.
+4.  **Visualizer**: Generates a PNG map for each route, showing the stops and student load.
+5.  **Reporter**: Creates detailed CSV and JSON reports summarizing the optimization results.
+6.  **Validator**: Performs a final check to ensure all constraints are met (e.g., all students assigned, bus capacities not exceeded).
 
 ## Quick Start
 
-```bash
-# Navigate to the main system
-cd bus_route_optimizer_new
+### Prerequisites
+- Python 3.8+
+- `uv` package manager
 
-# Run the complete enhancement system
-python run_complete_system.py
+### Installation & Running
 
-# View individual route visualizations
-python route_menu.py
+1.  **Navigate to the project directory**:
+    ```bash
+    cd happy_ride
+    ```
 
-# Generate all tube maps
-python all_routes_tube_maps.py
-```
+2.  **Install dependencies**:
+    This command will create a virtual environment (`.venv`) and install all necessary packages.
+    ```bash
+    uv sync
+    ```
+
+3.  **Run the complete system**:
+    This will execute the entire pipeline from data processing to report generation.
+    ```bash
+    uv run python -m scripts.main
+    ```
+
+4.  **Check the output**:
+    - Optimized route maps are saved in `happy_ride/output/route_maps/`.
+    - Detailed reports are saved in `happy_ride/output/reports/`.
+
 
 ## Project Structure
 
 ```
 bus_optimisation/
-├── bus_route_optimizer_new/     # Main enhancement system
+├── happy_ride/                  # Main enhancement system
+│   ├── src/                     # Source code for all modules
+│   ├── scripts/main.py          # Main execution script
+│   ├── data/                    # Input data (students, fleet config)
+│   ├── output/                  # Generated reports and route maps
+│   ├── tests/                   # Unit and integration tests
+│   └── README.md                # Project-specific README
 ├── legacy_systems/              # Previous implementations
 ├── learning_Logs/               # Team learning documentation
 ├── docs/                        # Project documentation
@@ -71,11 +101,14 @@ bus_optimisation/
 
 ## Technology Stack
 
-- **Python** - Core development language
-- **Google OR-Tools** - Route enhancement algorithms
-- **Matplotlib** - Professional visualizations
-- **Pandas** - Data processing and analysis
-- **JSON/CSV** - Data storage and configuration
+-   **Python** - Core development language
+-   **Google OR-Tools** - Route optimization algorithms
+-   **Pandas** & **NumPy** - Data processing and analysis
+-   **Matplotlib** & **NetworkX** - Route visualizations
+-   **PyYAML** - For configuration files
+-   **Flask** - For potential web-based extensions
+-   **Pytest** - For testing
+-   **uv**, **black**, **flake8** - For environment management and code quality
 
 ## Team Members
 
