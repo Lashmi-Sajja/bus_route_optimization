@@ -1,7 +1,7 @@
 {
     "0": {
-        "distance": 289,
-        "num_students": 45,
+        "distance": 312,
+        "num_students": 50,
         "capacity": 50,
         "stops": [
             {
@@ -9,249 +9,106 @@
                 "students": []
             },
             {
-                "stop_name": "Banjara hills (Road no:12)",
+                "stop_name": "DAMMAIGUDA",
                 "students": [
                     {
-                        "student_id": "24WH1A05C9",
-                        "student_name": "HARSHIKA KUNAPAREDDI",
-                        "pickup_location": "Banjara hills (Road no:12)",
+                        "student_id": "22WH1A0454",
+                        "student_name": "Nagula Harshitha",
+                        "pickup_location": "DAMMAIGUDA",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A0450",
+                        "student_name": "THARUNI NAGULA",
+                        "pickup_location": "DAMMAIGUDA",
                         "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "JUBLI HILLS CHECK POST",
+                "stop_name": "NAGARAM",
                 "students": [
                     {
-                        "student_id": "23WH1A0230",
-                        "student_name": "HARSHITHA KANUMURI",
-                        "pickup_location": "JUBLI HILLS CHECK POST",
+                        "student_id": "22WH1A05F0",
+                        "student_name": "BHUKYA BHAVANA",
+                        "pickup_location": "NAGARAM",
                         "bus_id": 0
                     },
                     {
-                        "student_id": "22WH1A0467",
-                        "student_name": "Pechhitti Jayasri",
-                        "pickup_location": "JUBLI HILLS CHECK POST",
+                        "student_id": "24WH1A0540",
+                        "student_name": "RUTHWIKA THOTA",
+                        "pickup_location": "NAGARAM",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A05H4",
+                        "student_name": "PUTREVU SATYA SAHITHI",
+                        "pickup_location": "NAGARAM",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A6658",
+                        "student_name": "Malka Sahaja",
+                        "pickup_location": "NAGARAM",
                         "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "KOMPALLY",
+                "stop_name": "NIZAMPET",
                 "students": [
                     {
-                        "student_id": "23WH1A1285",
-                        "student_name": "Mamidi Adithi",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "23WH1A0403",
-                        "student_name": "Casula Kavya",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "23WH1A04B3",
-                        "student_name": "Minumula Hyndavi",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "23WH5A1212",
-                        "student_name": "Bolloju Sai Lakshmi Pravallika",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A12A7",
-                        "student_name": "PUNURI MEENAKSHI",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A05D0",
-                        "student_name": "Bandaru Smriti Rao",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A05F7",
-                        "student_name": "Bodepudi Sai Rishitha",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A12B9",
-                        "student_name": "Rangayyagari Teja Sri",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A05AU",
-                        "student_name": "KODURI HARIKA REDDY",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A05N6",
-                        "student_name": "PITALE PRIYANKA",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A0420",
-                        "student_name": "ARIKA YASHASWETHA",
-                        "pickup_location": "KOMPALLY",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A0571",
-                        "student_name": "Upadhyay Vaishnavi",
-                        "pickup_location": "KOMPALLY",
+                        "student_id": "25WH1A05H0",
+                        "student_name": "Cherukupalli Sri Vaishnavi",
+                        "pickup_location": "NIZAMPET",
                         "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "JYOTHI THEATRE",
-                "students": []
-            },
-            {
-                "stop_name": "LINGAMPALLY X ROADS",
-                "students": []
-            },
-            {
-                "stop_name": "Lingampally (BHEL GATE)",
+                "stop_name": "NIZAMPET X ROAD",
                 "students": [
                     {
-                        "student_id": "23WH1A05I7",
-                        "student_name": "Golla Keerti",
-                        "pickup_location": "Lingampally (BHEL GATE)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "23WH1A1214",
-                        "student_name": "Marlapudi Srilatha",
-                        "pickup_location": "Lingampally (BHEL GATE)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A6637",
-                        "student_name": "DUDDALA SRIJA",
-                        "pickup_location": "Lingampally (BHEL GATE)",
+                        "student_id": "23WH1A0579",
+                        "student_name": "PITHANI SHAMITHA",
+                        "pickup_location": "NIZAMPET X ROAD",
                         "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "Trends(Beeramguda)",
+                "stop_name": "Navya colony road(Beeramguda)",
+                "students": []
+            },
+            {
+                "stop_name": "NEREDMET OLD POLICE STN",
+                "students": []
+            },
+            {
+                "stop_name": "VINAYAK NAGAR (NEREDMET)",
+                "students": []
+            },
+            {
+                "stop_name": "VENKATAPURAM MAIN ROAD",
                 "students": [
                     {
-                        "student_id": "23WH1A0527",
-                        "student_name": "Indukuri Kanthi",
-                        "pickup_location": "Trends(Beeramguda)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A05M6",
-                        "student_name": "PASHAM MEGHANA",
-                        "pickup_location": "Trends(Beeramguda)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A0449",
-                        "student_name": "KAMBLE SNEHITHA",
-                        "pickup_location": "Trends(Beeramguda)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A0462",
-                        "student_name": "AKUNOORI SHRADHA",
-                        "pickup_location": "Trends(Beeramguda)",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A66C4",
-                        "student_name": "VIBHA MANOMAI POSANNAPETA",
-                        "pickup_location": "Trends(Beeramguda)",
+                        "student_id": "23WH1A0530",
+                        "student_name": "POTULA LAKSHMI KANTA SREE",
+                        "pickup_location": "VENKATAPURAM MAIN ROAD",
                         "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "UPPAL RING ROAD",
-                "students": []
-            },
-            {
-                "stop_name": "UPPAL depot",
+                "stop_name": "USHA MULLAPUDI ARCH",
                 "students": [
                     {
-                        "student_id": "25WH1A04C8",
-                        "student_name": "THUNIKI BHAVANA",
-                        "pickup_location": "UPPAL depot",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A05X3",
-                        "student_name": "CHARKA CHERISHMA",
-                        "pickup_location": "UPPAL depot",
+                        "student_id": "24WH1A0403",
+                        "student_name": "PENUMATCHA SARAYU",
+                        "pickup_location": "USHA MULLAPUDI ARCH",
                         "bus_id": 0
                     }
                 ]
-            },
-            {
-                "stop_name": "Tarnaka",
-                "students": [
-                    {
-                        "student_id": "23WH1A05A2",
-                        "student_name": "Mohammaed Muskan",
-                        "pickup_location": "Tarnaka",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A0515",
-                        "student_name": "Telaprolu Savya",
-                        "pickup_location": "Tarnaka",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "22WH1A1272",
-                        "student_name": "LABALA LAXMI VARSHITHA",
-                        "pickup_location": "Tarnaka",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A05Z0",
-                        "student_name": "RASALA SAMSTHUTHA",
-                        "pickup_location": "Tarnaka",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "TADBUND",
-                "students": []
-            },
-            {
-                "stop_name": "PARADISE",
-                "students": []
-            },
-            {
-                "stop_name": "PRAGATI NAGAR",
-                "students": []
-            },
-            {
-                "stop_name": "samsung showroom",
-                "students": []
-            },
-            {
-                "stop_name": "kohinoor restaurant",
-                "students": []
-            },
-            {
-                "stop_name": "cinetown",
-                "students": []
             },
             {
                 "stop_name": "agra sweets gajularamaram",
@@ -295,307 +152,105 @@
                 ]
             },
             {
-                "stop_name": "USHA MULLAPUDI ARCH",
-                "students": [
-                    {
-                        "student_id": "24WH1A0403",
-                        "student_name": "PENUMATCHA SARAYU",
-                        "pickup_location": "USHA MULLAPUDI ARCH",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "VENKATAPURAM MAIN ROAD",
-                "students": [
-                    {
-                        "student_id": "23WH1A0530",
-                        "student_name": "POTULA LAKSHMI KANTA SREE",
-                        "pickup_location": "VENKATAPURAM MAIN ROAD",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "VINAYAK NAGAR (NEREDMET)",
+                "stop_name": "cinetown",
                 "students": []
             },
             {
-                "stop_name": "NEREDMET OLD POLICE STN",
+                "stop_name": "kohinoor restaurant",
                 "students": []
             },
             {
-                "stop_name": "Navya colony road(Beeramguda)",
+                "stop_name": "samsung showroom",
                 "students": []
             },
             {
-                "stop_name": "NIZAMPET X ROAD",
-                "students": [
-                    {
-                        "student_id": "23WH1A0579",
-                        "student_name": "PITHANI SHAMITHA",
-                        "pickup_location": "NIZAMPET X ROAD",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "NIZAMPET",
-                "students": [
-                    {
-                        "student_id": "25WH1A05H0",
-                        "student_name": "Cherukupalli Sri Vaishnavi",
-                        "pickup_location": "NIZAMPET",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "NAGARAM",
-                "students": [
-                    {
-                        "student_id": "22WH1A05F0",
-                        "student_name": "BHUKYA BHAVANA",
-                        "pickup_location": "NAGARAM",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "24WH1A0540",
-                        "student_name": "RUTHWIKA THOTA",
-                        "pickup_location": "NAGARAM",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A05H4",
-                        "student_name": "PUTREVU SATYA SAHITHI",
-                        "pickup_location": "NAGARAM",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A6658",
-                        "student_name": "Malka Sahaja",
-                        "pickup_location": "NAGARAM",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "DAMMAIGUDA",
-                "students": [
-                    {
-                        "student_id": "22WH1A0454",
-                        "student_name": "Nagula Harshitha",
-                        "pickup_location": "DAMMAIGUDA",
-                        "bus_id": 0
-                    },
-                    {
-                        "student_id": "25WH1A0450",
-                        "student_name": "THARUNI NAGULA",
-                        "pickup_location": "DAMMAIGUDA",
-                        "bus_id": 0
-                    }
-                ]
-            },
-            {
-                "stop_name": "COLLEGE CAMPUS",
-                "students": []
-            }
-        ]
-    },
-    "1": {
-        "distance": 164,
-        "num_students": 50,
-        "capacity": 50,
-        "stops": [
-            {
-                "stop_name": "COLLEGE CAMPUS",
+                "stop_name": "PRAGATI NAGAR",
                 "students": []
             },
             {
-                "stop_name": "Greenland hotel",
-                "students": [
-                    {
-                        "student_id": "23WH1A1271",
-                        "student_name": "Mantri Trupthi",
-                        "pickup_location": "Greenland hotel",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "23WH1A0578",
-                        "student_name": "VARADALA DEEPTHI MADHURI",
-                        "pickup_location": "Greenland hotel",
-                        "bus_id": 1
-                    }
-                ]
-            },
-            {
-                "stop_name": "KHAIRATHABAD X ROAD",
-                "students": [
-                    {
-                        "student_id": "23WH1A0431",
-                        "student_name": "Reddy Poojitha",
-                        "pickup_location": "KHAIRATHABAD X ROAD",
-                        "bus_id": 1
-                    }
-                ]
-            },
-            {
-                "stop_name": "KING KOTI X ROAD",
-                "students": [
-                    {
-                        "student_id": "23WH1A0513",
-                        "student_name": "BOGATHI SAI DEVI SRI",
-                        "pickup_location": "KING KOTI X ROAD",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A66C2",
-                        "student_name": "ANNU RAMA VAISHNAVI",
-                        "pickup_location": "KING KOTI X ROAD",
-                        "bus_id": 1
-                    }
-                ]
-            },
-            {
-                "stop_name": "NALGONDA X ROAD",
+                "stop_name": "PARADISE",
                 "students": []
             },
             {
-                "stop_name": "Musharambagh",
+                "stop_name": "TADBUND",
+                "students": []
+            },
+            {
+                "stop_name": "Tarnaka",
                 "students": [
                     {
-                        "student_id": "24WH1A05P3",
-                        "student_name": "MALIHA MUBEEN",
-                        "pickup_location": "Musharambagh",
-                        "bus_id": 1
+                        "student_id": "23WH1A05A2",
+                        "student_name": "Mohammaed Muskan",
+                        "pickup_location": "Tarnaka",
+                        "bus_id": 0
                     },
                     {
-                        "student_id": "24WH1A04B9",
-                        "student_name": "PRACHI CHAKRE",
-                        "pickup_location": "Musharambagh",
-                        "bus_id": 1
+                        "student_id": "22WH1A0515",
+                        "student_name": "Telaprolu Savya",
+                        "pickup_location": "Tarnaka",
+                        "bus_id": 0
                     },
                     {
-                        "student_id": "25WH1A0495",
-                        "student_name": "KONDAPURAM DATTA PHANIKESHA TARUNI CHANDRA",
-                        "pickup_location": "Musharambagh",
-                        "bus_id": 1
+                        "student_id": "22WH1A1272",
+                        "student_name": "LABALA LAXMI VARSHITHA",
+                        "pickup_location": "Tarnaka",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A05Z0",
+                        "student_name": "RASALA SAMSTHUTHA",
+                        "pickup_location": "Tarnaka",
+                        "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "DILSUKHNAGAR",
+                "stop_name": "METTUGUDA",
+                "students": []
+            },
+            {
+                "stop_name": "MEHADIPATNAM",
                 "students": [
                     {
-                        "student_id": "23WH1A05D3",
-                        "student_name": "PERUMALLA AKSHITHA",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
+                        "student_id": "24WH1A05AY",
+                        "student_name": "DURGA CHANDANA",
+                        "pickup_location": "MEHADIPATNAM",
+                        "bus_id": 0
                     },
                     {
-                        "student_id": "22WH1A0577",
-                        "student_name": "Navuduri Lakshmi Neeharika",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
+                        "student_id": "22WH1A12A0",
+                        "student_name": "Rabiya Warsi",
+                        "pickup_location": "MEHADIPATNAM",
+                        "bus_id": 0
                     },
                     {
-                        "student_id": "22WH1A0558",
-                        "student_name": "Kandi Nikitha",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "24WH1A0586",
-                        "student_name": "VALLAKAVI SAI DHATHRI",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "24WH1A0522",
-                        "student_name": "YARAMADA SPOORTHY",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A0440",
-                        "student_name": "POREDDY HEMANYA",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A05Z3",
-                        "student_name": "TOORPATI TOORPATI MEDHASVI",
-                        "pickup_location": "DILSUKHNAGAR",
-                        "bus_id": 1
+                        "student_id": "25WH1A6647",
+                        "student_name": "SHAZIA NAZNEEN",
+                        "pickup_location": "MEHADIPATNAM",
+                        "bus_id": 0
                     }
                 ]
             },
             {
-                "stop_name": "astalakshmi arch",
-                "students": [
-                    {
-                        "student_id": "23WH1A05H1",
-                        "student_name": "B.Naga Sharmada",
-                        "pickup_location": "astalakshmi arch",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A0513",
-                        "student_name": "KATTAMURI THANUSREE",
-                        "pickup_location": "astalakshmi arch",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A6678",
-                        "student_name": "CHIRRA TANMAYA SREE",
-                        "pickup_location": "astalakshmi arch",
-                        "bus_id": 1
-                    }
-                ]
+                "stop_name": "MASAB TANK FLYOVER",
+                "students": []
             },
             {
-                "stop_name": "L.B.Nagar",
-                "students": [
-                    {
-                        "student_id": "23WH1A1250",
-                        "student_name": "KOMARAPURI Prashanthi",
-                        "pickup_location": "L.B.Nagar",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "23WH1A05D0",
-                        "student_name": "Ramavath Bhanu Sri Rathod",
-                        "pickup_location": "L.B.Nagar",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A0567",
-                        "student_name": "RANGA AASRITHA",
-                        "pickup_location": "L.B.Nagar",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A05Q5",
-                        "student_name": "PANJUGULA SRI NITHYA",
-                        "pickup_location": "L.B.Nagar",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A6601",
-                        "student_name": "NEHA SHUKLA",
-                        "pickup_location": "L.B.Nagar",
-                        "bus_id": 1
-                    }
-                ]
+                "stop_name": "Pension office(Banjara hills)",
+                "students": []
             },
             {
-                "stop_name": "SAGAR X ROAD",
+                "stop_name": "RAJIV NAGAR",
+                "students": []
+            },
+            {
+                "stop_name": "KALYAN NAGAR",
                 "students": [
                     {
-                        "student_id": "24WH1A0584",
-                        "student_name": "GUDDENKA PRANATHI",
-                        "pickup_location": "SAGAR X ROAD",
-                        "bus_id": 1
+                        "student_id": "23WH1A1212",
+                        "student_name": "LAGISHETTY Harini",
+                        "pickup_location": "KALYAN NAGAR",
+                        "bus_id": 0
                     }
                 ]
             },
@@ -606,65 +261,414 @@
                         "student_id": "25WH1A6632",
                         "student_name": "BATHINI SHRAVANI",
                         "pickup_location": "REHMATH NAGAR",
-                        "bus_id": 1
+                        "bus_id": 0
                     },
                     {
                         "student_id": "25WH1A6682",
                         "student_name": "Jadava Bhargavi",
                         "pickup_location": "REHMATH NAGAR",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "SAGAR X ROAD",
+                "students": [
+                    {
+                        "student_id": "24WH1A0584",
+                        "student_name": "GUDDENKA PRANATHI",
+                        "pickup_location": "SAGAR X ROAD",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "L.B.Nagar",
+                "students": [
+                    {
+                        "student_id": "23WH1A1250",
+                        "student_name": "KOMARAPURI Prashanthi",
+                        "pickup_location": "L.B.Nagar",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "23WH1A05D0",
+                        "student_name": "Ramavath Bhanu Sri Rathod",
+                        "pickup_location": "L.B.Nagar",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A0567",
+                        "student_name": "RANGA AASRITHA",
+                        "pickup_location": "L.B.Nagar",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A05Q5",
+                        "student_name": "PANJUGULA SRI NITHYA",
+                        "pickup_location": "L.B.Nagar",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A6601",
+                        "student_name": "NEHA SHUKLA",
+                        "pickup_location": "L.B.Nagar",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "astalakshmi arch",
+                "students": [
+                    {
+                        "student_id": "23WH1A05H1",
+                        "student_name": "B.Naga Sharmada",
+                        "pickup_location": "astalakshmi arch",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A0513",
+                        "student_name": "KATTAMURI THANUSREE",
+                        "pickup_location": "astalakshmi arch",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A6678",
+                        "student_name": "CHIRRA TANMAYA SREE",
+                        "pickup_location": "astalakshmi arch",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "DILSUKHNAGAR",
+                "students": [
+                    {
+                        "student_id": "23WH1A05D3",
+                        "student_name": "PERUMALLA AKSHITHA",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "22WH1A0577",
+                        "student_name": "Navuduri Lakshmi Neeharika",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "22WH1A0558",
+                        "student_name": "Kandi Nikitha",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "24WH1A0586",
+                        "student_name": "VALLAKAVI SAI DHATHRI",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "24WH1A0522",
+                        "student_name": "YARAMADA SPOORTHY",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A0440",
+                        "student_name": "POREDDY HEMANYA",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A05Z3",
+                        "student_name": "TOORPATI TOORPATI MEDHASVI",
+                        "pickup_location": "DILSUKHNAGAR",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "Musharambagh",
+                "students": [
+                    {
+                        "student_id": "24WH1A05P3",
+                        "student_name": "MALIHA MUBEEN",
+                        "pickup_location": "Musharambagh",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "24WH1A04B9",
+                        "student_name": "PRACHI CHAKRE",
+                        "pickup_location": "Musharambagh",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A0495",
+                        "student_name": "KONDAPURAM DATTA PHANIKESHA TARUNI CHANDRA",
+                        "pickup_location": "Musharambagh",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "NALGONDA X ROAD",
+                "students": []
+            },
+            {
+                "stop_name": "KING KOTI X ROAD",
+                "students": [
+                    {
+                        "student_id": "23WH1A0513",
+                        "student_name": "BOGATHI SAI DEVI SRI",
+                        "pickup_location": "KING KOTI X ROAD",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "25WH1A66C2",
+                        "student_name": "ANNU RAMA VAISHNAVI",
+                        "pickup_location": "KING KOTI X ROAD",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "KHAIRATHABAD X ROAD",
+                "students": [
+                    {
+                        "student_id": "23WH1A0431",
+                        "student_name": "Reddy Poojitha",
+                        "pickup_location": "KHAIRATHABAD X ROAD",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "Greenland hotel",
+                "students": [
+                    {
+                        "student_id": "23WH1A1271",
+                        "student_name": "Mantri Trupthi",
+                        "pickup_location": "Greenland hotel",
+                        "bus_id": 0
+                    },
+                    {
+                        "student_id": "23WH1A0578",
+                        "student_name": "VARADALA DEEPTHI MADHURI",
+                        "pickup_location": "Greenland hotel",
+                        "bus_id": 0
+                    }
+                ]
+            },
+            {
+                "stop_name": "Diamond point X roads",
+                "students": []
+            },
+            {
+                "stop_name": "COLLEGE CAMPUS",
+                "students": []
+            }
+        ]
+    },
+    "1": {
+        "distance": 155,
+        "num_students": 45,
+        "capacity": 50,
+        "stops": [
+            {
+                "stop_name": "COLLEGE CAMPUS",
+                "students": []
+            },
+            {
+                "stop_name": "Banjara hills (Road no:12)",
+                "students": [
+                    {
+                        "student_id": "24WH1A05C9",
+                        "student_name": "HARSHIKA KUNAPAREDDI",
+                        "pickup_location": "Banjara hills (Road no:12)",
                         "bus_id": 1
                     }
                 ]
             },
             {
-                "stop_name": "KALYAN NAGAR",
+                "stop_name": "JUBLI HILLS CHECK POST",
                 "students": [
                     {
-                        "student_id": "23WH1A1212",
-                        "student_name": "LAGISHETTY Harini",
-                        "pickup_location": "KALYAN NAGAR",
-                        "bus_id": 1
-                    }
-                ]
-            },
-            {
-                "stop_name": "RAJIV NAGAR",
-                "students": []
-            },
-            {
-                "stop_name": "Pension office(Banjara hills)",
-                "students": []
-            },
-            {
-                "stop_name": "MASAB TANK FLYOVER",
-                "students": []
-            },
-            {
-                "stop_name": "MEHADIPATNAM",
-                "students": [
-                    {
-                        "student_id": "24WH1A05AY",
-                        "student_name": "DURGA CHANDANA",
-                        "pickup_location": "MEHADIPATNAM",
+                        "student_id": "23WH1A0230",
+                        "student_name": "HARSHITHA KANUMURI",
+                        "pickup_location": "JUBLI HILLS CHECK POST",
                         "bus_id": 1
                     },
                     {
-                        "student_id": "22WH1A12A0",
-                        "student_name": "Rabiya Warsi",
-                        "pickup_location": "MEHADIPATNAM",
-                        "bus_id": 1
-                    },
-                    {
-                        "student_id": "25WH1A6647",
-                        "student_name": "SHAZIA NAZNEEN",
-                        "pickup_location": "MEHADIPATNAM",
+                        "student_id": "22WH1A0467",
+                        "student_name": "Pechhitti Jayasri",
+                        "pickup_location": "JUBLI HILLS CHECK POST",
                         "bus_id": 1
                     }
                 ]
             },
             {
-                "stop_name": "METTUGUDA",
+                "stop_name": "KOMPALLY",
+                "students": [
+                    {
+                        "student_id": "23WH1A1285",
+                        "student_name": "Mamidi Adithi",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "23WH1A0403",
+                        "student_name": "Casula Kavya",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "23WH1A04B3",
+                        "student_name": "Minumula Hyndavi",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "23WH5A1212",
+                        "student_name": "Bolloju Sai Lakshmi Pravallika",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "22WH1A12A7",
+                        "student_name": "PUNURI MEENAKSHI",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "22WH1A05D0",
+                        "student_name": "Bandaru Smriti Rao",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "22WH1A05F7",
+                        "student_name": "Bodepudi Sai Rishitha",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "22WH1A12B9",
+                        "student_name": "Rangayyagari Teja Sri",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A05AU",
+                        "student_name": "KODURI HARIKA REDDY",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A05N6",
+                        "student_name": "PITALE PRIYANKA",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "25WH1A0420",
+                        "student_name": "ARIKA YASHASWETHA",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "22WH1A0571",
+                        "student_name": "Upadhyay Vaishnavi",
+                        "pickup_location": "KOMPALLY",
+                        "bus_id": 1
+                    }
+                ]
+            },
+            {
+                "stop_name": "JYOTHI THEATRE",
                 "students": []
+            },
+            {
+                "stop_name": "LINGAMPALLY X ROADS",
+                "students": []
+            },
+            {
+                "stop_name": "Lingampally (BHEL GATE)",
+                "students": [
+                    {
+                        "student_id": "23WH1A05I7",
+                        "student_name": "Golla Keerti",
+                        "pickup_location": "Lingampally (BHEL GATE)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "23WH1A1214",
+                        "student_name": "Marlapudi Srilatha",
+                        "pickup_location": "Lingampally (BHEL GATE)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A6637",
+                        "student_name": "DUDDALA SRIJA",
+                        "pickup_location": "Lingampally (BHEL GATE)",
+                        "bus_id": 1
+                    }
+                ]
+            },
+            {
+                "stop_name": "Trends(Beeramguda)",
+                "students": [
+                    {
+                        "student_id": "23WH1A0527",
+                        "student_name": "Indukuri Kanthi",
+                        "pickup_location": "Trends(Beeramguda)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A05M6",
+                        "student_name": "PASHAM MEGHANA",
+                        "pickup_location": "Trends(Beeramguda)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A0449",
+                        "student_name": "KAMBLE SNEHITHA",
+                        "pickup_location": "Trends(Beeramguda)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "25WH1A0462",
+                        "student_name": "AKUNOORI SHRADHA",
+                        "pickup_location": "Trends(Beeramguda)",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "25WH1A66C4",
+                        "student_name": "VIBHA MANOMAI POSANNAPETA",
+                        "pickup_location": "Trends(Beeramguda)",
+                        "bus_id": 1
+                    }
+                ]
+            },
+            {
+                "stop_name": "UPPAL RING ROAD",
+                "students": []
+            },
+            {
+                "stop_name": "UPPAL depot",
+                "students": [
+                    {
+                        "student_id": "25WH1A04C8",
+                        "student_name": "THUNIKI BHAVANA",
+                        "pickup_location": "UPPAL depot",
+                        "bus_id": 1
+                    },
+                    {
+                        "student_id": "24WH1A05X3",
+                        "student_name": "CHARKA CHERISHMA",
+                        "pickup_location": "UPPAL depot",
+                        "bus_id": 1
+                    }
+                ]
             },
             {
                 "stop_name": "Sangeeth( Iskon temple)",
@@ -828,7 +832,7 @@
         ]
     },
     "2": {
-        "distance": 193,
+        "distance": 186,
         "num_students": 48,
         "capacity": 50,
         "stops": [
@@ -837,367 +841,370 @@
                 "students": []
             },
             {
-                "stop_name": "Bharat petrolbunk(pragathi Ngr)",
+                "stop_name": "Dmart",
                 "students": [
                     {
-                        "student_id": "24WH1A6612",
-                        "student_name": "GUDURU SRI SAI DHATHRI",
-                        "pickup_location": "Bharat petrolbunk(pragathi Ngr)",
+                        "student_id": "24WH1A05BC",
+                        "student_name": "NAKKA MONISHA",
+                        "pickup_location": "Dmart",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A05M0",
+                        "student_name": "AMUDALA VENKATA VALLI SRI VARSHINI",
+                        "pickup_location": "Dmart",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "Bata Show Room",
+                "stop_name": "KS Bakers",
                 "students": [
                     {
-                        "student_id": "25WH1A05V1",
-                        "student_name": "RACHALA MANOGNA",
-                        "pickup_location": "Bata Show Room",
+                        "student_id": "24WH1A05A9",
+                        "student_name": "LAKSHMI VAISHNAVI CHITTANNOJU",
+                        "pickup_location": "KS Bakers",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "HITECHCITY METRO STN",
+                "stop_name": "KUKATPALLY",
                 "students": [
                     {
-                        "student_id": "25WH1A0244",
-                        "student_name": "Dusa Akshitha",
-                        "pickup_location": "HITECHCITY METRO STN",
+                        "student_id": "23WH1A12C0",
+                        "student_name": "Godugunuri Yashasri",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "23WH1A0496",
+                        "student_name": "Vydya Kavya Sri",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A0218",
+                        "student_name": "PANASAKARLA GITA PHANI SRI HAASA",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05CD",
+                        "student_name": "chittiraju anusha",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A0416",
+                        "student_name": "DUDEY VIJAYA PRABHA NAGA DHARANNI",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A0256",
+                        "student_name": "Kuricheti Sneha",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05D6",
+                        "student_name": "GILLALA DHRUTHIYA",
+                        "pickup_location": "KUKATPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A0407",
+                        "student_name": "GORRIPATI SAHASRA VARSHINI",
+                        "pickup_location": "KUKATPALLY",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "HMT Hills",
+                "stop_name": "KUSHAY GUDA BUS DEPOT",
                 "students": [
                     {
-                        "student_id": "23WH1A0531",
-                        "student_name": "JAMI LEIGHNA",
-                        "pickup_location": "HMT Hills",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A0492",
-                        "student_name": "MANGAPURAM VEEKSHA REDDY",
-                        "pickup_location": "HMT Hills",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A0527",
-                        "student_name": "ADAPA SREE VARSHITHA",
-                        "pickup_location": "HMT Hills",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A05X7",
-                        "student_name": "JANGA AASHIKA",
-                        "pickup_location": "HMT Hills",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A04C0",
-                        "student_name": "CHANDRALEKHA CHAVA",
-                        "pickup_location": "HMT Hills",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A66A8",
-                        "student_name": "KAPARAPU JAHNAVI",
-                        "pickup_location": "HMT Hills",
+                        "student_id": "22WH1A0597",
+                        "student_name": "Chowtapalli Manvitha",
+                        "pickup_location": "KUSHAY GUDA BUS DEPOT",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "3 Monkeys circle (pragathi nagar)",
+                "stop_name": "MOULALI",
                 "students": [
                     {
-                        "student_id": "23WH1A0442",
-                        "student_name": "Paturi Deekshitha Sai",
-                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
+                        "student_id": "23WH1A6614",
+                        "student_name": "M.Vaishnavi Prasad",
+                        "pickup_location": "MOULALI",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "24WH1A0215",
-                        "student_name": "SAJJA PALLAVI SHRUTHI",
-                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
+                        "student_id": "22WH1A0594",
+                        "student_name": "OLETI HARSHITHA",
+                        "pickup_location": "MOULALI",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "25WH1A05T9",
-                        "student_name": "Jesmitha Manogna Ravi",
-                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
+                        "student_id": "25WH1A6697",
+                        "student_name": "Jashwitha",
+                        "pickup_location": "MOULALI",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "ANANDBAGH",
+                "stop_name": "MOTI NAGAR",
                 "students": [
                     {
-                        "student_id": "25WH1A05J5",
-                        "student_name": "MADA BHUVANESHWARI",
-                        "pickup_location": "ANANDBAGH",
+                        "student_id": "23WH1A05D2",
+                        "student_name": "GRANDHE SNIKITHA",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "23WH1A0435",
+                        "student_name": "Vipparthi Priyadarshini",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "23WH1A1277",
+                        "student_name": "Trupti Agrawal",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "23WH1A1276",
+                        "student_name": "Yenumula Meghana",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A0425",
+                        "student_name": "KAMBAM CHARITHA",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A05BG",
+                        "student_name": "KARUMUDI SRI HASITHA REDDY",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A05X6",
+                        "student_name": "TANAAZ",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05L0",
+                        "student_name": "GOPU RUHNVINA",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05BP",
+                        "student_name": "Molleti Lakshmi Pranathi",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A0255",
+                        "student_name": "Konduru Bhavya",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A0499",
+                        "student_name": "PULAVARTHI OLIVIA",
+                        "pickup_location": "MOTI NAGAR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05U8",
+                        "student_name": "POCHAMREDDY SIVESWARI",
+                        "pickup_location": "MOTI NAGAR",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "AMEERPET",
+                "stop_name": "BORABANDA",
                 "students": [
                     {
-                        "student_id": "24WH1A05F0",
-                        "student_name": "DUTTA SHRIYA",
-                        "pickup_location": "AMEERPET",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A05H9",
-                        "student_name": "Aritrika Das",
-                        "pickup_location": "AMEERPET",
+                        "student_id": "22WH1A6650",
+                        "student_name": "MUSKAAN",
+                        "pickup_location": "BORABANDA",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "PUNJAGUTTA",
+                "stop_name": "BOWENPALLY",
                 "students": [
                     {
-                        "student_id": "25WH1A0427",
-                        "student_name": "Bobbity Rupashree Reddy",
-                        "pickup_location": "PUNJAGUTTA",
+                        "student_id": "23WH1A05C1",
+                        "student_name": "Basvannagari Vaishnavbi",
+                        "pickup_location": "BOWENPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "23WH1A12B1",
+                        "student_name": "B. Sowmya",
+                        "pickup_location": "BOWENPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A05A8",
+                        "student_name": "MOHAMMED MEHARUNNISA BEGUM",
+                        "pickup_location": "BOWENPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "24WH1A0521",
+                        "student_name": "SALANDRI SNEHA",
+                        "pickup_location": "BOWENPALLY",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A0497",
+                        "student_name": "Bejjanki Manogna",
+                        "pickup_location": "BOWENPALLY",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "Papi Reddy Nagar(Jagathgiri Gutta)",
+                "stop_name": "TIRUMALGIRI",
                 "students": [
                     {
-                        "student_id": "24WH1A05R9",
-                        "student_name": "TADAKALA TEJASWINI REDDY",
-                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A6629",
-                        "student_name": "KOTHAPALLI SANDHYA",
-                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05A1",
-                        "student_name": "VADLA SHRUTHI",
-                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05P8",
-                        "student_name": "Matti Pranathi",
-                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
+                        "student_id": "25WH1A0478",
+                        "student_name": "MAILARAM MEGHANA",
+                        "pickup_location": "TIRUMALGIRI",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "RADHIKA",
+                "stop_name": "Neredmet X Roads",
                 "students": [
                     {
-                        "student_id": "23WH1A0419",
-                        "student_name": "S.Cynthana",
-                        "pickup_location": "RADHIKA",
+                        "student_id": "23WH1A1237",
+                        "student_name": "J Rakshitha",
+                        "pickup_location": "Neredmet X Roads",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "23WH1A0401",
-                        "student_name": "AKELLA SAI GAYATHRI KEERTHANA",
-                        "pickup_location": "RADHIKA",
+                        "student_id": "25WH1A05Z6",
+                        "student_name": "MANASVI SINGH",
+                        "pickup_location": "Neredmet X Roads",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "AS RAO NAGAR",
+                "stop_name": "PJR Statue(Jagathgiri Gutta)",
                 "students": [
                     {
-                        "student_id": "24WH1A0593",
-                        "student_name": "KAVALI POOJA",
-                        "pickup_location": "AS RAO NAGAR",
+                        "student_id": "23WH1A0257",
+                        "student_name": "VATAMBE THRIVENI",
+                        "pickup_location": "PJR Statue(Jagathgiri Gutta)",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "25WH1A6680",
-                        "student_name": "CHINTAPALLI SREE NIDHI",
-                        "pickup_location": "AS RAO NAGAR",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05BJ",
-                        "student_name": "PASHIKANTI LOHITHA",
-                        "pickup_location": "AS RAO NAGAR",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05T3",
-                        "student_name": "Akiti Sanjana",
-                        "pickup_location": "AS RAO NAGAR",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A6643",
-                        "student_name": "KALIGINEEDI NAGA ANUSHRI",
-                        "pickup_location": "AS RAO NAGAR",
+                        "student_id": "25WH1A05Q6",
+                        "student_name": "TAMMISHETTY BHUDEVI",
+                        "pickup_location": "PJR Statue(Jagathgiri Gutta)",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "ASHOK NAGAR",
+                "stop_name": "RAMANTHAAPUR",
                 "students": [
                     {
-                        "student_id": "23WH1A0482",
-                        "student_name": "Purvisha Jagana",
-                        "pickup_location": "ASHOK NAGAR",
+                        "student_id": "24WH1A05Y3",
+                        "student_name": "SEELAM GEETHIKA",
+                        "pickup_location": "RAMANTHAAPUR",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "23WH1A05G7",
-                        "student_name": "SIMHADRI YUVIKA SAI",
-                        "pickup_location": "ASHOK NAGAR",
+                        "student_id": "24WH1A05Q6",
+                        "student_name": "KUPPA NAGA SAI UDAYA SREE",
+                        "pickup_location": "RAMANTHAAPUR",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "25WH1A0207",
-                        "student_name": "GOLAKOTI SRI LAKSHMI TULASI",
-                        "pickup_location": "ASHOK NAGAR",
+                        "student_id": "24WH1A0525",
+                        "student_name": "NAG VUPPALA DURGASHREE",
+                        "pickup_location": "RAMANTHAAPUR",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "25WH1A0201",
-                        "student_name": "S HARSITHA",
-                        "pickup_location": "ASHOK NAGAR",
+                        "student_id": "24WH1A04B4",
+                        "student_name": "SAHITHI NAGA CHEBIYYAM",
+                        "pickup_location": "RAMANTHAAPUR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A66B6",
+                        "student_name": "KANDLAGUNTA MAHESWARI",
+                        "pickup_location": "RAMANTHAAPUR",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05N7",
+                        "student_name": "THOUTIREDDY SAHASRA",
+                        "pickup_location": "RAMANTHAAPUR",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "BEERAMGUDA",
+                "stop_name": "Ramnagar",
                 "students": [
                     {
-                        "student_id": "23WH1A6661",
-                        "student_name": "SOPPAROLLA SWETHA",
-                        "pickup_location": "BEERAMGUDA",
+                        "student_id": "23WH1A04B0",
+                        "student_name": "Ponaganti Harika",
+                        "pickup_location": "Ramnagar",
                         "bus_id": 2
                     },
                     {
-                        "student_id": "23WH1A1248",
-                        "student_name": "Mamidigari Nishitha",
-                        "pickup_location": "BEERAMGUDA",
+                        "student_id": "22WH1A05I0",
+                        "student_name": "Konderu Nandhini",
+                        "pickup_location": "Ramnagar",
+                        "bus_id": 2
+                    },
+                    {
+                        "student_id": "25WH1A05L3",
+                        "student_name": "CHEMIKALA DEEPIKA",
+                        "pickup_location": "Ramnagar",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "BEERAMMAGUDA",
+                "stop_name": "RTC X ROAD",
                 "students": [
                     {
-                        "student_id": "23WH1A05E9",
-                        "student_name": "PATLOLLA AKSHAYA REDDY",
-                        "pickup_location": "BEERAMMAGUDA",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "23WH1A04B8",
-                        "student_name": "Thirupati Shalini",
-                        "pickup_location": "BEERAMMAGUDA",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A6626",
-                        "student_name": "ERUKALA NIHARIKA",
-                        "pickup_location": "BEERAMMAGUDA",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A04A6",
-                        "student_name": "Kunchala Vyshnavi",
-                        "pickup_location": "BEERAMMAGUDA",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "24WH1A05F4",
-                        "student_name": "BEGARI DIVYA",
-                        "pickup_location": "BEERAMMAGUDA",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A0551",
-                        "student_name": "Pyata Hansika",
-                        "pickup_location": "BEERAMMAGUDA",
+                        "student_id": "23WH1A0404",
+                        "student_name": "Mahankali Priyanka",
+                        "pickup_location": "RTC X ROAD",
                         "bus_id": 2
                     }
                 ]
             },
             {
-                "stop_name": "BHASHYAM SCHOOL",
-                "students": [
-                    {
-                        "student_id": "22WH1A0587",
-                        "student_name": "Abbineni Abhisri",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05C5",
-                        "student_name": "BUDARAPU HAASINI",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A0404",
-                        "student_name": "BANGARU JASRITHA NAGA PRAGNA",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A0586",
-                        "student_name": "GURRAM VENKATA TANVI",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05F7",
-                        "student_name": "KONUKATI AASHRITHA",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A0477",
-                        "student_name": "RAYAPATI SONY SMITHA",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A05F5",
-                        "student_name": "Jonnala Kavya Sree",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "22WH1A0580",
-                        "student_name": "Medepalli Bhavishya Chowdary",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    },
-                    {
-                        "student_id": "25WH1A0441",
-                        "student_name": "javili HANSINI",
-                        "pickup_location": "BHASHYAM SCHOOL",
-                        "bus_id": 2
-                    }
-                ]
+                "stop_name": "Ratnadeep(Beeramguda)",
+                "students": []
+            },
+            {
+                "stop_name": "Bajaj Electronics(chandanagar)",
+                "students": []
             },
             {
                 "stop_name": "Boskin and Robins(Beeramguda)",
@@ -1225,7 +1232,7 @@
         ]
     },
     "4": {
-        "distance": 275,
+        "distance": 216,
         "num_students": 50,
         "capacity": 50,
         "stops": [
@@ -1415,211 +1422,193 @@
                 ]
             },
             {
-                "stop_name": "HAFEEZPET",
+                "stop_name": "GODAVARI HOME",
                 "students": [
                     {
-                        "student_id": "23WH1A0418",
-                        "student_name": "SHAHNAZ",
-                        "pickup_location": "HAFEEZPET",
+                        "student_id": "23WH1A12A5",
+                        "student_name": "Kodali sai sahithi",
+                        "pickup_location": "GODAVARI HOME",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "23WH1A1229",
-                        "student_name": "Valeti malleshwari",
-                        "pickup_location": "HAFEEZPET",
+                        "student_id": "23WH1A0217",
+                        "student_name": "ALLAPURAM BRINDA",
+                        "pickup_location": "GODAVARI HOME",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "23WH1A1287",
-                        "student_name": "UPPATI Mani Kumari",
-                        "pickup_location": "HAFEEZPET",
+                        "student_id": "24WH1A05J6",
+                        "student_name": "NAGULA HARINI",
+                        "pickup_location": "GODAVARI HOME",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "25WH1A05P3",
-                        "student_name": "TAMBALI NIKHITHA",
-                        "pickup_location": "HAFEEZPET",
+                        "student_id": "24WH1A0212",
+                        "student_name": "DASARI SUBBAYYAGARI PRIYA SAGAR",
+                        "pickup_location": "GODAVARI HOME",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "25WH1A05L9",
-                        "student_name": "BHAKTI TAKEY",
-                        "pickup_location": "HAFEEZPET",
+                        "student_id": "24WH1A0254",
+                        "student_name": "KOMMU PAVANI",
+                        "pickup_location": "GODAVARI HOME",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "25WH1A05F3",
+                        "student_name": "SAKETI JHANSI RANI",
+                        "pickup_location": "GODAVARI HOME",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A0520",
+                        "student_name": "ADEDALA SHARON VASHINI",
+                        "pickup_location": "GODAVARI HOME",
                         "bus_id": 4
                     }
                 ]
             },
             {
-                "stop_name": "MIYAPUR ALLWYN COLONY X ROAD",
+                "stop_name": "SUCHITHRA",
                 "students": [
                     {
-                        "student_id": "23WH1A6654",
-                        "student_name": "Gundumitnala VamsiPriya",
-                        "pickup_location": "MIYAPUR ALLWYN COLONY X ROAD",
+                        "student_id": "23WH1A0517",
+                        "student_name": "PERUKA SARAH SAMEERA",
+                        "pickup_location": "SUCHITHRA",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "22WH1A04C2",
-                        "student_name": "K. Yaamini Padma Reddy",
-                        "pickup_location": "MIYAPUR ALLWYN COLONY X ROAD",
+                        "student_id": "23WH1A05B5",
+                        "student_name": "Erry Nischala Reddy",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "22WH1A0432",
+                        "student_name": "R LAKSHMI TULASI",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "22WH1A05E4",
+                        "student_name": "ALLORI DEEKSHITHA",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A0552",
+                        "student_name": "Tummanapalli Keerthi",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "25WH1A05G1",
+                        "student_name": "ASMA JAHANGEER NOOR BASHA",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "25WH1A0261",
+                        "student_name": "Tridandapani Dhruthi",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "22WH1A0586",
+                        "student_name": "Celina Saini",
+                        "pickup_location": "SUCHITHRA",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A05B6",
+                        "student_name": "SOMAGONI RITIKA",
+                        "pickup_location": "SUCHITHRA",
                         "bus_id": 4
                     }
                 ]
             },
             {
-                "stop_name": "MIYAPUR",
+                "stop_name": "SHAPUR VEGETABLE MARKET",
                 "students": [
                     {
-                        "student_id": "23WH1A0519",
-                        "student_name": "KOLASANI VYSHNAVI",
-                        "pickup_location": "MIYAPUR",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "23WH1A1230",
-                        "student_name": "Doddi Sai Gnana Lahari",
-                        "pickup_location": "MIYAPUR",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "25WH1A05C8",
-                        "student_name": "DAMARLA SRIDIVYA",
-                        "pickup_location": "MIYAPUR",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "23WH1A0588",
-                        "student_name": "Mudunuri Lakshmi Sravya",
-                        "pickup_location": "MIYAPUR",
+                        "student_id": "23WH1A0508",
+                        "student_name": "POTHULA TEENA PRANATHI",
+                        "pickup_location": "SHAPUR VEGETABLE MARKET",
                         "bus_id": 4
                     }
                 ]
             },
             {
-                "stop_name": "MADINAGUDA (Mythrinagar)",
+                "stop_name": "SANATH NAGAR",
                 "students": [
                     {
-                        "student_id": "23WH1A0546",
-                        "student_name": "YATTAPU VAISHNAVI",
-                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "student_id": "22WH1A05B0",
+                        "student_name": "Madala Vijaya Reshma",
+                        "pickup_location": "SANATH NAGAR",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "24WH1A05Z0",
-                        "student_name": "Patlolla Jahnavi",
-                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "student_id": "24WH1A0481",
+                        "student_name": "MANUPATI PUSHPA",
+                        "pickup_location": "SANATH NAGAR",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "24WH1A04B2",
-                        "student_name": "VATSAVAYA SRI VEDA",
-                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "student_id": "24WH1A0562",
+                        "student_name": "MOGILI SUKRUTI",
+                        "pickup_location": "SANATH NAGAR",
                         "bus_id": 4
                     },
                     {
-                        "student_id": "25WH1A0410",
-                        "student_name": "PULABALA LAKSHMI NARINI",
-                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "student_id": "25WH1A05Z4",
+                        "student_name": "TATINI BRAHMANI",
+                        "pickup_location": "SANATH NAGAR",
                         "bus_id": 4
                     }
                 ]
             },
             {
-                "stop_name": "Lalapet",
+                "stop_name": "BALKAMPET",
                 "students": [
                     {
-                        "student_id": "25WH1A0438",
-                        "student_name": "KAPURE SWATHI",
-                        "pickup_location": "Lalapet",
+                        "student_id": "23WH1A12A8",
+                        "student_name": "Pendyala Vishnu Priya",
+                        "pickup_location": "BALKAMPET",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A0577",
+                        "student_name": "AFIA REFAL",
+                        "pickup_location": "BALKAMPET",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A0255",
+                        "student_name": "PATURU SRAVYA",
+                        "pickup_location": "BALKAMPET",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "24WH1A05V3",
+                        "student_name": "DIDDALA TARA JYOTHI",
+                        "pickup_location": "BALKAMPET",
+                        "bus_id": 4
+                    },
+                    {
+                        "student_id": "25WH1A6646",
+                        "student_name": "RANGA AKSHAYA SHRI",
+                        "pickup_location": "BALKAMPET",
                         "bus_id": 4
                     }
                 ]
             },
             {
-                "stop_name": "Krupa complex",
-                "students": []
-            },
-            {
-                "stop_name": "KUSHAY GUDA \u00e2\u20ac\u201c CHARLLA PALLIX ROAD",
-                "students": []
-            },
-            {
-                "stop_name": "KUSHAY GUDA CHARLLA PALLI XROAD",
+                "stop_name": "BOLLARAM MAIN ROAD",
                 "students": [
                     {
-                        "student_id": "24WH1A6619",
-                        "student_name": "GOLI ANUSHA",
-                        "pickup_location": "KUSHAY GUDA CHARLLA PALLI XROAD",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "25WH1A05X3",
-                        "student_name": "VADDEPALLY SRINIDHI",
-                        "pickup_location": "KUSHAY GUDA CHARLLA PALLI XROAD",
-                        "bus_id": 4
-                    }
-                ]
-            },
-            {
-                "stop_name": "KPHB 9 PHASE",
-                "students": [
-                    {
-                        "student_id": "23WH1A0486",
-                        "student_name": "ALAPATI VAIBHAWI",
-                        "pickup_location": "KPHB 9 PHASE",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "23WH1A0509",
-                        "student_name": "TIYYAGURA SAI SIRI",
-                        "pickup_location": "KPHB 9 PHASE",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "24WH1A0583",
-                        "student_name": "CHALLAGUNDLA CHARVI",
-                        "pickup_location": "KPHB 9 PHASE",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "25WH1A0458",
-                        "student_name": "SAVARAM LEKHANA LAKSHMI",
-                        "pickup_location": "KPHB 9 PHASE",
-                        "bus_id": 4
-                    }
-                ]
-            },
-            {
-                "stop_name": "Gokul Plots",
-                "students": [
-                    {
-                        "student_id": "24WH1A0597",
-                        "student_name": "RAMU PUJITHA",
-                        "pickup_location": "Gokul Plots",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "24WH1A0515",
-                        "student_name": "NADIMPALLI SRI NAVYA",
-                        "pickup_location": "Gokul Plots",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "24WH1A05R6",
-                        "student_name": "MULAGAPATY SANJANA",
-                        "pickup_location": "Gokul Plots",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "25WH1A04C2",
-                        "student_name": "VASA SAI SATHYA SHIVANI",
-                        "pickup_location": "Gokul Plots",
-                        "bus_id": 4
-                    },
-                    {
-                        "student_id": "25WH1A6644",
-                        "student_name": "DEVARAKONDA ANJALI",
-                        "pickup_location": "Gokul Plots",
+                        "student_id": "24WH1A0591",
+                        "student_name": "POTULA LAKSHMI NAGA SREE",
+                        "pickup_location": "BOLLARAM MAIN ROAD",
                         "bus_id": 4
                     }
                 ]
@@ -1646,7 +1635,7 @@
         ]
     },
     "6": {
-        "distance": 188,
+        "distance": 178,
         "num_students": 50,
         "capacity": 50,
         "stops": [
@@ -1655,171 +1644,133 @@
                 "students": []
             },
             {
-                "stop_name": "Diamond point(DPS school)",
-                "students": []
-            },
-            {
-                "stop_name": "BOWENPALLY MARKET",
+                "stop_name": "Girinagar(IDPL)",
                 "students": [
                     {
-                        "student_id": "23WH1A1219",
-                        "student_name": "AADHIMULAM SWAPNA",
-                        "pickup_location": "BOWENPALLY MARKET",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "23WH1A0589",
-                        "student_name": "siddamsetti Anvitha",
-                        "pickup_location": "BOWENPALLY MARKET",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "24WH1A0489",
-                        "student_name": "VEERAMALLY HASINI",
-                        "pickup_location": "BOWENPALLY MARKET",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A05L2",
-                        "student_name": "Gandhe Sai Shreshta",
-                        "pickup_location": "BOWENPALLY MARKET",
+                        "student_id": "24WH1A0243",
+                        "student_name": "N RAVI CHANDANA",
+                        "pickup_location": "Girinagar(IDPL)",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "SURYA TEMPLE ROAD",
-                "students": []
-            },
-            {
-                "stop_name": "Sangareddy",
+                "stop_name": "\"Sanjaypuri Colony",
                 "students": [
                     {
-                        "student_id": "23WH1A0211",
-                        "student_name": "GOUDICHERLA KEERTHANA",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "23WH1A0470",
-                        "student_name": "Matam Ananya",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "24WH1A05P9",
-                        "student_name": "MAMIDI VASAVI",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A05T5",
-                        "student_name": "DHARAVATH HARSHITHA",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A0460",
-                        "student_name": "KOTHAGOLLA MANOGNA",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A0466",
-                        "student_name": "GOUDICHERLA DEEPTHI NEELOTHPALA",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "24WH1A0236",
-                        "student_name": "Machepally yashashwini",
-                        "pickup_location": "Sangareddy",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "22WH1A0462",
-                        "student_name": "Bairi Divya Bhavani",
-                        "pickup_location": "Sangareddy",
+                        "student_id": "25WH1A05W5",
+                        "student_name": "TATIKONDA DARSHANA",
+                        "pickup_location": "\"Sanjaypuri Colony",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "SANGAREDDY X ROAD",
+                "stop_name": "\"agra sweets",
                 "students": [
                     {
-                        "student_id": "23WH1A0416",
-                        "student_name": "Thonduru Sanjana",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "24WH1A05L6",
+                        "student_name": "MEKALA SOWJANYA",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "23WH1A0205",
-                        "student_name": "Banoth Anu",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "24WH1A05P2",
+                        "student_name": "KURUSETTI VENNELA",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "23WH1A05F6",
-                        "student_name": "ALAMPALLY LAHARI",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "25WH1A04B3",
+                        "student_name": "ADAPA KAVYA SREE",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "22WH1A1214",
-                        "student_name": "BATHINI PRADEEPTHI",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "25WH1A05F1",
+                        "student_name": "CHINTA NAVYA",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "24WH1A04A6",
-                        "student_name": "RAM REDDY GARI SHLOKA REDDY",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "25WH1A05P4",
+                        "student_name": "DUNNA POOJITHA",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "24WH1A05AQ",
-                        "student_name": "PATLOLLA AKSHARA SAI",
-                        "pickup_location": "SANGAREDDY X ROAD",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A0546",
-                        "student_name": "PATEL ASHWITHA",
-                        "pickup_location": "SANGAREDDY X ROAD",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A04C4",
-                        "student_name": "MALEESE LIKHITHA SREE",
-                        "pickup_location": "SANGAREDDY X ROAD",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A0523",
-                        "student_name": "BACHOLLA MANOJA",
-                        "pickup_location": "SANGAREDDY X ROAD",
+                        "student_id": "25WH1A6683",
+                        "student_name": "UNGUTURI PRAGHNYA",
+                        "pickup_location": "\"agra sweets",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "ISNAPUR",
-                "students": []
-            },
-            {
-                "stop_name": "HYDERNAGAR",
+                "stop_name": "\"APHB Colony Arch",
                 "students": [
                     {
-                        "student_id": "25WH1A0522",
-                        "student_name": "SESETTI BRAHMANI",
-                        "pickup_location": "HYDERNAGAR",
+                        "student_id": "23WH1A05F7",
+                        "student_name": "CHAGANTIPATI LAKSHMI RASAGNA PRIYA",
+                        "pickup_location": "\"APHB Colony Arch",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A6618",
-                        "student_name": "CHEKURI ROHITHA RAGHAVA GAYATHRI",
-                        "pickup_location": "HYDERNAGAR",
+                        "student_id": "21WH1A0483",
+                        "student_name": "Sala Pavani",
+                        "pickup_location": "\"APHB Colony Arch",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "24WH1A05X0",
+                        "student_name": "MUNUGOTI AMULYA",
+                        "pickup_location": "\"APHB Colony Arch",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A0426",
+                        "student_name": "CHOCHIPATI SNEHA",
+                        "pickup_location": "\"APHB Colony Arch",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A05A7",
+                        "student_name": "SEELAM VENKATA NAINIKA",
+                        "pickup_location": "\"APHB Colony Arch",
+                        "bus_id": 6
+                    }
+                ]
+            },
+            {
+                "stop_name": "HAL",
+                "students": [
+                    {
+                        "student_id": "23WH1A1288",
+                        "student_name": "Thota Shravya",
+                        "pickup_location": "HAL",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "24WH1A0437",
+                        "student_name": "TOOLABANDI SHANMUKHA PRIYA",
+                        "pickup_location": "HAL",
+                        "bus_id": 6
+                    }
+                ]
+            },
+            {
+                "stop_name": "IDPL (NTR statue)",
+                "students": [
+                    {
+                        "student_id": "25WH1A0565",
+                        "student_name": "NAGIREDDY YOSHITHA",
+                        "pickup_location": "IDPL (NTR statue)",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A6674",
+                        "student_name": "GUNUPUTI LAKSHMI PRANATHI",
+                        "pickup_location": "IDPL (NTR statue)",
                         "bus_id": 6
                     }
                 ]
@@ -1890,139 +1841,173 @@
                 ]
             },
             {
-                "stop_name": "IDPL (NTR statue)",
+                "stop_name": "HYDERNAGAR",
                 "students": [
                     {
-                        "student_id": "25WH1A0565",
-                        "student_name": "NAGIREDDY YOSHITHA",
-                        "pickup_location": "IDPL (NTR statue)",
+                        "student_id": "25WH1A0522",
+                        "student_name": "SESETTI BRAHMANI",
+                        "pickup_location": "HYDERNAGAR",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A6674",
-                        "student_name": "GUNUPUTI LAKSHMI PRANATHI",
-                        "pickup_location": "IDPL (NTR statue)",
+                        "student_id": "25WH1A6618",
+                        "student_name": "CHEKURI ROHITHA RAGHAVA GAYATHRI",
+                        "pickup_location": "HYDERNAGAR",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "HAL",
+                "stop_name": "ISNAPUR",
+                "students": []
+            },
+            {
+                "stop_name": "SANGAREDDY X ROAD",
                 "students": [
                     {
-                        "student_id": "23WH1A1288",
-                        "student_name": "Thota Shravya",
-                        "pickup_location": "HAL",
+                        "student_id": "23WH1A0416",
+                        "student_name": "Thonduru Sanjana",
+                        "pickup_location": "SANGAREDDY X ROAD",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "24WH1A0437",
-                        "student_name": "TOOLABANDI SHANMUKHA PRIYA",
-                        "pickup_location": "HAL",
+                        "student_id": "23WH1A0205",
+                        "student_name": "Banoth Anu",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "23WH1A05F6",
+                        "student_name": "ALAMPALLY LAHARI",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "22WH1A1214",
+                        "student_name": "BATHINI PRADEEPTHI",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "24WH1A04A6",
+                        "student_name": "RAM REDDY GARI SHLOKA REDDY",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "24WH1A05AQ",
+                        "student_name": "PATLOLLA AKSHARA SAI",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A0546",
+                        "student_name": "PATEL ASHWITHA",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A04C4",
+                        "student_name": "MALEESE LIKHITHA SREE",
+                        "pickup_location": "SANGAREDDY X ROAD",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A0523",
+                        "student_name": "BACHOLLA MANOJA",
+                        "pickup_location": "SANGAREDDY X ROAD",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "\"APHB Colony Arch",
+                "stop_name": "Sangareddy",
                 "students": [
                     {
-                        "student_id": "23WH1A05F7",
-                        "student_name": "CHAGANTIPATI LAKSHMI RASAGNA PRIYA",
-                        "pickup_location": "\"APHB Colony Arch",
+                        "student_id": "23WH1A0211",
+                        "student_name": "GOUDICHERLA KEERTHANA",
+                        "pickup_location": "Sangareddy",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "21WH1A0483",
-                        "student_name": "Sala Pavani",
-                        "pickup_location": "\"APHB Colony Arch",
+                        "student_id": "23WH1A0470",
+                        "student_name": "Matam Ananya",
+                        "pickup_location": "Sangareddy",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "24WH1A05X0",
-                        "student_name": "MUNUGOTI AMULYA",
-                        "pickup_location": "\"APHB Colony Arch",
+                        "student_id": "24WH1A05P9",
+                        "student_name": "MAMIDI VASAVI",
+                        "pickup_location": "Sangareddy",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A0426",
-                        "student_name": "CHOCHIPATI SNEHA",
-                        "pickup_location": "\"APHB Colony Arch",
+                        "student_id": "25WH1A05T5",
+                        "student_name": "DHARAVATH HARSHITHA",
+                        "pickup_location": "Sangareddy",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A05A7",
-                        "student_name": "SEELAM VENKATA NAINIKA",
-                        "pickup_location": "\"APHB Colony Arch",
+                        "student_id": "25WH1A0460",
+                        "student_name": "KOTHAGOLLA MANOGNA",
+                        "pickup_location": "Sangareddy",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "25WH1A0466",
+                        "student_name": "GOUDICHERLA DEEPTHI NEELOTHPALA",
+                        "pickup_location": "Sangareddy",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "24WH1A0236",
+                        "student_name": "Machepally yashashwini",
+                        "pickup_location": "Sangareddy",
+                        "bus_id": 6
+                    },
+                    {
+                        "student_id": "22WH1A0462",
+                        "student_name": "Bairi Divya Bhavani",
+                        "pickup_location": "Sangareddy",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "\"agra sweets",
+                "stop_name": "SURYA TEMPLE ROAD",
+                "students": []
+            },
+            {
+                "stop_name": "BOWENPALLY MARKET",
                 "students": [
                     {
-                        "student_id": "24WH1A05L6",
-                        "student_name": "MEKALA SOWJANYA",
-                        "pickup_location": "\"agra sweets",
+                        "student_id": "23WH1A1219",
+                        "student_name": "AADHIMULAM SWAPNA",
+                        "pickup_location": "BOWENPALLY MARKET",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "24WH1A05P2",
-                        "student_name": "KURUSETTI VENNELA",
-                        "pickup_location": "\"agra sweets",
+                        "student_id": "23WH1A0589",
+                        "student_name": "siddamsetti Anvitha",
+                        "pickup_location": "BOWENPALLY MARKET",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A04B3",
-                        "student_name": "ADAPA KAVYA SREE",
-                        "pickup_location": "\"agra sweets",
+                        "student_id": "24WH1A0489",
+                        "student_name": "VEERAMALLY HASINI",
+                        "pickup_location": "BOWENPALLY MARKET",
                         "bus_id": 6
                     },
                     {
-                        "student_id": "25WH1A05F1",
-                        "student_name": "CHINTA NAVYA",
-                        "pickup_location": "\"agra sweets",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A05P4",
-                        "student_name": "DUNNA POOJITHA",
-                        "pickup_location": "\"agra sweets",
-                        "bus_id": 6
-                    },
-                    {
-                        "student_id": "25WH1A6683",
-                        "student_name": "UNGUTURI PRAGHNYA",
-                        "pickup_location": "\"agra sweets",
+                        "student_id": "25WH1A05L2",
+                        "student_name": "Gandhe Sai Shreshta",
+                        "pickup_location": "BOWENPALLY MARKET",
                         "bus_id": 6
                     }
                 ]
             },
             {
-                "stop_name": "\"Sanjaypuri Colony",
-                "students": [
-                    {
-                        "student_id": "25WH1A05W5",
-                        "student_name": "TATIKONDA DARSHANA",
-                        "pickup_location": "\"Sanjaypuri Colony",
-                        "bus_id": 6
-                    }
-                ]
-            },
-            {
-                "stop_name": "Girinagar(IDPL)",
-                "students": [
-                    {
-                        "student_id": "24WH1A0243",
-                        "student_name": "N RAVI CHANDANA",
-                        "pickup_location": "Girinagar(IDPL)",
-                        "bus_id": 6
-                    }
-                ]
-            },
-            {
-                "stop_name": "Diamond point X roads",
+                "stop_name": "Diamond point(DPS school)",
                 "students": []
             },
             {
@@ -2818,7 +2803,7 @@
         ]
     },
     "10": {
-        "distance": 176,
+        "distance": 183,
         "num_students": 48,
         "capacity": 50,
         "stops": [
@@ -2827,370 +2812,367 @@
                 "students": []
             },
             {
-                "stop_name": "Dmart",
+                "stop_name": "Bharat petrolbunk(pragathi Ngr)",
                 "students": [
                     {
-                        "student_id": "24WH1A05BC",
-                        "student_name": "NAKKA MONISHA",
-                        "pickup_location": "Dmart",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A05M0",
-                        "student_name": "AMUDALA VENKATA VALLI SRI VARSHINI",
-                        "pickup_location": "Dmart",
+                        "student_id": "24WH1A6612",
+                        "student_name": "GUDURU SRI SAI DHATHRI",
+                        "pickup_location": "Bharat petrolbunk(pragathi Ngr)",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "KS Bakers",
+                "stop_name": "Bata Show Room",
                 "students": [
                     {
-                        "student_id": "24WH1A05A9",
-                        "student_name": "LAKSHMI VAISHNAVI CHITTANNOJU",
-                        "pickup_location": "KS Bakers",
+                        "student_id": "25WH1A05V1",
+                        "student_name": "RACHALA MANOGNA",
+                        "pickup_location": "Bata Show Room",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "KUKATPALLY",
+                "stop_name": "HITECHCITY METRO STN",
                 "students": [
                     {
-                        "student_id": "23WH1A12C0",
-                        "student_name": "Godugunuri Yashasri",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "23WH1A0496",
-                        "student_name": "Vydya Kavya Sri",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A0218",
-                        "student_name": "PANASAKARLA GITA PHANI SRI HAASA",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05CD",
-                        "student_name": "chittiraju anusha",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A0416",
-                        "student_name": "DUDEY VIJAYA PRABHA NAGA DHARANNI",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A0256",
-                        "student_name": "Kuricheti Sneha",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05D6",
-                        "student_name": "GILLALA DHRUTHIYA",
-                        "pickup_location": "KUKATPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A0407",
-                        "student_name": "GORRIPATI SAHASRA VARSHINI",
-                        "pickup_location": "KUKATPALLY",
+                        "student_id": "25WH1A0244",
+                        "student_name": "Dusa Akshitha",
+                        "pickup_location": "HITECHCITY METRO STN",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "KUSHAY GUDA BUS DEPOT",
+                "stop_name": "HMT Hills",
                 "students": [
                     {
-                        "student_id": "22WH1A0597",
-                        "student_name": "Chowtapalli Manvitha",
-                        "pickup_location": "KUSHAY GUDA BUS DEPOT",
+                        "student_id": "23WH1A0531",
+                        "student_name": "JAMI LEIGHNA",
+                        "pickup_location": "HMT Hills",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A0492",
+                        "student_name": "MANGAPURAM VEEKSHA REDDY",
+                        "pickup_location": "HMT Hills",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A0527",
+                        "student_name": "ADAPA SREE VARSHITHA",
+                        "pickup_location": "HMT Hills",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A05X7",
+                        "student_name": "JANGA AASHIKA",
+                        "pickup_location": "HMT Hills",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A04C0",
+                        "student_name": "CHANDRALEKHA CHAVA",
+                        "pickup_location": "HMT Hills",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A66A8",
+                        "student_name": "KAPARAPU JAHNAVI",
+                        "pickup_location": "HMT Hills",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "MOULALI",
+                "stop_name": "3 Monkeys circle (pragathi nagar)",
                 "students": [
                     {
-                        "student_id": "23WH1A6614",
-                        "student_name": "M.Vaishnavi Prasad",
-                        "pickup_location": "MOULALI",
+                        "student_id": "23WH1A0442",
+                        "student_name": "Paturi Deekshitha Sai",
+                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "22WH1A0594",
-                        "student_name": "OLETI HARSHITHA",
-                        "pickup_location": "MOULALI",
+                        "student_id": "24WH1A0215",
+                        "student_name": "SAJJA PALLAVI SHRUTHI",
+                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "25WH1A6697",
-                        "student_name": "Jashwitha",
-                        "pickup_location": "MOULALI",
+                        "student_id": "25WH1A05T9",
+                        "student_name": "Jesmitha Manogna Ravi",
+                        "pickup_location": "3 Monkeys circle (pragathi nagar)",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "MOTI NAGAR",
+                "stop_name": "ANANDBAGH",
                 "students": [
                     {
-                        "student_id": "23WH1A05D2",
-                        "student_name": "GRANDHE SNIKITHA",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "23WH1A0435",
-                        "student_name": "Vipparthi Priyadarshini",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "23WH1A1277",
-                        "student_name": "Trupti Agrawal",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "23WH1A1276",
-                        "student_name": "Yenumula Meghana",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A0425",
-                        "student_name": "KAMBAM CHARITHA",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A05BG",
-                        "student_name": "KARUMUDI SRI HASITHA REDDY",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A05X6",
-                        "student_name": "TANAAZ",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05L0",
-                        "student_name": "GOPU RUHNVINA",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05BP",
-                        "student_name": "Molleti Lakshmi Pranathi",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A0255",
-                        "student_name": "Konduru Bhavya",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A0499",
-                        "student_name": "PULAVARTHI OLIVIA",
-                        "pickup_location": "MOTI NAGAR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05U8",
-                        "student_name": "POCHAMREDDY SIVESWARI",
-                        "pickup_location": "MOTI NAGAR",
+                        "student_id": "25WH1A05J5",
+                        "student_name": "MADA BHUVANESHWARI",
+                        "pickup_location": "ANANDBAGH",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "BORABANDA",
+                "stop_name": "AMEERPET",
                 "students": [
                     {
-                        "student_id": "22WH1A6650",
-                        "student_name": "MUSKAAN",
-                        "pickup_location": "BORABANDA",
+                        "student_id": "24WH1A05F0",
+                        "student_name": "DUTTA SHRIYA",
+                        "pickup_location": "AMEERPET",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A05H9",
+                        "student_name": "Aritrika Das",
+                        "pickup_location": "AMEERPET",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "BOWENPALLY",
+                "stop_name": "PUNJAGUTTA",
                 "students": [
                     {
-                        "student_id": "23WH1A05C1",
-                        "student_name": "Basvannagari Vaishnavbi",
-                        "pickup_location": "BOWENPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "23WH1A12B1",
-                        "student_name": "B. Sowmya",
-                        "pickup_location": "BOWENPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A05A8",
-                        "student_name": "MOHAMMED MEHARUNNISA BEGUM",
-                        "pickup_location": "BOWENPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "24WH1A0521",
-                        "student_name": "SALANDRI SNEHA",
-                        "pickup_location": "BOWENPALLY",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A0497",
-                        "student_name": "Bejjanki Manogna",
-                        "pickup_location": "BOWENPALLY",
+                        "student_id": "25WH1A0427",
+                        "student_name": "Bobbity Rupashree Reddy",
+                        "pickup_location": "PUNJAGUTTA",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "TIRUMALGIRI",
+                "stop_name": "Papi Reddy Nagar(Jagathgiri Gutta)",
                 "students": [
                     {
-                        "student_id": "25WH1A0478",
-                        "student_name": "MAILARAM MEGHANA",
-                        "pickup_location": "TIRUMALGIRI",
+                        "student_id": "24WH1A05R9",
+                        "student_name": "TADAKALA TEJASWINI REDDY",
+                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A6629",
+                        "student_name": "KOTHAPALLI SANDHYA",
+                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05A1",
+                        "student_name": "VADLA SHRUTHI",
+                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05P8",
+                        "student_name": "Matti Pranathi",
+                        "pickup_location": "Papi Reddy Nagar(Jagathgiri Gutta)",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "Neredmet X Roads",
+                "stop_name": "RADHIKA",
                 "students": [
                     {
-                        "student_id": "23WH1A1237",
-                        "student_name": "J Rakshitha",
-                        "pickup_location": "Neredmet X Roads",
+                        "student_id": "23WH1A0419",
+                        "student_name": "S.Cynthana",
+                        "pickup_location": "RADHIKA",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "25WH1A05Z6",
-                        "student_name": "MANASVI SINGH",
-                        "pickup_location": "Neredmet X Roads",
+                        "student_id": "23WH1A0401",
+                        "student_name": "AKELLA SAI GAYATHRI KEERTHANA",
+                        "pickup_location": "RADHIKA",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "PJR Statue(Jagathgiri Gutta)",
+                "stop_name": "AS RAO NAGAR",
                 "students": [
                     {
-                        "student_id": "23WH1A0257",
-                        "student_name": "VATAMBE THRIVENI",
-                        "pickup_location": "PJR Statue(Jagathgiri Gutta)",
+                        "student_id": "24WH1A0593",
+                        "student_name": "KAVALI POOJA",
+                        "pickup_location": "AS RAO NAGAR",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "25WH1A05Q6",
-                        "student_name": "TAMMISHETTY BHUDEVI",
-                        "pickup_location": "PJR Statue(Jagathgiri Gutta)",
+                        "student_id": "25WH1A6680",
+                        "student_name": "CHINTAPALLI SREE NIDHI",
+                        "pickup_location": "AS RAO NAGAR",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05BJ",
+                        "student_name": "PASHIKANTI LOHITHA",
+                        "pickup_location": "AS RAO NAGAR",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05T3",
+                        "student_name": "Akiti Sanjana",
+                        "pickup_location": "AS RAO NAGAR",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A6643",
+                        "student_name": "KALIGINEEDI NAGA ANUSHRI",
+                        "pickup_location": "AS RAO NAGAR",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "RAMANTHAAPUR",
+                "stop_name": "ASHOK NAGAR",
                 "students": [
                     {
-                        "student_id": "24WH1A05Y3",
-                        "student_name": "SEELAM GEETHIKA",
-                        "pickup_location": "RAMANTHAAPUR",
+                        "student_id": "23WH1A0482",
+                        "student_name": "Purvisha Jagana",
+                        "pickup_location": "ASHOK NAGAR",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "24WH1A05Q6",
-                        "student_name": "KUPPA NAGA SAI UDAYA SREE",
-                        "pickup_location": "RAMANTHAAPUR",
+                        "student_id": "23WH1A05G7",
+                        "student_name": "SIMHADRI YUVIKA SAI",
+                        "pickup_location": "ASHOK NAGAR",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "24WH1A0525",
-                        "student_name": "NAG VUPPALA DURGASHREE",
-                        "pickup_location": "RAMANTHAAPUR",
+                        "student_id": "25WH1A0207",
+                        "student_name": "GOLAKOTI SRI LAKSHMI TULASI",
+                        "pickup_location": "ASHOK NAGAR",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "24WH1A04B4",
-                        "student_name": "SAHITHI NAGA CHEBIYYAM",
-                        "pickup_location": "RAMANTHAAPUR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A66B6",
-                        "student_name": "KANDLAGUNTA MAHESWARI",
-                        "pickup_location": "RAMANTHAAPUR",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05N7",
-                        "student_name": "THOUTIREDDY SAHASRA",
-                        "pickup_location": "RAMANTHAAPUR",
+                        "student_id": "25WH1A0201",
+                        "student_name": "S HARSITHA",
+                        "pickup_location": "ASHOK NAGAR",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "Ramnagar",
+                "stop_name": "BEERAMGUDA",
                 "students": [
                     {
-                        "student_id": "23WH1A04B0",
-                        "student_name": "Ponaganti Harika",
-                        "pickup_location": "Ramnagar",
+                        "student_id": "23WH1A6661",
+                        "student_name": "SOPPAROLLA SWETHA",
+                        "pickup_location": "BEERAMGUDA",
                         "bus_id": 10
                     },
                     {
-                        "student_id": "22WH1A05I0",
-                        "student_name": "Konderu Nandhini",
-                        "pickup_location": "Ramnagar",
-                        "bus_id": 10
-                    },
-                    {
-                        "student_id": "25WH1A05L3",
-                        "student_name": "CHEMIKALA DEEPIKA",
-                        "pickup_location": "Ramnagar",
+                        "student_id": "23WH1A1248",
+                        "student_name": "Mamidigari Nishitha",
+                        "pickup_location": "BEERAMGUDA",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "RTC X ROAD",
+                "stop_name": "BEERAMMAGUDA",
                 "students": [
                     {
-                        "student_id": "23WH1A0404",
-                        "student_name": "Mahankali Priyanka",
-                        "pickup_location": "RTC X ROAD",
+                        "student_id": "23WH1A05E9",
+                        "student_name": "PATLOLLA AKSHAYA REDDY",
+                        "pickup_location": "BEERAMMAGUDA",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "23WH1A04B8",
+                        "student_name": "Thirupati Shalini",
+                        "pickup_location": "BEERAMMAGUDA",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A6626",
+                        "student_name": "ERUKALA NIHARIKA",
+                        "pickup_location": "BEERAMMAGUDA",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A04A6",
+                        "student_name": "Kunchala Vyshnavi",
+                        "pickup_location": "BEERAMMAGUDA",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "24WH1A05F4",
+                        "student_name": "BEGARI DIVYA",
+                        "pickup_location": "BEERAMMAGUDA",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A0551",
+                        "student_name": "Pyata Hansika",
+                        "pickup_location": "BEERAMMAGUDA",
                         "bus_id": 10
                     }
                 ]
             },
             {
-                "stop_name": "Ratnadeep(Beeramguda)",
-                "students": []
-            },
-            {
-                "stop_name": "Bajaj Electronics(chandanagar)",
-                "students": []
+                "stop_name": "BHASHYAM SCHOOL",
+                "students": [
+                    {
+                        "student_id": "22WH1A0587",
+                        "student_name": "Abbineni Abhisri",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05C5",
+                        "student_name": "BUDARAPU HAASINI",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A0404",
+                        "student_name": "BANGARU JASRITHA NAGA PRAGNA",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A0586",
+                        "student_name": "GURRAM VENKATA TANVI",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05F7",
+                        "student_name": "KONUKATI AASHRITHA",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A0477",
+                        "student_name": "RAYAPATI SONY SMITHA",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A05F5",
+                        "student_name": "Jonnala Kavya Sree",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "22WH1A0580",
+                        "student_name": "Medepalli Bhavishya Chowdary",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    },
+                    {
+                        "student_id": "25WH1A0441",
+                        "student_name": "javili HANSINI",
+                        "pickup_location": "BHASHYAM SCHOOL",
+                        "bus_id": 10
+                    }
+                ]
             },
             {
                 "stop_name": "COLLEGE CAMPUS",
@@ -3199,8 +3181,8 @@
         ]
     },
     "11": {
-        "distance": 124,
-        "num_students": 38,
+        "distance": 139,
+        "num_students": 35,
         "capacity": 40,
         "stops": [
             {
@@ -3208,264 +3190,270 @@
                 "students": []
             },
             {
-                "stop_name": "GAJULARAMARAM",
+                "stop_name": "BHEL MIG",
                 "students": [
                     {
-                        "student_id": "23WH1A05G3",
-                        "student_name": "ADIFA SANIYA",
-                        "pickup_location": "GAJULARAMARAM",
+                        "student_id": "25WH1A0482",
+                        "student_name": "GAMPA MANUSHREE",
+                        "pickup_location": "BHEL MIG",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "23WH1A6641",
-                        "student_name": "Sania Iqbal",
-                        "pickup_location": "GAJULARAMARAM",
+                        "student_id": "25WH1A0412",
+                        "student_name": "sai Siddani Anwita",
+                        "pickup_location": "BHEL MIG",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "23WH1A0461",
-                        "student_name": "Anshu Bonagiri",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "23WH1A1238",
-                        "student_name": "Maryam Fatima",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "23WH1A6640",
-                        "student_name": "BADDI THANASWI",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A05A2",
-                        "student_name": "VADDUL RAMYA",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0416",
-                        "student_name": "D S K MANOGNYA",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A6671",
-                        "student_name": "GORLA MADHAVI",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05AN",
-                        "student_name": "Tandra Pooja Sresta",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05U4",
-                        "student_name": "VADTHYA ANUSHA",
-                        "pickup_location": "GAJULARAMARAM",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05T6",
-                        "student_name": "Kotapati Varshita",
-                        "pickup_location": "GAJULARAMARAM",
+                        "student_id": "25WH1A05Q9",
+                        "student_name": "ARUGOLLU HARINI",
+                        "pickup_location": "BHEL MIG",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "GODAVARI HOME",
+                "stop_name": "BHEL (LIG)",
                 "students": [
                     {
-                        "student_id": "23WH1A12A5",
-                        "student_name": "Kodali sai sahithi",
-                        "pickup_location": "GODAVARI HOME",
+                        "student_id": "23WH1A05F1",
+                        "student_name": "N.Sri Vidhya",
+                        "pickup_location": "BHEL (LIG)",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "23WH1A0217",
-                        "student_name": "ALLAPURAM BRINDA",
-                        "pickup_location": "GODAVARI HOME",
+                        "student_id": "23WH1A0569",
+                        "student_name": "KOMARAPU PRAGNA SRI",
+                        "pickup_location": "BHEL (LIG)",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "24WH1A05J6",
-                        "student_name": "NAGULA HARINI",
-                        "pickup_location": "GODAVARI HOME",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0212",
-                        "student_name": "DASARI SUBBAYYAGARI PRIYA SAGAR",
-                        "pickup_location": "GODAVARI HOME",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0254",
-                        "student_name": "KOMMU PAVANI",
-                        "pickup_location": "GODAVARI HOME",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05F3",
-                        "student_name": "SAKETI JHANSI RANI",
-                        "pickup_location": "GODAVARI HOME",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0520",
-                        "student_name": "ADEDALA SHARON VASHINI",
-                        "pickup_location": "GODAVARI HOME",
+                        "student_id": "24WH1A05G0",
+                        "student_name": "SAGANTI HASINI",
+                        "pickup_location": "BHEL (LIG)",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "SUCHITHRA",
+                "stop_name": "BHEL Metro enclave(Beeramguda)",
                 "students": [
                     {
-                        "student_id": "23WH1A0517",
-                        "student_name": "PERUKA SARAH SAMEERA",
-                        "pickup_location": "SUCHITHRA",
+                        "student_id": "25WH1A0446",
+                        "student_name": "SATYARAM HASIKA REDDY",
+                        "pickup_location": "BHEL Metro enclave(Beeramguda)",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "23WH1A05B5",
-                        "student_name": "Erry Nischala Reddy",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "22WH1A0432",
-                        "student_name": "R LAKSHMI TULASI",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "22WH1A05E4",
-                        "student_name": "ALLORI DEEKSHITHA",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0552",
-                        "student_name": "Tummanapalli Keerthi",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05G1",
-                        "student_name": "ASMA JAHANGEER NOOR BASHA",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A0261",
-                        "student_name": "Tridandapani Dhruthi",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "22WH1A0586",
-                        "student_name": "Celina Saini",
-                        "pickup_location": "SUCHITHRA",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A05B6",
-                        "student_name": "SOMAGONI RITIKA",
-                        "pickup_location": "SUCHITHRA",
+                        "student_id": "24WH1A0475",
+                        "student_name": "KONETI SUSHMA",
+                        "pickup_location": "BHEL Metro enclave(Beeramguda)",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "SHAPUR VEGETABLE MARKET",
+                "stop_name": "BEERAMMAGUDA-bus 15",
+                "students": []
+            },
+            {
+                "stop_name": "BALANAGAR(FEROZGUDA)",
                 "students": [
                     {
-                        "student_id": "23WH1A0508",
-                        "student_name": "POTHULA TEENA PRANATHI",
-                        "pickup_location": "SHAPUR VEGETABLE MARKET",
+                        "student_id": "23WH1A0489",
+                        "student_name": "Gunna Triveni",
+                        "pickup_location": "BALANAGAR(FEROZGUDA)",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "SANATH NAGAR",
+                "stop_name": "BAHADOORPALLY",
                 "students": [
                     {
-                        "student_id": "22WH1A05B0",
-                        "student_name": "Madala Vijaya Reshma",
-                        "pickup_location": "SANATH NAGAR",
+                        "student_id": "25WH1A6645",
+                        "student_name": "Saggidi Varunika",
+                        "pickup_location": "BAHADOORPALLY",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "24WH1A0481",
-                        "student_name": "MANUPATI PUSHPA",
-                        "pickup_location": "SANATH NAGAR",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0562",
-                        "student_name": "MOGILI SUKRUTI",
-                        "pickup_location": "SANATH NAGAR",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A05Z4",
-                        "student_name": "TATINI BRAHMANI",
-                        "pickup_location": "SANATH NAGAR",
+                        "student_id": "25WH1A66A0",
+                        "student_name": "Nadendla Manasa Venkata Lalitha",
+                        "pickup_location": "BAHADOORPALLY",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "BALKAMPET",
+                "stop_name": "Anutex",
                 "students": [
                     {
-                        "student_id": "23WH1A12A8",
-                        "student_name": "Pendyala Vishnu Priya",
-                        "pickup_location": "BALKAMPET",
+                        "student_id": "23WH1A04A2",
+                        "student_name": "B.A.Keerthi",
+                        "pickup_location": "Anutex",
                         "bus_id": 11
                     },
                     {
-                        "student_id": "24WH1A0577",
-                        "student_name": "AFIA REFAL",
-                        "pickup_location": "BALKAMPET",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A0255",
-                        "student_name": "PATURU SRAVYA",
-                        "pickup_location": "BALKAMPET",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "24WH1A05V3",
-                        "student_name": "DIDDALA TARA JYOTHI",
-                        "pickup_location": "BALKAMPET",
-                        "bus_id": 11
-                    },
-                    {
-                        "student_id": "25WH1A6646",
-                        "student_name": "RANGA AKSHAYA SHRI",
-                        "pickup_location": "BALKAMPET",
+                        "student_id": "25WH1A66B4",
+                        "student_name": "MEMULA HARIKA",
+                        "pickup_location": "Anutex",
                         "bus_id": 11
                     }
                 ]
             },
             {
-                "stop_name": "BOLLARAM MAIN ROAD",
+                "stop_name": "MALKAJGIRI",
                 "students": [
                     {
-                        "student_id": "24WH1A0591",
-                        "student_name": "POTULA LAKSHMI NAGA SREE",
-                        "pickup_location": "BOLLARAM MAIN ROAD",
+                        "student_id": "23WH1A1291",
+                        "student_name": "Mandalika Lakshmi Pranati",
+                        "pickup_location": "MALKAJGIRI",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH5A6607",
+                        "student_name": "Batta Nandini",
+                        "pickup_location": "MALKAJGIRI",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A6689",
+                        "student_name": "BHOOMPALLY TARINI",
+                        "pickup_location": "MALKAJGIRI",
+                        "bus_id": 11
+                    }
+                ]
+            },
+            {
+                "stop_name": "MADINAGUDA(Deepthisrinagar)",
+                "students": [
+                    {
+                        "student_id": "23WH1A05I8",
+                        "student_name": "K.Srividya",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "23WH1A05E1",
+                        "student_name": "POPURI MOUNIKA",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "22WH1A6632",
+                        "student_name": "Bathula Padma Sri",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH1A05J9",
+                        "student_name": "NARAGONI HARSHINI",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A05Z5",
+                        "student_name": "IMMAREDDY IMMAREDDY JASMITHA REDDY",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A05R3",
+                        "student_name": "BATHULA SRINITHA",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH1A05X1",
+                        "student_name": "MOVVA JAYAVARSHINI",
+                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "bus_id": 11
+                    }
+                ]
+            },
+            {
+                "stop_name": "MADINAGUDA (MYHOME)",
+                "students": [
+                    {
+                        "student_id": "22WH1A0520",
+                        "student_name": "Nakka Sahasra Lalitha",
+                        "pickup_location": "MADINAGUDA (MYHOME)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH1A6639",
+                        "student_name": "J DHATHRI",
+                        "pickup_location": "MADINAGUDA (MYHOME)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A66A9",
+                        "student_name": "Raya Susanna Solomon",
+                        "pickup_location": "MADINAGUDA (MYHOME)",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A66C5",
+                        "student_name": "SHAMBHU SAI SHARANYA",
+                        "pickup_location": "MADINAGUDA (MYHOME)",
+                        "bus_id": 11
+                    }
+                ]
+            },
+            {
+                "stop_name": "MADINAGUDA",
+                "students": [
+                    {
+                        "student_id": "24WH1A05W5",
+                        "student_name": "DAMERA HARSHITA",
+                        "pickup_location": "MADINAGUDA",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A0471",
+                        "student_name": "BHAMIDIPATI VENKATA SNIGDHA",
+                        "pickup_location": "MADINAGUDA",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A05BZ",
+                        "student_name": "Chakka Varshitha",
+                        "pickup_location": "MADINAGUDA",
+                        "bus_id": 11
+                    }
+                ]
+            },
+            {
+                "stop_name": "GANGARAM",
+                "students": [
+                    {
+                        "student_id": "24WH1A05X4",
+                        "student_name": "GAYATRI KAMMARI",
+                        "pickup_location": "GANGARAM",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A6605",
+                        "student_name": "DASARI BHARGAVI",
+                        "pickup_location": "GANGARAM",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH1A05Q7",
+                        "student_name": "JALLARAM HASINI SAI",
+                        "pickup_location": "GANGARAM",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "25WH1A05F0",
+                        "student_name": "EMANI KAMAL HASINI",
+                        "pickup_location": "GANGARAM",
+                        "bus_id": 11
+                    },
+                    {
+                        "student_id": "24WH1A05D5",
+                        "student_name": "MADIKONDA MANVITHA",
+                        "pickup_location": "GANGARAM",
                         "bus_id": 11
                     }
                 ]
@@ -3846,8 +3834,8 @@
         ]
     },
     "13": {
-        "distance": 149,
-        "num_students": 41,
+        "distance": 207,
+        "num_students": 44,
         "capacity": 50,
         "stops": [
             {
@@ -3855,270 +3843,282 @@
                 "students": []
             },
             {
-                "stop_name": "BHEL MIG",
+                "stop_name": "GAJULARAMARAM",
                 "students": [
                     {
-                        "student_id": "25WH1A0482",
-                        "student_name": "GAMPA MANUSHREE",
-                        "pickup_location": "BHEL MIG",
+                        "student_id": "23WH1A05G3",
+                        "student_name": "ADIFA SANIYA",
+                        "pickup_location": "GAJULARAMARAM",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "25WH1A0412",
-                        "student_name": "sai Siddani Anwita",
-                        "pickup_location": "BHEL MIG",
+                        "student_id": "23WH1A6641",
+                        "student_name": "Sania Iqbal",
+                        "pickup_location": "GAJULARAMARAM",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "25WH1A05Q9",
-                        "student_name": "ARUGOLLU HARINI",
-                        "pickup_location": "BHEL MIG",
+                        "student_id": "23WH1A0461",
+                        "student_name": "Anshu Bonagiri",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "23WH1A1238",
+                        "student_name": "Maryam Fatima",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "23WH1A6640",
+                        "student_name": "BADDI THANASWI",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "24WH1A05A2",
+                        "student_name": "VADDUL RAMYA",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "24WH1A0416",
+                        "student_name": "D S K MANOGNYA",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A6671",
+                        "student_name": "GORLA MADHAVI",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05AN",
+                        "student_name": "Tandra Pooja Sresta",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05U4",
+                        "student_name": "VADTHYA ANUSHA",
+                        "pickup_location": "GAJULARAMARAM",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05T6",
+                        "student_name": "Kotapati Varshita",
+                        "pickup_location": "GAJULARAMARAM",
                         "bus_id": 13
                     }
                 ]
             },
             {
-                "stop_name": "BHEL (LIG)",
+                "stop_name": "HAFEEZPET",
                 "students": [
                     {
-                        "student_id": "23WH1A05F1",
-                        "student_name": "N.Sri Vidhya",
-                        "pickup_location": "BHEL (LIG)",
+                        "student_id": "23WH1A0418",
+                        "student_name": "SHAHNAZ",
+                        "pickup_location": "HAFEEZPET",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "23WH1A0569",
-                        "student_name": "KOMARAPU PRAGNA SRI",
-                        "pickup_location": "BHEL (LIG)",
+                        "student_id": "23WH1A1229",
+                        "student_name": "Valeti malleshwari",
+                        "pickup_location": "HAFEEZPET",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "24WH1A05G0",
-                        "student_name": "SAGANTI HASINI",
-                        "pickup_location": "BHEL (LIG)",
+                        "student_id": "23WH1A1287",
+                        "student_name": "UPPATI Mani Kumari",
+                        "pickup_location": "HAFEEZPET",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05P3",
+                        "student_name": "TAMBALI NIKHITHA",
+                        "pickup_location": "HAFEEZPET",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05L9",
+                        "student_name": "BHAKTI TAKEY",
+                        "pickup_location": "HAFEEZPET",
                         "bus_id": 13
                     }
                 ]
             },
             {
-                "stop_name": "BHEL Metro enclave(Beeramguda)",
+                "stop_name": "MIYAPUR ALLWYN COLONY X ROAD",
                 "students": [
                     {
-                        "student_id": "25WH1A0446",
-                        "student_name": "SATYARAM HASIKA REDDY",
-                        "pickup_location": "BHEL Metro enclave(Beeramguda)",
+                        "student_id": "23WH1A6654",
+                        "student_name": "Gundumitnala VamsiPriya",
+                        "pickup_location": "MIYAPUR ALLWYN COLONY X ROAD",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "24WH1A0475",
-                        "student_name": "KONETI SUSHMA",
-                        "pickup_location": "BHEL Metro enclave(Beeramguda)",
+                        "student_id": "22WH1A04C2",
+                        "student_name": "K. Yaamini Padma Reddy",
+                        "pickup_location": "MIYAPUR ALLWYN COLONY X ROAD",
                         "bus_id": 13
                     }
                 ]
             },
             {
-                "stop_name": "BEERAMMAGUDA-bus 15",
+                "stop_name": "MIYAPUR",
+                "students": [
+                    {
+                        "student_id": "23WH1A0519",
+                        "student_name": "KOLASANI VYSHNAVI",
+                        "pickup_location": "MIYAPUR",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "23WH1A1230",
+                        "student_name": "Doddi Sai Gnana Lahari",
+                        "pickup_location": "MIYAPUR",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05C8",
+                        "student_name": "DAMARLA SRIDIVYA",
+                        "pickup_location": "MIYAPUR",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "23WH1A0588",
+                        "student_name": "Mudunuri Lakshmi Sravya",
+                        "pickup_location": "MIYAPUR",
+                        "bus_id": 13
+                    }
+                ]
+            },
+            {
+                "stop_name": "MADINAGUDA (Mythrinagar)",
+                "students": [
+                    {
+                        "student_id": "23WH1A0546",
+                        "student_name": "YATTAPU VAISHNAVI",
+                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "24WH1A05Z0",
+                        "student_name": "Patlolla Jahnavi",
+                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "24WH1A04B2",
+                        "student_name": "VATSAVAYA SRI VEDA",
+                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A0410",
+                        "student_name": "PULABALA LAKSHMI NARINI",
+                        "pickup_location": "MADINAGUDA (Mythrinagar)",
+                        "bus_id": 13
+                    }
+                ]
+            },
+            {
+                "stop_name": "Lalapet",
+                "students": [
+                    {
+                        "student_id": "25WH1A0438",
+                        "student_name": "KAPURE SWATHI",
+                        "pickup_location": "Lalapet",
+                        "bus_id": 13
+                    }
+                ]
+            },
+            {
+                "stop_name": "Krupa complex",
                 "students": []
             },
             {
-                "stop_name": "BALANAGAR(FEROZGUDA)",
+                "stop_name": "KUSHAY GUDA \u00e2\u20ac\u201c CHARLLA PALLIX ROAD",
+                "students": []
+            },
+            {
+                "stop_name": "KUSHAY GUDA CHARLLA PALLI XROAD",
                 "students": [
                     {
-                        "student_id": "23WH1A0489",
-                        "student_name": "Gunna Triveni",
-                        "pickup_location": "BALANAGAR(FEROZGUDA)",
+                        "student_id": "24WH1A6619",
+                        "student_name": "GOLI ANUSHA",
+                        "pickup_location": "KUSHAY GUDA CHARLLA PALLI XROAD",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A05X3",
+                        "student_name": "VADDEPALLY SRINIDHI",
+                        "pickup_location": "KUSHAY GUDA CHARLLA PALLI XROAD",
                         "bus_id": 13
                     }
                 ]
             },
             {
-                "stop_name": "BAHADOORPALLY",
+                "stop_name": "KPHB 9 PHASE",
                 "students": [
                     {
-                        "student_id": "25WH1A6645",
-                        "student_name": "Saggidi Varunika",
-                        "pickup_location": "BAHADOORPALLY",
+                        "student_id": "23WH1A0486",
+                        "student_name": "ALAPATI VAIBHAWI",
+                        "pickup_location": "KPHB 9 PHASE",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "25WH1A66A0",
-                        "student_name": "Nadendla Manasa Venkata Lalitha",
-                        "pickup_location": "BAHADOORPALLY",
+                        "student_id": "23WH1A0509",
+                        "student_name": "TIYYAGURA SAI SIRI",
+                        "pickup_location": "KPHB 9 PHASE",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "24WH1A0583",
+                        "student_name": "CHALLAGUNDLA CHARVI",
+                        "pickup_location": "KPHB 9 PHASE",
+                        "bus_id": 13
+                    },
+                    {
+                        "student_id": "25WH1A0458",
+                        "student_name": "SAVARAM LEKHANA LAKSHMI",
+                        "pickup_location": "KPHB 9 PHASE",
                         "bus_id": 13
                     }
                 ]
             },
             {
-                "stop_name": "Anutex",
+                "stop_name": "Gokul Plots",
                 "students": [
                     {
-                        "student_id": "23WH1A04A2",
-                        "student_name": "B.A.Keerthi",
-                        "pickup_location": "Anutex",
+                        "student_id": "24WH1A0597",
+                        "student_name": "RAMU PUJITHA",
+                        "pickup_location": "Gokul Plots",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "25WH1A66B4",
-                        "student_name": "MEMULA HARIKA",
-                        "pickup_location": "Anutex",
-                        "bus_id": 13
-                    }
-                ]
-            },
-            {
-                "stop_name": "MALKAJGIRI",
-                "students": [
-                    {
-                        "student_id": "23WH1A1291",
-                        "student_name": "Mandalika Lakshmi Pranati",
-                        "pickup_location": "MALKAJGIRI",
+                        "student_id": "24WH1A0515",
+                        "student_name": "NADIMPALLI SRI NAVYA",
+                        "pickup_location": "Gokul Plots",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "24WH5A6607",
-                        "student_name": "Batta Nandini",
-                        "pickup_location": "MALKAJGIRI",
+                        "student_id": "24WH1A05R6",
+                        "student_name": "MULAGAPATY SANJANA",
+                        "pickup_location": "Gokul Plots",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "25WH1A6689",
-                        "student_name": "BHOOMPALLY TARINI",
-                        "pickup_location": "MALKAJGIRI",
-                        "bus_id": 13
-                    }
-                ]
-            },
-            {
-                "stop_name": "MADINAGUDA(Deepthisrinagar)",
-                "students": [
-                    {
-                        "student_id": "23WH1A05I8",
-                        "student_name": "K.Srividya",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
+                        "student_id": "25WH1A04C2",
+                        "student_name": "VASA SAI SATHYA SHIVANI",
+                        "pickup_location": "Gokul Plots",
                         "bus_id": 13
                     },
                     {
-                        "student_id": "23WH1A05E1",
-                        "student_name": "POPURI MOUNIKA",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "22WH1A6632",
-                        "student_name": "Bathula Padma Sri",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "24WH1A05J9",
-                        "student_name": "NARAGONI HARSHINI",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A05Z5",
-                        "student_name": "IMMAREDDY IMMAREDDY JASMITHA REDDY",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A05R3",
-                        "student_name": "BATHULA SRINITHA",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "24WH1A05X1",
-                        "student_name": "MOVVA JAYAVARSHINI",
-                        "pickup_location": "MADINAGUDA(Deepthisrinagar)",
-                        "bus_id": 13
-                    }
-                ]
-            },
-            {
-                "stop_name": "MADINAGUDA (MYHOME)",
-                "students": [
-                    {
-                        "student_id": "22WH1A0520",
-                        "student_name": "Nakka Sahasra Lalitha",
-                        "pickup_location": "MADINAGUDA (MYHOME)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "24WH1A6639",
-                        "student_name": "J DHATHRI",
-                        "pickup_location": "MADINAGUDA (MYHOME)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A66A9",
-                        "student_name": "Raya Susanna Solomon",
-                        "pickup_location": "MADINAGUDA (MYHOME)",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A66C5",
-                        "student_name": "SHAMBHU SAI SHARANYA",
-                        "pickup_location": "MADINAGUDA (MYHOME)",
-                        "bus_id": 13
-                    }
-                ]
-            },
-            {
-                "stop_name": "MADINAGUDA",
-                "students": [
-                    {
-                        "student_id": "24WH1A05W5",
-                        "student_name": "DAMERA HARSHITA",
-                        "pickup_location": "MADINAGUDA",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A0471",
-                        "student_name": "BHAMIDIPATI VENKATA SNIGDHA",
-                        "pickup_location": "MADINAGUDA",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A05BZ",
-                        "student_name": "Chakka Varshitha",
-                        "pickup_location": "MADINAGUDA",
-                        "bus_id": 13
-                    }
-                ]
-            },
-            {
-                "stop_name": "GANGARAM",
-                "students": [
-                    {
-                        "student_id": "24WH1A05X4",
-                        "student_name": "GAYATRI KAMMARI",
-                        "pickup_location": "GANGARAM",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A6605",
-                        "student_name": "DASARI BHARGAVI",
-                        "pickup_location": "GANGARAM",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "24WH1A05Q7",
-                        "student_name": "JALLARAM HASINI SAI",
-                        "pickup_location": "GANGARAM",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "25WH1A05F0",
-                        "student_name": "EMANI KAMAL HASINI",
-                        "pickup_location": "GANGARAM",
-                        "bus_id": 13
-                    },
-                    {
-                        "student_id": "24WH1A05D5",
-                        "student_name": "MADIKONDA MANVITHA",
-                        "pickup_location": "GANGARAM",
+                        "student_id": "25WH1A6644",
+                        "student_name": "DEVARAKONDA ANJALI",
+                        "pickup_location": "Gokul Plots",
                         "bus_id": 13
                     }
                 ]
