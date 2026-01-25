@@ -24,6 +24,7 @@ dependencies = [
     { name = "ortools" },
     { name = "pandas" },
     { name = "pyaml" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -32,6 +33,7 @@ requires-dist = [
     { name = "ortools", specifier = ">=9.14.6206" },
     { name = "pandas", specifier = ">=2.3.3" },
     { name = "pyaml", specifier = ">=25.7.0" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
 ]
 
 [[package]]

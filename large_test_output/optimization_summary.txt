@@ -1,0 +1,23 @@
+Generic Bus Route Optimization Results
+========================================
+
+Total Students: 150
+Total Buses Used: 3
+Pickup Locations: 15
+Route Type: depot_to_terminus
+
+Route 1 (Bus_001):
+  Students: 49
+  Terminus: Bachupally
+  Stops: College Campus → Bachupally → Chandanagar → Gachibowli → Hafeezpet
+
+Route 2 (Bus_002):
+  Students: 49
+  Terminus: Chandanagar
+  Stops: College Campus → Bachupally → Chandanagar → Gachibowli → Hafeezpet
+
+Route 3 (Bus_003):
+  Students: 49
+  Terminus: Gachibowli
+  Stops: College Campus → Bachupally → Chandanagar → Gachibowli → Hafeezpet
+

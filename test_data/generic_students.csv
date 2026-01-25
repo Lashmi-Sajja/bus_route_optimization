@@ -1,0 +1,21 @@
+student_id,student_name,pickup_location,year,department
+S001,John Doe,Kondapur,2,CSE
+S002,Jane Smith,Gachibowli,1,ECE
+S003,Mike Johnson,Hitech City,3,MECH
+S004,Sarah Wilson,Madhapur,4,CSE
+S005,David Brown,Kondapur,2,ECE
+S006,Lisa Davis,Gachibowli,3,CSE
+S007,Tom Wilson,Hitech City,1,MECH
+S008,Anna Garcia,Madhapur,4,ECE
+S009,Chris Lee,Kondapur,2,CSE
+S010,Emma Taylor,Gachibowli,1,ECE
+S011,Ryan Clark,Hitech City,3,MECH
+S012,Sophia Martinez,Madhapur,4,CSE
+S013,Alex Johnson,Kondapur,2,ECE
+S014,Olivia Anderson,Gachibowli,3,CSE
+S015,Daniel White,Hitech City,1,MECH
+S016,Isabella Thomas,Madhapur,4,ECE
+S017,Matthew Harris,Kondapur,2,CSE
+S018,Ava Jackson,Gachibowli,3,ECE
+S019,James Martin,Hitech City,1,MECH
+S020,Mia Thompson,Madhapur,4,CSE

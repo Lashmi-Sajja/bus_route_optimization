@@ -1,0 +1,14 @@
+college_info:
+  depot_location: College Campus
+  name: Your College Name
+  total_students: 20
+fleet:
+  bus_capacity: 50
+  bus_details:
+  - bus_id: Bus_001
+    capacity: 50
+    terminus: Auto-assigned terminus 1
+  total_buses: 1
+optimization:
+  max_route_time: 120
+  time_limit_seconds: 300

@@ -1,0 +1,13 @@
+Generic Bus Route Optimization Results
+========================================
+
+Total Students: 20
+Total Buses Used: 1
+Pickup Locations: 4
+Route Type: depot_to_terminus
+
+Route 1 (Bus_001):
+  Students: 20
+  Terminus: Gachibowli
+  Stops: College Campus → Gachibowli → Hitech City → Kondapur → Madhapur
+
