@@ -1,0 +1,184 @@
+1. PROJECT OVERVIEW
+1.1 Context
+A college operates a bus transportation system to facilitate student commute between their residential areas and the campus. The system currently uses 16 buses, each following predetermined routes with designated stops to pick up students in the morning and drop them off in the evening.
+1.2 Current System State
+The existing transportation system has the following characteristics:
+
+Fleet Size: 16 buses actively serving students
+Student Coverage: 606 students are assigned across all routes
+Stop Network: 165 unique stops distributed across various locations
+Known Data: Student assignments per route, arrival times at each stop during morning runs, individual bus capacities, and current route durations
+
+1.3 System Operation Model
+Each bus operates on a depot-to-college model:
+
+Morning Operation: Each bus starts from its designated parking/depot location, visits multiple stops to pick up students, and arrives at the college campus before 9:00 AM
+Evening Operation: The same route is traversed in reverse order - buses depart from college and drop students at their respective stops
+
+This is a one-way routing problem where optimizing the morning route automatically optimizes the evening route due to the symmetrical nature of operations.
+
+2. PROBLEM STATEMENT
+2.1 Primary Objective
+Minimize the average travel time spent by students while ensuring complete coverage and resource utilization.
+The optimization must find route sequences that reduce the cumulative time students spend on buses.
+
+
+2.2 What Needs to be Optimized
+The problem requires determining the optimal sequence of stops for each bus route, where:
+
+Each bus has a fixed starting point (depot which is different for each route)
+Each bus has a fixed ending point (college)
+Each bus must visit all stops assigned to it
+The order of visiting these stops should minimize total travel time
+
+2.3 Scope of Optimization
+
+Route Sequence Optimization: Finding the best order to visit stops within each route
+Stop Locations: Fixed and cannot be changed
+Student Assignments: Initially fixed but may be reconsidered if stops are served by multiple routes
+Fleet Size: All 16 buses must remain operational
+Time Focus: Morning routes only (evening routes automatically follow)
+
+
+3. PROBLEM CONSTRAINTS
+3.1 Hard Constraints (Must be Satisfied)
+3.1.1 Complete Student Coverage
+
+Constraint: Every student among the 606 students must be assigned to exactly one bus route
+Rationale: No student can be left without transportation, and students cannot be split between multiple buses
+Violation Impact: System failure - unserved students
+
+3.1.2 Bus Capacity Limits
+
+Constraint: The number of students assigned to any bus cannot exceed that bus's seating capacity
+Rationale: Physical limitation and safety regulations
+Violation Impact: Overcrowding, safety violations, legal issues
+
+3.1.3 All Buses Must Be Used
+
+Constraint: All 16 buses must be operational and serve at least one route
+Rationale: Resource availability and institutional requirement
+Violation Impact: Underutilization of assets, potential waste of resources
+
+3.1.4 Depot and College as Fixed Points
+
+Constraint: Each route must start from its designated depot location and end at the college campus
+Rationale: Physical infrastructure and operational requirements
+Violation Impact: Logistical impossibility
+
+3.1.5 Stop Visitation Completeness
+
+Constraint: A bus must visit all stops that have at least one student assigned to it for that route
+Rationale: Cannot skip students waiting at stops
+Violation Impact: Students left stranded
+
+3.1.6 Arrival Time Constraint
+
+Constraint: All buses must arrive at college before 9:00 AM (when classes begin)
+Rationale: Academic schedule requirement
+Violation Impact: Students missing classes, institutional disruption
+
+3.1.7 No Stop Repetition
+
+Constraint: Each stop can be visited at most once per route
+Rationale: Efficiency and logical routing
+Violation Impact: Unnecessary time wastage
+
+
+3.2 Soft Constraints (Desirable but Flexible)
+3.2.1 Minimize Backtracking
+
+Constraint: Routes should avoid returning to previously traversed geographic areas
+Rationale: Backtracking increases travel time and fuel consumption
+Flexibility: Minor backtracking acceptable if it significantly improves overall time
+Priority: Medium
+
+
+3.2.2 Minimal Student Reassignment
+
+Constraint: Prefer keeping students on their current assigned routes if possible
+Rationale: Familiarity and reduced communication overhead
+Flexibility: Can be overridden if significant time savings achieved
+Priority: Low
+
+3.2.3 Geographic Clustering
+
+Constraint: Stops in the same geographic area should ideally be served by the same bus
+Rationale: Natural routing efficiency
+Flexibility: Can be violated for optimization purposes
+Priority: Medium
+
+3.2.4 Main Road Preference
+
+Constraint: Where travel times are similar, prefer routes using main roads over narrow streets
+Rationale: Safety, reliability, and ease of navigation
+Flexibility: Time optimization takes priority
+Priority: Low
+
+
+4. PROBLEM CHARACTERISTICS
+4.1 Problem Type
+This is a combinatorial optimization problem, specifically a variant of the Vehicle Routing Problem (VRP) with the following characteristics:
+
+Capacitated: Buses have capacity constraints
+Fixed Fleet: Number of vehicles is predetermined
+Open Route: Routes have different start (depot which is different for each route) and end (college) points
+Single Objective: Primary focus on minimizing travel time
+
+4.2 Problem Complexity
+
+Scale: 606 students, 165 stops, 16 routes
+Computational Complexity: NP-hard for exact solutions
+Solution Space: Factorial complexity per route (n! possible sequences for n stops)
+
+4.3 Graph Representation
+The problem can be modeled as a weighted directed graph:
+
+Nodes: Depot locations (16), stops (165), and college (1) = 182 nodes total
+Edges: Connections between locations where buses can travel
+Edge Weights: Travel time (in minutes) between connected nodes
+Route: A path from depot node → intermediate stop nodes → college node
+
+
+5. OPTIMIZATION METRICS
+5.1 Primary Metric
+Average Student Travel Time: Total sum of all individual student travel times divided by number of students
+Calculation: For each student, calculate the time from when their bus leaves its depot until it reaches college. Average across all 606 students.
+5.2 Secondary Metrics
+5.2.1 Total System Time
+Sum of durations of all 16 bus routes from depot to college
+5.2.2 Maximum Individual Student Time
+The longest travel time experienced by any single student (to identify worst-case scenarios)
+5.2.3 Route Efficiency Ratio
+Comparison of actual route time versus theoretical minimum (straight-line distance converted to time)
+5.2.4 Improvement Percentage
+Percentage reduction in average travel time compared to current system
+
+6. EXPECTED OUTCOMES
+6.1 Quantitative Outcomes
+
+Reduced average student travel time by X%
+Reduced total system operational time by Y%
+Identification of whether current routes are already near-optimal
+
+6.2 Qualitative Outcomes
+
+Clear understanding of optimization potential in the current system
+Data-driven insights for route planning decisions
+Framework for future route adjustments as student demographics change
+
+6.3 Deliverables
+
+Optimized route sequences for each of the 16 buses
+Comparative analysis: current system vs. optimized system
+Visualization of route improvements
+Recommendations for implementation
+
+
+7. PROJECT SCOPE BOUNDARIES
+7.1 In Scope
+
+Morning route optimization (depot to college)
+Stop sequence determination
+Student assignment validation
+Travel time calculation and comparison
