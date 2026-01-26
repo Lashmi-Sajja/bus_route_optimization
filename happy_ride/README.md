@@ -42,9 +42,9 @@ The system relies on the following input files, located in the `happy_ride/data/
 The system operates with a total of **203 unique stops**:
 - **164 student pickup locations** where students need to be collected
 - **1 college campus** (final destination)
-- **38 intermediate waypoints** used in existing routes but without student pickups (including starting points, transit hubs, and landmarks)
+- **38 intermediate waypoints** used in existing routes but without student pickups
 
-These 38 intermediate stops serve as route waypoints and are documented in `data/route_only_stops.csv` with their respective route assignments and stop types (Starting Point, Intermediate Stop, or Ending Point).
+These 38 intermediate stops serve as route waypoints and are documented in `data/route_only_stops.csv` with their respective route assignments and stop types (Starting Point, Intermediate Stop).
 
 ## Output Files
 

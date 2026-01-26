@@ -32,9 +32,14 @@ class DataProcessor:
                 lines = f.readlines()
             
             stops = []
-            for line in lines[2:]:  # Skip header lines
+            for line in lines[1:]:  # Skip header line
                 if line.strip() and ',' in line:
-                    stop = line.split(',')[0].strip()
+                    # Handle quoted stops with commas
+                    if line.startswith('"'):
+                        stop = line.split('",')[0].strip('"')
+                    else:
+                        stop = line.split(',')[0].strip()
+                    
                     if stop and stop != "COLLEGE CAMPUS":
                         stops.append(stop)
             

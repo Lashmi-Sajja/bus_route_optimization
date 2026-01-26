@@ -7,9 +7,9 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 
 ### 1. Problem Modeling Mismatch
 **Issue**: Current code treats this as multi-vehicle CVRP with single depot
-**Reality**: Should be 16 independent single-vehicle routing problems (TSP variants)
+**Reality**: Should be 16 independent single-vehicle open route problems (depot to college)
 **Impact**: Incorrect optimization results, doesn't match real-world route structure
-**Status**: PARTIALLY FIXED - Route iteration added, TSP implementation pending
+**Status**: PARTIALLY FIXED - Route iteration added, open route implementation pending
 
 ### 2. Depot and Route Structure
 **Issue**: Uses college as depot for all routes
@@ -32,7 +32,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 **Status**: NOT IMPLEMENTED
 
 ### 5. Individual Route Optimization Logic
-**Issue**: No TSP solver for individual routes
+**Issue**: No open route solver for individual routes
 **Reality**: Each route needs independent optimization
 **Impact**: Cannot optimize stop sequences within routes
 **Status**: IN PROGRESS - Method signature added, implementation pending
@@ -41,20 +41,29 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 
 ### Current vs Required Data Flow
 **Current**: All stops → Single CVRP → Multi-vehicle solution
-**Required**: Route stops → Individual TSP → Single route optimization → Aggregate results
+**Required**: Route stops → Individual open route optimization → Single route optimization → Aggregate results
 
 ### Missing Data Elements
-- Real coordinates for 165 stops
+- Real coordinates for 165 stops (164 student locations + 1 college)
 - Current route performance baseline
 - Student assignment validation per route
 - Time window constraints per route
 
+## Data Structure Resolution
+
+### Verified Data Structure
+- **165 total locations**: 164 student pickup locations + 1 college campus
+- **Complete coverage**: All student pickup locations are covered by existing routes
+- **No data mismatch**: CSV parsing fixed to handle quoted stop names correctly
+- **37 route-only stops**: Present in route files but have no students (ignored for optimization)
+- **Matrix requirement**: 165 x 165 = 27,225 coordinate pairs for OSRM
+
 ## Implementation Roadmap
 
 ### Immediate Fixes 
-1. **Complete RouteOptimizer TSP implementation**
+1. **Complete RouteOptimizer open route implementation**
    - Add `optimize_single_route()` method
-   - Implement proper open route TSP
+   - Implement proper open route optimization (depot to college)
    - Handle depot-to-college routing
 
 2. **Fix data structure compatibility**
@@ -97,7 +106,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 ## Technical Debt and Risks
 
 ### Current Technical Debt
-- Mixed problem formulations (CVRP + TSP)
+- Mixed problem formulations (CVRP + open route)
 - Inconsistent data structures across modules
 - Synthetic travel time data
 - Missing constraint validation
@@ -118,7 +127,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 ## Next Actions Required
 
 ### Immediate 
-1. Complete TSP implementation in RouteOptimizer
+1. Complete open route implementation in RouteOptimizer
 2. Fix data structure compatibility issues
 3. Add coordinate data for OSRM integration
 4. Test end-to-end functionality
@@ -139,7 +148,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 The current OR implementation has solid infrastructure but requires fundamental fixes to problem modeling and data quality. With focused effort on the identified gaps, the system can deliver practical route optimization results within the planned timeline.
 
 Key success factors:
-- Correct problem formulation (individual TSP vs multi-vehicle CVRP)
+- Correct problem formulation (individual open routes vs multi-vehicle CVRP)
 - Real travel time data (OSRM integration)
 - Proper constraint implementation
 - Thorough validation against current system

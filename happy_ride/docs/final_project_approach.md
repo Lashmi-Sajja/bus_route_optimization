@@ -3,13 +3,17 @@
 ## Project Overview
 This project optimizes existing bus routes by reordering stops and making route adjustments to minimize travel time while maintaining operational feasibility for real-world implementation.
 
-## Data Structure (Corrected)
-- **Total locations**: 165 unique stops (includes depots and college)
+## Data Structure (Verified)
+- **Total unique locations for optimization**: 165 stops (164 student pickup locations + 1 college campus)
+- **Student pickup locations**: 164 unique stops where students are assigned
+- **Route coverage**: All 164 student pickup locations are covered by existing routes
+- **Route-only stops**: 37 stops in route files with no current student assignments (ignored for optimization)
 - **Students**: 606 students across all routes
 - **Fleet**: 16 buses with capacities 40-50 seats (780 total capacity)
-- **Route structure**: Each route starts from designated depot (first stop in route file) and ends at college campus (last stop in route file)
+- **Route structure**: Each route starts from designated depot (first stop in route file) and ends at college campus
 - **Depot clarification**: The first stop listed in each route CSV file serves as the depot for that route
-- **Time matrix required**: 165 x 165 location pairs
+- **Time matrix required**: 165 x 165 location pairs (27,225 total pairs)
+- **Data integrity**: Verified that all student locations are covered by routes, no data mismatch
 
 ## Optimization Scope
 
