@@ -28,12 +28,12 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 - Time window constraint (9 AM college arrival)
 - Geographic coherence penalties (anti-backtracking)
 - Route-specific capacity validation
-- Open route modeling (different start/end points)
+- **Open route modeling** (different start/end points)
 **Status**: NOT IMPLEMENTED
 
 ### 5. Individual Route Optimization Logic
 **Issue**: No open route solver for individual routes
-**Reality**: Each route needs independent optimization
+**Reality**: Each route needs independent **open route optimization** (depot to college)
 **Impact**: Cannot optimize stop sequences within routes
 **Status**: IN PROGRESS - Method signature added, implementation pending
 
@@ -41,7 +41,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 
 ### Current vs Required Data Flow
 **Current**: All stops → Single CVRP → Multi-vehicle solution
-**Required**: Route stops → Individual open route optimization → Single route optimization → Aggregate results
+**Required**: Route stops → Individual **open route optimization** → Single route optimization → Aggregate results
 
 ### Missing Data Elements
 - Real coordinates for 165 stops (164 student locations + 1 college)
@@ -62,8 +62,8 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 
 ### Immediate Fixes 
 1. **Complete RouteOptimizer open route implementation**
-   - Add `optimize_single_route()` method
-   - Implement proper open route optimization (depot to college)
+   - Add `optimize_single_route()` method for **open route optimization**
+   - Implement proper depot-to-college routing (different start/end points)
    - Handle depot-to-college routing
 
 2. **Fix data structure compatibility**
@@ -72,7 +72,7 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
    - Update Reporter output format
 
 3. **Add coordinate data**
-   - Create coordinate mapping for all stops
+   - Create coordinate mapping for **165 stops only** (exclude 37 route-only waypoints)
    - Integrate with OSRM time matrix generation
    - Validate time matrix accuracy
 
@@ -127,9 +127,9 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 ## Next Actions Required
 
 ### Immediate 
-1. Complete open route implementation in RouteOptimizer
+1. Complete **open route implementation** in RouteOptimizer (different start/end points)
 2. Fix data structure compatibility issues
-3. Add coordinate data for OSRM integration
+3. Add coordinate data for **165 stops only** (exclude route-only waypoints)
 4. Test end-to-end functionality
 
 ### Next steps
@@ -148,8 +148,8 @@ Analysis of the Happy Ride bus optimization system reveals critical gaps between
 The current OR implementation has solid infrastructure but requires fundamental fixes to problem modeling and data quality. With focused effort on the identified gaps, the system can deliver practical route optimization results within the planned timeline.
 
 Key success factors:
-- Correct problem formulation (individual open routes vs multi-vehicle CVRP)
-- Real travel time data (OSRM integration)
+- **Correct problem formulation** (individual open routes vs multi-vehicle CVRP)
+- Real travel time data (OSRM integration for **165 stops only**)
 - Proper constraint implementation
 - Thorough validation against current system
 

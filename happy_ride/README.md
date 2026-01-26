@@ -1,7 +1,7 @@
 # Happy Ride - Bus Route Enhancement System
 
 ## Project Overview
-The Happy Ride system is designed to optimize bus routes for student transportation, aiming to create efficient and feasible routes while ensuring all students are assigned to a bus. It leverages Google OR-Tools for Capacitated Vehicle Routing Problem (CVRP) solving, processes student and fleet data, generates route visualizations, and provides detailed reports.
+The Happy Ride system is designed to optimize bus routes for student transportation at **BVRIT HYDERABAD College Of Engineering For Women**, aiming to create efficient and feasible routes while ensuring all students are assigned to a bus. It leverages Google OR-Tools for Capacitated Vehicle Routing Problem (CVRP) solving, processes student and fleet data, generates route visualizations, and provides detailed reports.
 
 ## Setup
 
@@ -39,12 +39,11 @@ The system relies on the following input files, located in the `happy_ride/data/
 
 ## Stop Information
 
-The system operates with a total of **203 unique stops**:
-- **164 student pickup locations** where students need to be collected
+The system operates with **165 stops for optimization**:
+- **164 student pickup locations** where students need to be boarded
 - **1 college campus** (final destination)
-- **38 intermediate waypoints** used in existing routes but without student pickups
 
-These 38 intermediate stops serve as route waypoints and are documented in `data/route_only_stops.csv` with their respective route assignments and stop types (Starting Point, Intermediate Stop).
+Additionally, there are **37 route-only waypoints** documented in `data/route_only_stops.csv` that serve as intermediate routing points but have no students assigned. These are excluded from optimization to focus on actual student pickup requirements.
 
 ## Output Files
 

@@ -48,18 +48,14 @@ class DataProcessor:
         return routes
     
     def extract_all_unique_stops(self, students_df: pd.DataFrame, existing_routes: Dict) -> List[str]:
-        """Extract all unique stops from both student data and existing routes"""
+        """Extract only student pickup locations + college campus (165 stops total)"""
+        # Only use student pickup locations (164 stops)
         student_stops = set(students_df['pickup_location'].unique())
         
-        route_stops = set()
-        for stops in existing_routes.values():
-            route_stops.update(stops)
+        # Add college campus as final destination (1 stop)
+        student_stops.add("COLLEGE CAMPUS")
         
-        # Combine and add college as depot
-        all_stops = student_stops.union(route_stops)
-        all_stops.add("COLLEGE CAMPUS")
-        
-        return sorted(list(all_stops))
+        return sorted(list(student_stops))
     
     def create_stop_mapping(self, stops: List[str]) -> Dict[str, int]:
         """Create mapping from stop names to indices"""

@@ -14,8 +14,10 @@ logger = logging.getLogger(__name__) # Use the logger instance
 def main():
     """
     Main execution script for the Happy Ride bus route optimization system.
+    Optimizes bus routes for BVRIT HYDERABAD College Of Engineering For Women.
     """
     logger.info("🚌 Happy Ride - Bus Route Enhancement System")
+    logger.info("📍 BVRIT HYDERABAD College Of Engineering For Women")
     
     try:
         # 1. Load and process data
