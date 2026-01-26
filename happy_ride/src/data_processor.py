@@ -61,7 +61,18 @@ class DataProcessor:
         return {stop: idx for idx, stop in enumerate(stops)}
     
     def create_travel_time_matrix(self, stops: List[str], existing_routes: Dict) -> np.ndarray:
-        """Create travel time matrix using existing route sequences"""
+        """Create travel time matrix using OSRM"""
+        print(f"Generating OSRM time matrix for {len(stops)} stops...")
+        try:
+            from .time_matrix_generator import TimeMatrixGenerator
+            generator = TimeMatrixGenerator()
+            return generator.generate_time_matrix(stops)
+        except Exception as e:
+            print(f"OSRM failed: {e}")
+            raise Exception(f"OSRM integration required but failed: {e}")
+    
+    def _create_estimated_matrix(self, stops: List[str], existing_routes: Dict) -> np.ndarray:
+        """Fallback method using existing route sequences"""
         n = len(stops)
         stop_to_idx = self.create_stop_mapping(stops)
         

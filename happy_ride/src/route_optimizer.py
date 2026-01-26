@@ -7,138 +7,173 @@ class RouteOptimizer:
     def __init__(self, optimization_data: Dict):
         self.data = optimization_data
         self.travel_time_matrix = optimization_data['travel_time_matrix']
-        self.demands = optimization_data['demands']
+        self.stop_mapping = optimization_data['stop_mapping']
+        self.existing_routes = optimization_data['existing_routes']
+        self.students_by_stop = optimization_data['students_by_stop']
         self.bus_capacities = optimization_data['bus_capacities']
-        self.num_buses = optimization_data['num_buses']
-        self.depot = optimization_data['depot_index']
         
-    def create_data_model(self) -> Dict:
-        """Create data model for OR-Tools CVRP solver"""
-        return {
-            'travel_time_matrix': self.travel_time_matrix.tolist(),
-            'demands': self.demands,
-            'vehicle_capacities': self.bus_capacities,
-            'num_vehicles': self.num_buses,
-            'depot': self.depot
-        }
-    
-    def travel_time_callback(self, manager, from_index: int, to_index: int) -> int:
-        """Travel time callback for OR-Tools"""
-        from_node = manager.IndexToNode(from_index)
-        to_node = manager.IndexToNode(to_index)
-        return self.travel_time_matrix[from_node][to_node]
-    
-    def demand_callback(self, manager, from_index: int) -> int:
-        """Demand callback for OR-Tools"""
-        from_node = manager.IndexToNode(from_index)
-        return self.demands[from_node]
-    
-    def solve_cvrp(self) -> Optional[Dict]:
-        """Solve CVRP using OR-Tools"""
-        data = self.create_data_model()
+    def optimize_single_route(self, route_id: int, stops: List[str]) -> Optional[Dict]:
+        """Optimize a single route using TSP approach"""
+        if len(stops) < 2:
+            return None
+            
+        # Get indices for this route's stops + college
+        stop_indices = [self.stop_mapping[stop] for stop in stops if stop in self.stop_mapping]
+        college_idx = self.stop_mapping["COLLEGE CAMPUS"]
+        all_indices = stop_indices + [college_idx]
         
-        # Create routing index manager
-        manager = pywrapcp.RoutingIndexManager(
-            len(data['travel_time_matrix']),
-            data['num_vehicles'],
-            data['depot']
-        )
+        # Create route-specific time matrix
+        route_matrix = []
+        for i in all_indices:
+            row = []
+            for j in all_indices:
+                row.append(self.travel_time_matrix[i][j])
+            route_matrix.append(row)
         
-        # Create routing model
+        # Solve TSP for this route (depot=first stop, end=college)
+        num_locations = len(route_matrix)
+        manager = pywrapcp.RoutingIndexManager(num_locations, 1, 0)  # Start at first stop
         routing = pywrapcp.RoutingModel(manager)
         
-        # Create travel time callback
-        def travel_time_callback_wrapper(from_index, to_index):
-            return self.travel_time_callback(manager, from_index, to_index)
+        def distance_callback(from_index, to_index):
+            from_node = manager.IndexToNode(from_index)
+            to_node = manager.IndexToNode(to_index)
+            return route_matrix[from_node][to_node]
         
-        transit_callback_index = routing.RegisterTransitCallback(travel_time_callback_wrapper)
+        transit_callback_index = routing.RegisterTransitCallback(distance_callback)
         routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
         
-        # Add capacity constraint
-        def demand_callback_wrapper(from_index):
-            return self.demand_callback(manager, from_index)
+        # Force route to end at college (last index)
+        college_node_idx = num_locations - 1
+        routing.SetFixedCostOfAllVehicles(0)
         
-        demand_callback_index = routing.RegisterUnaryTransitCallback(demand_callback_wrapper)
-        routing.AddDimensionWithVehicleCapacity(
-            demand_callback_index,
-            0,  # null capacity slack
-            data['vehicle_capacities'],  # vehicle maximum capacities
-            True,  # start cumul to zero
-            'Capacity'
-        )
-        
-        # Set search parameters
         search_parameters = pywrapcp.DefaultRoutingSearchParameters()
-        search_parameters.first_solution_strategy = (
-            routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
-        )
-        search_parameters.local_search_metaheuristic = (
-            routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
-        )
+        search_parameters.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+        search_parameters.local_search_metaheuristic = routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
         search_parameters.time_limit.FromSeconds(30)
         
-        # Solve
         solution = routing.SolveWithParameters(search_parameters)
         
         if solution:
-            return self.extract_solution(manager, routing, solution)
-        return None
-    
-    def extract_solution(self, manager, routing, solution) -> Dict:
-        """Extract solution from OR-Tools solver"""
-        routes = {}
-        total_travel_time = 0
-        total_load = 0
-        
-        for vehicle_id in range(self.num_buses):
-            index = routing.Start(vehicle_id)
-            route_travel_time = 0
-            route_load = 0
-            route_stops = []
+            # Extract optimized sequence
+            index = routing.Start(0)
+            route_sequence = []
+            total_time = 0
             
             while not routing.IsEnd(index):
-                node_index = manager.IndexToNode(index)
-                route_load += self.demands[node_index]
-                route_stops.append(node_index)
-                
-                previous_index = index
+                node = manager.IndexToNode(index)
+                if node < len(stop_indices):
+                    route_sequence.append(stops[node])
+                elif node == college_node_idx:
+                    route_sequence.append("COLLEGE CAMPUS")
+                    
+                prev_index = index
                 index = solution.Value(routing.NextVar(index))
-                route_travel_time += routing.GetArcCostForVehicle(
-                    previous_index, index, vehicle_id
-                )
+                if not routing.IsEnd(index):
+                    total_time += routing.GetArcCostForVehicle(prev_index, index, 0)
             
-            # Add final stop (depot)
-            route_stops.append(manager.IndexToNode(index))
+            # Add final destination if not already added
+            if route_sequence[-1] != "COLLEGE CAMPUS":
+                route_sequence.append("COLLEGE CAMPUS")
             
-            routes[vehicle_id + 1] = { # Use 1-indexed bus ID here
-                'stops': route_stops,
-                'travel_time': route_travel_time,
-                'load': route_load,
-                'capacity': self.bus_capacities[vehicle_id]
+            student_count = sum(len(self.students_by_stop.get(stop, [])) for stop in stops)
+            
+            return {
+                'route_id': route_id,
+                'optimized_sequence': route_sequence,
+                'total_time': total_time,
+                'student_count': student_count,
+                'capacity': self.bus_capacities[route_id - 1] if route_id <= len(self.bus_capacities) else 50
             }
-            
-            total_travel_time += route_travel_time
-            total_load += route_load
         
-        return {
-            'routes': routes,
-            'total_travel_time': total_travel_time,
-            'total_load': total_load,
-            'objective': solution.ObjectiveValue()
-        }
+        return None
     
-    def optimize_routes(self) -> Dict:
-        """Main optimization method"""
-        print("Starting route optimization...")
-        print(f"Problem size: {len(self.travel_time_matrix)} stops, {self.num_buses} buses")
+    def optimize_single_route(self, route_id: int, stops: List[str]) -> Optional[Dict]:
+        """Optimize a single route using TSP approach"""
+        if len(stops) < 2:
+            return None
+            
+        # Get indices for this route's stops
+        stop_indices = [self.stop_mapping[stop] for stop in stops if stop in self.stop_mapping]
+        college_idx = self.stop_mapping["COLLEGE CAMPUS"]
         
-        solution = self.solve_cvrp()
+        # Create route-specific time matrix
+        route_matrix = []
+        for i in stop_indices + [college_idx]:
+            row = []
+            for j in stop_indices + [college_idx]:
+                row.append(self.travel_time_matrix[i][j])
+            route_matrix.append(row)
+        
+        # Solve TSP for this route
+        manager = pywrapcp.RoutingIndexManager(len(route_matrix), 1, 0)
+        routing = pywrapcp.RoutingModel(manager)
+        
+        def distance_callback(from_index, to_index):
+            from_node = manager.IndexToNode(from_index)
+            to_node = manager.IndexToNode(to_index)
+            return route_matrix[from_node][to_node]
+        
+        transit_callback_index = routing.RegisterTransitCallback(distance_callback)
+        routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
+        
+        # Set end point to college
+        routing.SetFixedCostOfAllVehicles(0)
+        routing.AddDisjunction([manager.NodeToIndex(len(stop_indices))], 0)
+        
+        search_parameters = pywrapcp.DefaultRoutingSearchParameters()
+        search_parameters.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+        search_parameters.time_limit.FromSeconds(30)
+        
+        solution = routing.SolveWithParameters(search_parameters)
         
         if solution:
-            print("✅ Optimization successful!")
-            print(f"Total travel time: {solution['total_travel_time']} minutes")
-            print(f"Total students: {solution['total_load']}")
-            return solution
-        else:
-            print("❌ No solution found")
-            return None
+            # Extract optimized sequence
+            index = routing.Start(0)
+            route_sequence = []
+            total_time = 0
+            
+            while not routing.IsEnd(index):
+                node = manager.IndexToNode(index)
+                if node < len(stop_indices):
+                    route_sequence.append(stops[node])
+                prev_index = index
+                index = solution.Value(routing.NextVar(index))
+                total_time += routing.GetArcCostForVehicle(prev_index, index, 0)
+            
+            route_sequence.append("COLLEGE CAMPUS")
+            
+            return {
+                'route_id': route_id,
+                'optimized_sequence': route_sequence,
+                'total_time': total_time,
+                'student_count': sum(len(self.students_by_stop.get(stop, [])) for stop in stops)
+            }
+        
+        return None
+    
+
+    
+    def optimize_routes(self) -> Dict:
+        """Optimize all routes individually"""
+        print("Starting individual route optimization...")
+        
+        optimized_routes = {}
+        total_time = 0
+        
+        for route_id, stops in self.existing_routes.items():
+            print(f"Optimizing Route {route_id} with {len(stops)} stops...")
+            
+            result = self.optimize_single_route(route_id, stops)
+            if result:
+                optimized_routes[route_id] = result
+                total_time += result['total_time']
+                print(f"Route {route_id}: {result['total_time']} minutes")
+            else:
+                print(f"Route {route_id}: Optimization failed")
+        
+        return {
+            'routes': optimized_routes,
+            'total_system_time': total_time,
+            'routes_optimized': len(optimized_routes)
+        }
