@@ -125,10 +125,10 @@ Additional requests: Small fee per request
 Each origin-destination pair counts as one request element
 
 Cost Calculation for This Project:
-For 165 stops + 16 depots + 1 college = 182 locations:
+For 165 total locations (depots are included within the stop network as first stops of routes):
 
-Full matrix: 182 × 182 = 33,124 pairs
-Assuming symmetry (time A→B ≈ time B→A): ~16,562 unique pairs
+Full matrix: 165 × 165 = 27,225 pairs
+Assuming symmetry (time A→B ≈ time B→A): ~13,613 unique pairs
 Well within free tier for one-time optimization
 Even with multiple route scenarios: likely free or minimal cost
 
@@ -252,15 +252,15 @@ Reuse data across optimization runs
 Only re-query if significant time has passed or conditions changed
 
 2.10 Recommendation for This Project
-Strong Recommendation: YES
-Google Maps Distance Matrix API is the best choice for this college bus routing project because:
+Updated Decision: Using OSRM Instead
+While Google Maps Distance Matrix API has advantages, this project will use OSRM because:
 
-Scale Appropriate: 182 locations falls well within free tier
-One-Time Use: Data collection is one-time activity for optimization
-Accuracy: Sufficient quality for college routing in urban/suburban areas
-Credibility: Results can be validated and trusted by stakeholders
-Time-of-Day: Morning traffic patterns can be incorporated
-Ease: Relatively simple implementation with good documentation
+Cost: Completely free with no usage limits
+Scale: 165 locations well within OSRM capabilities  
+Control: Self-hosted option eliminates dependencies
+Sufficient: For stop reordering optimization, free-flow times are adequate
+
+Note: Google Maps remains a viable alternative if OSRM proves insufficient.
 
 When to Use:
 
@@ -602,14 +602,19 @@ Use OSRM if budget is absolutely zero
 Switch to Google if traffic matters significantly
 
 3.11 Recommendation for This Project
-Conditional Recommendation: MAYBE
-OSRM is suitable for this project only if:
+Primary Recommendation: YES - Selected for Implementation
+OSRM is the chosen approach for this project because:
 
-Budget is Zero: Absolutely no budget for Google Maps API
-Technical Skills Available: Team has Linux/server administration experience
-Time Permitting: Additional time available for setup and testing
-Traffic Less Critical: Routes are in areas with minimal traffic congestion
-Learning Goal: Want to understand routing engines deeply
+Zero Cost: No budget constraints or API limits
+Technical Learning: Valuable experience with routing engines
+Adequate Accuracy: Sufficient for stop sequence optimization
+Full Control: Self-hosted eliminates external dependencies
+
+Implementation Plan:
+- Start with OSRM for time matrix generation
+- Validate results against known routes
+- Use for OR-Tools optimization
+- Consider Google Maps as backup if needed
 
 Primary Concerns:
 

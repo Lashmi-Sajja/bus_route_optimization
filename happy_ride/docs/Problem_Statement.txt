@@ -134,7 +134,7 @@ Solution Space: Factorial complexity per route (n! possible sequences for n stop
 4.3 Graph Representation
 The problem can be modeled as a weighted directed graph:
 
-Nodes: Depot locations (16), stops (165), and college (1) = 182 nodes total
+Nodes: All locations including stops, depots (first stop of each route), and college = 165 nodes total
 Edges: Connections between locations where buses can travel
 Edge Weights: Travel time (in minutes) between connected nodes
 Route: A path from depot node → intermediate stop nodes → college node
