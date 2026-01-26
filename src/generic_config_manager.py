@@ -39,7 +39,22 @@ class GenericConfigManager:
                 with open(self.fleet_config_file, 'r') as f:
                     config = yaml.safe_load(f)
                 logger.info(f"Loaded custom fleet configuration from {self.fleet_config_file}")
-                return config.get('fleet', {})
+                
+                # Handle Happy Ride format (buses array)
+                if 'buses' in config:
+                    buses = config['buses']
+                    return {
+                        'total_buses': len(buses),
+                        'bus_capacities': [bus['seat_capacity'] for bus in buses],
+                        'bus_details': buses,
+                        'max_route_time': 120,
+                        'optimization_time_limit': 300
+                    }
+                # Handle generic format (fleet object)
+                elif 'fleet' in config:
+                    return config['fleet']
+                else:
+                    logger.warning("Unknown fleet config format. Using defaults.")
             except Exception as e:
                 logger.warning(f"Error loading fleet config: {e}. Using defaults.")
         
@@ -62,10 +77,21 @@ class GenericConfigManager:
         """Get complete system parameters for optimization"""
         unique_locations = set(student['pickup_location'] for student in self.students_data)
         
+        # Handle different fleet config formats
+        if 'bus_capacities' in self.fleet_config:
+            # Happy Ride format with individual bus capacities
+            total_buses = self.fleet_config['total_buses']
+            bus_capacities = self.fleet_config['bus_capacities']
+        else:
+            # Generic format with uniform capacity
+            total_buses = self.fleet_config['total_buses']
+            bus_capacity = self.fleet_config.get('bus_capacity', 50)
+            bus_capacities = [bus_capacity] * total_buses
+        
         return {
             'total_students': len(self.students_data),
-            'total_buses': self.fleet_config['total_buses'],
-            'bus_capacity': self.fleet_config['bus_capacity'],
+            'total_buses': total_buses,
+            'bus_capacities': bus_capacities,
             'unique_pickup_locations': len(unique_locations),
             'pickup_locations': sorted(list(unique_locations)),
             'max_route_time': self.fleet_config.get('max_route_time', 120),
@@ -77,11 +103,15 @@ class GenericConfigManager:
     def validate_configuration(self) -> bool:
         """Validate that configuration is feasible"""
         total_students = len(self.students_data)
-        total_capacity = self.fleet_config['total_buses'] * self.fleet_config['bus_capacity']
+        
+        # Calculate total capacity based on config format
+        if 'bus_capacities' in self.fleet_config:
+            total_capacity = sum(self.fleet_config['bus_capacities'])
+        else:
+            total_capacity = self.fleet_config['total_buses'] * self.fleet_config.get('bus_capacity', 50)
         
         if total_capacity < total_students:
             logger.error(f"Insufficient capacity: {total_capacity} < {total_students} students")
-            logger.error(f"Need at least {(total_students + self.fleet_config['bus_capacity'] - 1) // self.fleet_config['bus_capacity']} buses")
             return False
         
         if len(set(student['pickup_location'] for student in self.students_data)) < 2:

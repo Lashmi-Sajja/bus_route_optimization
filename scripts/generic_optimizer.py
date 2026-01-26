@@ -68,11 +68,21 @@ def main():
                            f"{len(route['route_sequence'])} stops, "
                            f"ends at {route['terminus']}")
         
-        # 4. Save results
-        logger.info("[4/4] Saving results...")
+        # 4. Generate reports and visualizations
+        logger.info("[4/6] Generating reports...")
         os.makedirs(args.output, exist_ok=True)
+        os.makedirs(os.path.join(args.output, 'reports'), exist_ok=True)
+        os.makedirs(os.path.join(args.output, 'route_maps'), exist_ok=True)
         
-        # Save basic summary
+        # Generate CSV reports
+        optimizer._generate_reports(solution, args.output)
+        
+        # 5. Generate route maps
+        logger.info("[5/6] Generating route visualizations...")
+        optimizer._generate_route_maps(solution, args.output)
+        
+        # 6. Save summary
+        logger.info("[6/6] Saving summary...")
         summary_file = os.path.join(args.output, 'optimization_summary.txt')
         with open(summary_file, 'w') as f:
             f.write("Generic Bus Route Optimization Results\n")

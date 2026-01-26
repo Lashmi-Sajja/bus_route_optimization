@@ -18,6 +18,13 @@ class GenericRouteOptimizer:
         self.pickup_locations = self._extract_pickup_locations()
         self.depot_index = 0  # College campus is always index 0
         
+        # Handle different fleet config formats
+        if 'bus_capacities' in fleet_config:
+            self.bus_capacities = fleet_config['bus_capacities']
+        else:
+            capacity = fleet_config.get('bus_capacity', 50)
+            self.bus_capacities = [capacity] * fleet_config['total_buses']
+        
     def _extract_pickup_locations(self) -> List[str]:
         """Extract unique pickup locations from student data"""
         locations = set()
@@ -70,14 +77,15 @@ class GenericRouteOptimizer:
         terminus_mapping = self._identify_terminus_points()
         
         n_locations = len(self.pickup_locations)
-        n_buses = self.fleet_config.get('total_buses', 3)
-        bus_capacity = self.fleet_config.get('bus_capacity', 50)
+        n_buses = len(self.bus_capacities)
         
         # Simple greedy assignment for demonstration
         routes = []
         students_assigned = 0
+        unassigned_students = list(self.students_data)
         
         for bus_idx in range(n_buses):
+            bus_capacity = self.bus_capacities[bus_idx]
             route = {
                 'bus_id': f'Bus_{bus_idx + 1:03d}',
                 'route_sequence': [],
@@ -97,20 +105,34 @@ class GenericRouteOptimizer:
             
             # Add pickup locations with students
             remaining_capacity = bus_capacity
+            students_on_this_bus = []
+            
             for i, location in enumerate(self.pickup_locations[1:], 1):
-                students_at_location = sum(1 for s in self.students_data if s['pickup_location'] == location)
+                # Find students at this location who haven't been assigned
+                students_at_location = [s for s in unassigned_students if s['pickup_location'] == location]
+                students_to_assign = min(len(students_at_location), remaining_capacity)
                 
-                if students_at_location > 0 and remaining_capacity >= students_at_location:
+                if students_to_assign > 0:
                     route['route_sequence'].append({
                         'stop_name': location,
                         'stop_index': i,
-                        'students_pickup': students_at_location,
+                        'students_pickup': students_to_assign,
                         'is_depot': False,
                         'is_terminus': location == route['terminus']
                     })
-                    route['total_students'] += students_at_location
-                    remaining_capacity -= students_at_location
-                    students_assigned += students_at_location
+                    
+                    # Assign students to this bus
+                    assigned_students = students_at_location[:students_to_assign]
+                    students_on_this_bus.extend(assigned_students)
+                    for student in assigned_students:
+                        unassigned_students.remove(student)
+                    
+                    route['total_students'] += students_to_assign
+                    remaining_capacity -= students_to_assign
+                    students_assigned += students_to_assign
+                    
+                    if remaining_capacity == 0:
+                        break
             
             # Calculate route time (simplified)
             route['total_time'] = len(route['route_sequence']) * 15  # 15 min per stop
@@ -186,3 +208,112 @@ class GenericRouteOptimizer:
             'pickup_locations': self.pickup_locations,
             'optimization_type': 'depot_to_terminus'
         }
+    
+    def _generate_reports(self, solution: Dict, output_dir: str):
+        """Generate CSV reports similar to Happy Ride system"""
+        import pandas as pd
+        import json
+        import os
+        
+        # Student assignments report - use actual assignment logic
+        assignments = []
+        unassigned_students = list(self.students_data)
+        
+        for i, route in enumerate(solution['routes']):
+            if route['route_sequence']:
+                bus_capacity = self.bus_capacities[i]
+                remaining_capacity = bus_capacity
+                
+                # Assign students based on route stops
+                for stop in route['route_sequence']:
+                    if not stop['is_depot'] and stop['students_pickup'] > 0:
+                        # Find students at this location who haven't been assigned
+                        students_at_location = [s for s in unassigned_students if s['pickup_location'] == stop['stop_name']]
+                        students_to_assign = min(len(students_at_location), stop['students_pickup'], remaining_capacity)
+                        
+                        # Assign these students to this bus
+                        for j in range(students_to_assign):
+                            student = students_at_location[j]
+                            assignments.append({
+                                'student_id': student['student_id'],
+                                'student_name': student['student_name'],
+                                'pickup_location': student['pickup_location'],
+                                'bus_id': route['bus_id'],
+                                'route_number': i + 1
+                            })
+                            unassigned_students.remove(student)
+                            remaining_capacity -= 1
+        
+        # Save student assignments CSV
+        df_assignments = pd.DataFrame(assignments)
+        df_assignments.to_csv(os.path.join(output_dir, 'reports', 'student_assignments.csv'), index=False)
+        
+        # Route summary report
+        route_summary = []
+        for i, route in enumerate(solution['routes']):
+            if route['route_sequence']:
+                bus_capacity = self.bus_capacities[i]
+                route_summary.append({
+                    'route_number': i + 1,
+                    'bus_id': route['bus_id'],
+                    'total_students': route['total_students'],
+                    'total_stops': len(route['route_sequence']),
+                    'terminus': route['terminus'],
+                    'bus_capacity': bus_capacity,
+                    'capacity_utilization': f"{(route['total_students']/bus_capacity)*100:.1f}%"
+                })
+        
+        df_summary = pd.DataFrame(route_summary)
+        df_summary.to_csv(os.path.join(output_dir, 'reports', 'route_summary.csv'), index=False)
+        
+        # Detailed JSON report
+        with open(os.path.join(output_dir, 'reports', 'optimized_routes.json'), 'w') as f:
+            json.dump(solution, f, indent=2)
+    
+    def _generate_route_maps(self, solution: Dict, output_dir: str):
+        """Generate route visualization maps"""
+        import matplotlib.pyplot as plt
+        import matplotlib.patches as patches
+        import os
+        
+        for i, route in enumerate(solution['routes']):
+            if route['route_sequence']:
+                fig, ax = plt.subplots(figsize=(12, 8))
+                
+                # Create tube map style visualization
+                stops = [stop['stop_name'] for stop in route['route_sequence']]
+                y_pos = 0.5
+                x_positions = [i * 2 for i in range(len(stops))]
+                
+                # Draw route line
+                ax.plot(x_positions, [y_pos] * len(stops), 'b-', linewidth=4, alpha=0.7)
+                
+                # Draw stops
+                for j, (x, stop) in enumerate(zip(x_positions, stops)):
+                    # Stop circle
+                    circle = patches.Circle((x, y_pos), 0.2, facecolor='white', edgecolor='blue', linewidth=2)
+                    ax.add_patch(circle)
+                    
+                    # Stop name
+                    ax.text(x, y_pos - 0.5, stop, ha='center', va='top', fontsize=10, weight='bold')
+                    
+                    # Student count
+                    student_count = sum(1 for s in self.students_data if s['pickup_location'] == stop)
+                    if student_count > 0:
+                        ax.text(x, y_pos + 0.3, f'{student_count} students', ha='center', va='bottom', fontsize=8)
+                
+                # Styling
+                ax.set_xlim(-1, max(x_positions) + 1)
+                ax.set_ylim(-1, 1.5)
+                ax.set_aspect('equal')
+                ax.axis('off')
+                
+                # Title
+                plt.title(f'Route {i+1} - {route["bus_id"]}\nTerminus: {route["terminus"]} | Students: {route["total_students"]}', 
+                         fontsize=14, weight='bold', pad=20)
+                
+                # Save map
+                plt.tight_layout()
+                plt.savefig(os.path.join(output_dir, 'route_maps', f'route_{i+1}_map.png'), 
+                           dpi=300, bbox_inches='tight')
+                plt.close()
