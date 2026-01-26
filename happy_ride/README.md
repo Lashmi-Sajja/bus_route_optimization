@@ -33,9 +33,18 @@ The script will perform data loading, route optimization, student assignment, vi
 
 The system relies on the following input files, located in the `happy_ride/data/` directory:
 
--   `cleaned_students.csv`: Contains student information, including 'student_id', 'student_name', and 'pickup_location'.
+-   `cleaned_students.csv`: Contains student information, including 'student_id', 'student_name', and 'pickup_location' for 164 unique student pickup locations.
 -   `fleet_config.yaml`: Defines the bus fleet, including the number of buses and the 'seat_capacity' for each.
 -   `routes/`: A directory containing existing route information (e.g., `Route 1.csv`), used to help create the distance matrix.
+
+## Stop Information
+
+The system operates with a total of **203 unique stops**:
+- **164 student pickup locations** where students need to be collected
+- **1 college campus** (final destination)
+- **38 intermediate waypoints** used in existing routes but without student pickups (including starting points, transit hubs, and landmarks)
+
+These 38 intermediate stops serve as route waypoints and are documented in `data/route_only_stops.csv` with their respective route assignments and stop types (Starting Point, Intermediate Stop, or Ending Point).
 
 ## Output Files
 
