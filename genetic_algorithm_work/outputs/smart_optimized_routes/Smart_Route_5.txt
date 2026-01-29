@@ -1,0 +1,50 @@
+ROUTE 5 - SMART OPTIMIZATION
+==================================================
+
+Students: 57 → 56
+Stops removed: 4
+Route preserved: 78.9%
+
+ORIGINAL ROUTE:
+ 1. MOULALI (3 students)
+ 2. Lalapet (1 students)
+ 3. Tarnaka (4 students)
+ 4. METTUGUDA (0 students)
+ 5. Sangeeth( Iskon temple) (3 students)
+ 6. St. Anns school (4 students)
+ 7. PARADISE (0 students)
+ 8. TADBUND (0 students)
+ 9. BOWENPALLY (5 students)
+10. IDPL (NTR statue) (2 students)
+11. HAL (2 students)
+12. "APHB Colony Arch (5 students)
+13. GANDHI NAGAR(IDPL) (1 students)
+14. Girinagar(IDPL) (1 students)
+15. "Sanjaypuri Colony (1 students)
+16. Papi Reddy Nagar(Jagathgiri Gutta) (4 students)
+17. PJR Statue(Jagathgiri Gutta) (2 students)
+18. Allwyn colony Phase 1(JAGATHGIRI GUTTA) (10 students)
+19. BHASHYAM SCHOOL (9 students)
+
+OPTIMIZED ROUTE:
+ 1. MOULALI (3 students)
+ 2. Tarnaka (4 students)
+ 3. Sangeeth( Iskon temple) (3 students)
+ 4. St. Anns school (4 students)
+ 5. BOWENPALLY (5 students)
+ 6. "APHB Colony Arch (5 students)
+ 7. Papi Reddy Nagar(Jagathgiri Gutta) (4 students)
+ 8. Allwyn colony Phase 1(JAGATHGIRI GUTTA) (10 students)
+ 9. BHASHYAM SCHOOL (9 students)
+10. IDPL (NTR statue) (2 students)
+11. HAL (2 students)
+12. PJR Statue(Jagathgiri Gutta) (2 students)
+13. Lalapet (1 students)
+14. GANDHI NAGAR(IDPL) (1 students)
+15. Girinagar(IDPL) (1 students)
+
+REMOVED STOPS:
+- "Sanjaypuri Colony (1 students)
+- METTUGUDA (0 students)
+- PARADISE (0 students)
+- TADBUND (0 students)

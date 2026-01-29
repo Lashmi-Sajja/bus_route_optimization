@@ -1,0 +1,38 @@
+ROUTE 13 - SMART OPTIMIZATION
+==================================================
+
+Students: 46 → 45
+Stops removed: 2
+Route preserved: 81.8%
+
+ORIGINAL ROUTE:
+ 1. KALYAN NAGAR (1 students)
+ 2. RAJIV NAGAR (0 students)
+ 3. BORABANDA (1 students)
+ 4. MOTI NAGAR (12 students)
+ 5. ERRAGADDA (5 students)
+ 6. BHARATH NAGAR (1 students)
+ 7. MOOSAPET SIGNAL (10 students)
+ 8. Rainbow vistas (7 students)
+ 9. Lodha Apartment (1 students)
+10. KPHB TEMPLE BUSSTOP (7 students)
+11. JNTU (1 students)
+
+OPTIMIZED ROUTE:
+ 1. MOTI NAGAR (12 students)
+ 2. ERRAGADDA (5 students)
+ 3. MOOSAPET SIGNAL (10 students)
+ 4. Rainbow vistas (7 students)
+ 5. KPHB TEMPLE BUSSTOP (7 students)
+ 6. KALYAN NAGAR (1 students)
+ 7. BORABANDA (1 students)
+ 8. BHARATH NAGAR (1 students)
+ 9. JNTU (1 students)
+
+REMOVED STOPS:
+- Lodha Apartment (1 students)
+- JNTU (1 students)
+- RAJIV NAGAR (0 students)
+
+REASSIGNMENTS:
+- JNTU (1 students) → Route 10
