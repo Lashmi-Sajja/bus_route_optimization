@@ -1,0 +1,42 @@
+ROUTE 7 - SMART OPTIMIZATION
+==================================================
+
+Students: 49 → 45
+Stops removed: 3
+Route preserved: 76.9%
+
+ORIGINAL ROUTE:
+ 1. ODF (0 students)
+ 2. MUTHANGI (2 students)
+ 3. ISNAPUR ROAD (0 students)
+ 4. PATANCHERU (2 students)
+ 5. R C PURAM (2 students)
+ 6. GSM Mall(Madinaguda) (7 students)
+ 7. CHANDANAGAR (9 students)
+ 8. GANGARAM (5 students)
+ 9. MADINAGUDA (3 students)
+10. MADINAGUDA (MYHOME) (4 students)
+11. MADINAGUDA(Deepthisrinagar) (7 students)
+12. MADINAGUDA (Mythrinagar) (4 students)
+13. MIYAPUR (4 students)
+
+OPTIMIZED ROUTE:
+ 1. ODF (0 students)
+ 2. MUTHANGI (2 students)
+ 3. GSM Mall(Madinaguda) (7 students)
+ 4. CHANDANAGAR (9 students)
+ 5. GANGARAM (5 students)
+ 6. MADINAGUDA (3 students)
+ 7. MADINAGUDA (MYHOME) (4 students)
+ 8. MADINAGUDA(Deepthisrinagar) (7 students)
+ 9. MADINAGUDA (Mythrinagar) (4 students)
+10. MIYAPUR (4 students)
+
+REMOVED STOPS:
+- ISNAPUR ROAD (0 students)
+- PATANCHERU (2 students)
+- R C PURAM (2 students)
+
+REASSIGNMENTS:
+- PATANCHERU (2 students) → Route 2
+- R C PURAM (2 students) → Route 2

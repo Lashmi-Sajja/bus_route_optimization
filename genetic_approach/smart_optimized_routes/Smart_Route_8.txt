@@ -1,0 +1,36 @@
+ROUTE 8 - SMART OPTIMIZATION
+==================================================
+
+Students: 53 → 49
+Stops removed: 3
+Route preserved: 75.0%
+
+ORIGINAL ROUTE:
+ 1. OLD ALWAL (3 students)
+ 2. BOLLARAM MAIN ROAD (1 students)
+ 3. VENKATAPURAM MAIN ROAD (1 students)
+ 4. I.G.Statue (10 students)
+ 5. SUCHITHRA (9 students)
+ 6. GODAVARI HOME (7 students)
+ 7. QUTHBULLAPUR X ROAD (6 students)
+ 8. SHAPUR VEGETABLE MARKET (1 students)
+ 9. JEEDIMETLA BUS DEPO (4 students)
+10. SURARAM COLONY MAIN ROAD (4 students)
+11. PRAGATHI NAGAR KAMAN (2 students)
+12. BACHUPALLY (5 students)
+
+OPTIMIZED ROUTE:
+ 1. OLD ALWAL (3 students)
+ 2. BOLLARAM MAIN ROAD (1 students)
+ 3. I.G.Statue (10 students)
+ 4. SUCHITHRA (9 students)
+ 5. GODAVARI HOME (7 students)
+ 6. QUTHBULLAPUR X ROAD (6 students)
+ 7. JEEDIMETLA BUS DEPO (4 students)
+ 8. SURARAM COLONY MAIN ROAD (4 students)
+ 9. BACHUPALLY (5 students)
+
+REMOVED STOPS:
+- VENKATAPURAM MAIN ROAD (1 students)
+- SHAPUR VEGETABLE MARKET (1 students)
+- PRAGATHI NAGAR KAMAN (2 students)

@@ -1,0 +1,33 @@
+ROUTE 6 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 33
+Distance saved: 78.0 km (56.9%)
+
+ORIGINAL ROUTE:
+ 1. L.B.Nagar (5 students)
+ 2. astalakshmi arch (3 students)
+ 3. DILSUKHNAGAR (7 students)
+ 4. Musharambagh (3 students)
+ 5. NALGONDA X ROAD (0 students)
+ 6. KING KOTI X ROAD (2 students)
+ 7. KHAIRATHABAD X ROAD (1 students)
+ 8. Greenland hotel (2 students)
+ 9. BALKAMPET (5 students)
+10. SANATH NAGAR (4 students)
+11. SANATH NAGAR - CHALLA APARTMENTS (1 students)
+Total distance: 137.1 km
+
+OPTIMIZED ROUTE:
+ 1. L.B.Nagar (5 students)
+ 2. DILSUKHNAGAR (7 students)
+ 3. Greenland hotel (2 students)
+ 4. Musharambagh (3 students)
+ 5. NALGONDA X ROAD (0 students)
+ 6. KING KOTI X ROAD (2 students)
+ 7. SANATH NAGAR (4 students)
+ 8. KHAIRATHABAD X ROAD (1 students)
+ 9. astalakshmi arch (3 students)
+10. SANATH NAGAR - CHALLA APARTMENTS (1 students)
+11. BALKAMPET (5 students)
+Total distance: 59.0 km

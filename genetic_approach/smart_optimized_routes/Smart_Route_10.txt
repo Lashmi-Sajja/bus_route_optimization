@@ -1,0 +1,42 @@
+ROUTE 10 - SMART OPTIMIZATION
+==================================================
+
+Students: 33 → 32
+Stops removed: 2
+Route preserved: 84.6%
+
+ORIGINAL ROUTE:
+ 1. UPPAL RING ROAD (0 students)
+ 2. RAMANTHAAPUR (6 students)
+ 3. Ramnagar (3 students)
+ 4. RTC X ROAD (1 students)
+ 5. SHIVAM ROAD (4 students)
+ 6. NARAYANAGUDA (1 students)
+ 7. SECRETARIAT (1 students)
+ 8. KHAIRATHABAD X ROAD (1 students)
+ 9. PUNJAGUTTA (1 students)
+10. AMEERPET (2 students)
+11. SR NAGAR (7 students)
+12. ERRAGADDA (5 students)
+13. JNTU (1 students)
+
+OPTIMIZED ROUTE:
+ 1. UPPAL RING ROAD (0 students)
+ 2. RAMANTHAAPUR (6 students)
+ 3. Ramnagar (3 students)
+ 4. RTC X ROAD (1 students)
+ 5. SHIVAM ROAD (4 students)
+ 6. NARAYANAGUDA (1 students)
+ 7. SECRETARIAT (1 students)
+ 8. KHAIRATHABAD X ROAD (2 students)
+ 9. SR NAGAR (7 students)
+10. ERRAGADDA (5 students)
+11. JNTU (2 students)
+
+REMOVED STOPS:
+- PUNJAGUTTA (1 students)
+- AMEERPET (2 students)
+- JNTU (1 students)
+
+REASSIGNMENTS:
+- JNTU (1 students) → Route 13

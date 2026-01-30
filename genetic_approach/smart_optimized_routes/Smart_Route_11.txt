@@ -1,0 +1,46 @@
+ROUTE 11 - SMART OPTIMIZATION
+==================================================
+
+Students: 54 → 52
+Stops removed: 4
+Route preserved: 76.5%
+
+ORIGINAL ROUTE:
+ 1. CHINTAL (5 students)
+ 2. QUTHBULLAPUR X ROAD (6 students)
+ 3. SHAPUR(WATERTANK) (0 students)
+ 4. USHA MULLAPUDI ARCH (1 students)
+ 5. agra sweets gajularamaram (6 students)
+ 6. GAJULARAMARAM (11 students)
+ 7. DEVENDRA NAGAR (1 students)
+ 8. LEVEN PHARMACY(pragathi ngr) (5 students)
+ 9. chef bakers(pragathi nagar) (1 students)
+10. kakatiya hills (0 students)
+11. elephant circle (7 students)
+12. 3 Monkeys circle (pragathi nagar) (3 students)
+13. PRAGATI NAGAR (0 students)
+14. samsung showroom (0 students)
+15. Bharat petrolbunk(pragathi Ngr) (1 students)
+16. HMT Hills (6 students)
+17. NIZAMPET (1 students)
+
+OPTIMIZED ROUTE:
+ 1. CHINTAL (5 students)
+ 2. QUTHBULLAPUR X ROAD (6 students)
+ 3. SHAPUR(WATERTANK) (0 students)
+ 4. USHA MULLAPUDI ARCH (1 students)
+ 5. agra sweets gajularamaram (6 students)
+ 6. GAJULARAMARAM (11 students)
+ 7. DEVENDRA NAGAR (1 students)
+ 8. LEVEN PHARMACY(pragathi ngr) (5 students)
+ 9. chef bakers(pragathi nagar) (1 students)
+10. kakatiya hills (0 students)
+11. elephant circle (7 students)
+12. 3 Monkeys circle (pragathi nagar) (3 students)
+13. HMT Hills (6 students)
+
+REMOVED STOPS:
+- PRAGATI NAGAR (0 students)
+- samsung showroom (0 students)
+- Bharat petrolbunk(pragathi Ngr) (1 students)
+- NIZAMPET (1 students)

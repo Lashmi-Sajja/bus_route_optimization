@@ -1,0 +1,33 @@
+ROUTE 13 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 46
+Distance saved: 64.7 km (50.4%)
+
+ORIGINAL ROUTE:
+ 1. KALYAN NAGAR (1 students)
+ 2. RAJIV NAGAR (0 students)
+ 3. BORABANDA (1 students)
+ 4. MOTI NAGAR (12 students)
+ 5. ERRAGADDA (5 students)
+ 6. BHARATH NAGAR (1 students)
+ 7. MOOSAPET SIGNAL (10 students)
+ 8. Rainbow vistas (7 students)
+ 9. Lodha Apartment (1 students)
+10. KPHB TEMPLE BUSSTOP (7 students)
+11. JNTU (1 students)
+Total distance: 128.3 km
+
+OPTIMIZED ROUTE:
+ 1. KALYAN NAGAR (1 students)
+ 2. KPHB TEMPLE BUSSTOP (7 students)
+ 3. Rainbow vistas (7 students)
+ 4. RAJIV NAGAR (0 students)
+ 5. JNTU (1 students)
+ 6. MOOSAPET SIGNAL (10 students)
+ 7. BORABANDA (1 students)
+ 8. BHARATH NAGAR (1 students)
+ 9. Lodha Apartment (1 students)
+10. ERRAGADDA (5 students)
+11. MOTI NAGAR (12 students)
+Total distance: 63.6 km

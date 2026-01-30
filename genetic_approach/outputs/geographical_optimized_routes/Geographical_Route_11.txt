@@ -1,0 +1,45 @@
+ROUTE 11 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 54
+Distance saved: 148.0 km (63.2%)
+
+ORIGINAL ROUTE:
+ 1. CHINTAL (5 students)
+ 2. QUTHBULLAPUR X ROAD (6 students)
+ 3. SHAPUR(WATERTANK) (0 students)
+ 4. USHA MULLAPUDI ARCH (1 students)
+ 5. agra sweets gajularamaram (6 students)
+ 6. GAJULARAMARAM (11 students)
+ 7. DEVENDRA NAGAR (1 students)
+ 8. LEVEN PHARMACY(pragathi ngr) (5 students)
+ 9. chef bakers(pragathi nagar) (1 students)
+10. kakatiya hills (0 students)
+11. elephant circle (7 students)
+12. 3 Monkeys circle (pragathi nagar) (3 students)
+13. PRAGATI NAGAR (0 students)
+14. samsung showroom (0 students)
+15. Bharat petrolbunk(pragathi Ngr) (1 students)
+16. HMT Hills (6 students)
+17. NIZAMPET (1 students)
+Total distance: 234.1 km
+
+OPTIMIZED ROUTE:
+ 1. CHINTAL (5 students)
+ 2. chef bakers(pragathi nagar) (1 students)
+ 3. QUTHBULLAPUR X ROAD (6 students)
+ 4. elephant circle (7 students)
+ 5. LEVEN PHARMACY(pragathi ngr) (5 students)
+ 6. kakatiya hills (0 students)
+ 7. Bharat petrolbunk(pragathi Ngr) (1 students)
+ 8. 3 Monkeys circle (pragathi nagar) (3 students)
+ 9. GAJULARAMARAM (11 students)
+10. agra sweets gajularamaram (6 students)
+11. DEVENDRA NAGAR (1 students)
+12. NIZAMPET (1 students)
+13. PRAGATI NAGAR (0 students)
+14. USHA MULLAPUDI ARCH (1 students)
+15. HMT Hills (6 students)
+16. samsung showroom (0 students)
+17. SHAPUR(WATERTANK) (0 students)
+Total distance: 86.1 km

@@ -1,0 +1,39 @@
+ROUTE 15 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 38
+Distance saved: 54.4 km (46.0%)
+
+ORIGINAL ROUTE:
+ 1. BEERAMMAGUDA-bus 15 (0 students)
+ 2. BHEL Metro enclave(Beeramguda) (2 students)
+ 3. BHEL (LIG) (3 students)
+ 4. BHEL MIG (3 students)
+ 5. Navya colony road(Beeramguda) (0 students)
+ 6. LINGAMPALLY(vijetha) (11 students)
+ 7. LINGAMPALLY X ROADS (0 students)
+ 8. Lingampally (BHEL GATE) (3 students)
+ 9. Trends(Beeramguda) (5 students)
+10. Boskin and Robins(Beeramguda) (0 students)
+11. Vijetha (Beeramguda) (4 students)
+12. Ratnadeep(Beeramguda) (0 students)
+13. Bajaj Electronics(chandanagar) (0 students)
+14. GSM Mall(Madinaguda) (7 students)
+Total distance: 118.3 km
+
+OPTIMIZED ROUTE:
+ 1. BEERAMMAGUDA-bus 15 (0 students)
+ 2. Navya colony road(Beeramguda) (0 students)
+ 3. BHEL MIG (3 students)
+ 4. Trends(Beeramguda) (5 students)
+ 5. BHEL (LIG) (3 students)
+ 6. Boskin and Robins(Beeramguda) (0 students)
+ 7. BHEL Metro enclave(Beeramguda) (2 students)
+ 8. Bajaj Electronics(chandanagar) (0 students)
+ 9. Vijetha (Beeramguda) (4 students)
+10. Ratnadeep(Beeramguda) (0 students)
+11. GSM Mall(Madinaguda) (7 students)
+12. LINGAMPALLY(vijetha) (11 students)
+13. LINGAMPALLY X ROADS (0 students)
+14. Lingampally (BHEL GATE) (3 students)
+Total distance: 63.9 km

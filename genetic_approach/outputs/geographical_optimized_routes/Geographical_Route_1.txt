@@ -1,0 +1,41 @@
+ROUTE 1 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 51
+Distance saved: 19.9 km (23.8%)
+
+ORIGINAL ROUTE:
+ 1. LANGAR HOUSE (0 students)
+ 2. Suncity (2 students)
+ 3. KALIMANDIR (2 students)
+ 4. GACHIBOWLI (2 students)
+ 5. KOTHAGUDA X ROAD (1 students)
+ 6. KONDAPUR (6 students)
+ 7. KONDAPUR -RTO (4 students)
+ 8. HAFEEZPET (5 students)
+ 9. MIYAPUR ALLWYN COLONY X ROAD (2 students)
+10. MIYAPUR (4 students)
+11. MIYAPUR X ROAD (5 students)
+12. CALAVARY TEMPLE (6 students)
+13. HYDERNAGAR (2 students)
+14. NIZAMPET X ROAD (1 students)
+15. BHASHYAM SCHOOL (9 students)
+Total distance: 83.7 km
+
+OPTIMIZED ROUTE:
+ 1. LANGAR HOUSE (0 students)
+ 2. BHASHYAM SCHOOL (9 students)
+ 3. NIZAMPET X ROAD (1 students)
+ 4. GACHIBOWLI (2 students)
+ 5. KOTHAGUDA X ROAD (1 students)
+ 6. HYDERNAGAR (2 students)
+ 7. KONDAPUR -RTO (4 students)
+ 8. KONDAPUR (6 students)
+ 9. HAFEEZPET (5 students)
+10. MIYAPUR X ROAD (5 students)
+11. MIYAPUR (4 students)
+12. MIYAPUR ALLWYN COLONY X ROAD (2 students)
+13. CALAVARY TEMPLE (6 students)
+14. KALIMANDIR (2 students)
+15. Suncity (2 students)
+Total distance: 63.8 km

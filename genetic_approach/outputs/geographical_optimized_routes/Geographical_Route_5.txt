@@ -1,0 +1,49 @@
+ROUTE 5 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 57
+Distance saved: 165.6 km (65.8%)
+
+ORIGINAL ROUTE:
+ 1. MOULALI (3 students)
+ 2. Lalapet (1 students)
+ 3. Tarnaka (4 students)
+ 4. METTUGUDA (0 students)
+ 5. Sangeeth( Iskon temple) (3 students)
+ 6. St. Anns school (4 students)
+ 7. PARADISE (0 students)
+ 8. TADBUND (0 students)
+ 9. BOWENPALLY (5 students)
+10. IDPL (NTR statue) (2 students)
+11. HAL (2 students)
+12. "APHB Colony Arch (5 students)
+13. GANDHI NAGAR(IDPL) (1 students)
+14. Girinagar(IDPL) (1 students)
+15. "Sanjaypuri Colony (1 students)
+16. Papi Reddy Nagar(Jagathgiri Gutta) (4 students)
+17. PJR Statue(Jagathgiri Gutta) (2 students)
+18. Allwyn colony Phase 1(JAGATHGIRI GUTTA) (10 students)
+19. BHASHYAM SCHOOL (9 students)
+Total distance: 251.6 km
+
+OPTIMIZED ROUTE:
+ 1. MOULALI (3 students)
+ 2. Tarnaka (4 students)
+ 3. TADBUND (0 students)
+ 4. Sangeeth( Iskon temple) (3 students)
+ 5. IDPL (NTR statue) (2 students)
+ 6. GANDHI NAGAR(IDPL) (1 students)
+ 7. "APHB Colony Arch (5 students)
+ 8. METTUGUDA (0 students)
+ 9. PARADISE (0 students)
+10. Allwyn colony Phase 1(JAGATHGIRI GUTTA) (10 students)
+11. Lalapet (1 students)
+12. BHASHYAM SCHOOL (9 students)
+13. Girinagar(IDPL) (1 students)
+14. BOWENPALLY (5 students)
+15. St. Anns school (4 students)
+16. PJR Statue(Jagathgiri Gutta) (2 students)
+17. HAL (2 students)
+18. "Sanjaypuri Colony (1 students)
+19. Papi Reddy Nagar(Jagathgiri Gutta) (4 students)
+Total distance: 86.0 km

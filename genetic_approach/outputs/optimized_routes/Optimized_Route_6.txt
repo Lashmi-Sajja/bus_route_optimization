@@ -1,0 +1,34 @@
+ROUTE 6 - OPTIMIZATION RESULTS
+==================================================
+
+Improvement: 73.0%
+
+ORIGINAL ROUTE:
+ 1. L.B.Nagar
+ 2. astalakshmi arch
+ 3. DILSUKHNAGAR
+ 4. Musharambagh
+ 5. NALGONDA X ROAD
+ 6. KING KOTI X ROAD
+ 7. KHAIRATHABAD X ROAD
+ 8. Greenland hotel
+ 9. BALKAMPET
+10. SANATH NAGAR
+11. SANATH NAGAR - CHALLA APARTMENTS
+
+ORIGINAL FITNESS: 7.76
+
+OPTIMIZED ROUTE:
+ 1. KING KOTI X ROAD
+ 2. astalakshmi arch
+ 3. L.B.Nagar
+ 4. DILSUKHNAGAR
+ 5. Musharambagh
+ 6. NALGONDA X ROAD
+ 7. Greenland hotel
+ 8. SANATH NAGAR
+ 9. SANATH NAGAR - CHALLA APARTMENTS
+10. BALKAMPET
+11. KHAIRATHABAD X ROAD
+
+OPTIMIZED FITNESS: 13.42

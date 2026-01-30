@@ -1,0 +1,35 @@
+ROUTE 8 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 53
+Distance saved: 63.6 km (49.5%)
+
+ORIGINAL ROUTE:
+ 1. OLD ALWAL (3 students)
+ 2. BOLLARAM MAIN ROAD (1 students)
+ 3. VENKATAPURAM MAIN ROAD (1 students)
+ 4. I.G.Statue (10 students)
+ 5. SUCHITHRA (9 students)
+ 6. GODAVARI HOME (7 students)
+ 7. QUTHBULLAPUR X ROAD (6 students)
+ 8. SHAPUR VEGETABLE MARKET (1 students)
+ 9. JEEDIMETLA BUS DEPO (4 students)
+10. SURARAM COLONY MAIN ROAD (4 students)
+11. PRAGATHI NAGAR KAMAN (2 students)
+12. BACHUPALLY (5 students)
+Total distance: 128.6 km
+
+OPTIMIZED ROUTE:
+ 1. OLD ALWAL (3 students)
+ 2. QUTHBULLAPUR X ROAD (6 students)
+ 3. GODAVARI HOME (7 students)
+ 4. JEEDIMETLA BUS DEPO (4 students)
+ 5. SURARAM COLONY MAIN ROAD (4 students)
+ 6. BOLLARAM MAIN ROAD (1 students)
+ 7. PRAGATHI NAGAR KAMAN (2 students)
+ 8. SHAPUR VEGETABLE MARKET (1 students)
+ 9. VENKATAPURAM MAIN ROAD (1 students)
+10. SUCHITHRA (9 students)
+11. BACHUPALLY (5 students)
+12. I.G.Statue (10 students)
+Total distance: 65.0 km

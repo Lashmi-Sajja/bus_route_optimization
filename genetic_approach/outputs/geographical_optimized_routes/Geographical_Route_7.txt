@@ -1,0 +1,37 @@
+ROUTE 7 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 49
+Distance saved: 47.9 km (49.6%)
+
+ORIGINAL ROUTE:
+ 1. ODF (0 students)
+ 2. MUTHANGI (2 students)
+ 3. ISNAPUR ROAD (0 students)
+ 4. PATANCHERU (2 students)
+ 5. R C PURAM (2 students)
+ 6. GSM Mall(Madinaguda) (7 students)
+ 7. CHANDANAGAR (9 students)
+ 8. GANGARAM (5 students)
+ 9. MADINAGUDA (3 students)
+10. MADINAGUDA (MYHOME) (4 students)
+11. MADINAGUDA(Deepthisrinagar) (7 students)
+12. MADINAGUDA (Mythrinagar) (4 students)
+13. MIYAPUR (4 students)
+Total distance: 96.7 km
+
+OPTIMIZED ROUTE:
+ 1. ODF (0 students)
+ 2. R C PURAM (2 students)
+ 3. MIYAPUR (4 students)
+ 4. MADINAGUDA(Deepthisrinagar) (7 students)
+ 5. GSM Mall(Madinaguda) (7 students)
+ 6. MADINAGUDA (3 students)
+ 7. MADINAGUDA (MYHOME) (4 students)
+ 8. MADINAGUDA (Mythrinagar) (4 students)
+ 9. GANGARAM (5 students)
+10. CHANDANAGAR (9 students)
+11. MUTHANGI (2 students)
+12. PATANCHERU (2 students)
+13. ISNAPUR ROAD (0 students)
+Total distance: 48.8 km

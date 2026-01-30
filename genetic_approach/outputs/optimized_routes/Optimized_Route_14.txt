@@ -1,0 +1,30 @@
+ROUTE 14 - OPTIMIZATION RESULTS
+==================================================
+
+Improvement: 0.0%
+
+ORIGINAL ROUTE:
+ 1. MASIDBANDA
+ 2. CHIREC
+ 3. kohinoor restaurant
+ 4. cinetown
+ 5. KS Bakers
+ 6. Dmart
+ 7. HDFC bank
+ 8. JP NAGAR
+ 9. cococola
+
+ORIGINAL FITNESS: 17.43
+
+OPTIMIZED ROUTE:
+ 1. cinetown
+ 2. KS Bakers
+ 3. Dmart
+ 4. HDFC bank
+ 5. JP NAGAR
+ 6. cococola
+ 7. MASIDBANDA
+ 8. CHIREC
+ 9. kohinoor restaurant
+
+OPTIMIZED FITNESS: 17.43

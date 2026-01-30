@@ -1,0 +1,36 @@
+ROUTE 14 - SMART OPTIMIZATION
+==================================================
+
+Students: 13 → 18
+Stops removed: 0
+Route preserved: 100.0%
+
+ORIGINAL ROUTE:
+ 1. MASIDBANDA (1 students)
+ 2. CHIREC (6 students)
+ 3. kohinoor restaurant (0 students)
+ 4. cinetown (0 students)
+ 5. KS Bakers (1 students)
+ 6. Dmart (2 students)
+ 7. HDFC bank (0 students)
+ 8. JP NAGAR (1 students)
+ 9. cococola (2 students)
+
+OPTIMIZED ROUTE:
+ 1. MASIDBANDA (1 students)
+ 2. CHIREC (6 students)
+ 3. kohinoor restaurant (0 students)
+ 4. cinetown (0 students)
+ 5. KS Bakers (1 students)
+ 6. Dmart (4 students)
+ 7. HDFC bank (0 students)
+ 8. JP NAGAR (2 students)
+ 9. cococola (4 students)
+
+REMOVED STOPS:
+- JP NAGAR (1 students)
+- cococola (2 students)
+
+REASSIGNMENTS:
+- JP NAGAR (1 students) → Route 2
+- cococola (2 students) → Route 2

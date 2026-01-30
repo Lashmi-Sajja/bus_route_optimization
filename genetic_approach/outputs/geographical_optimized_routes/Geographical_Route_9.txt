@@ -1,0 +1,37 @@
+ROUTE 9 - GEOGRAPHICAL OPTIMIZATION
+==================================================
+
+Students: 41
+Distance saved: 56.2 km (43.3%)
+
+ORIGINAL ROUTE:
+ 1. MASAB TANK FLYOVER (0 students)
+ 2. Pension office(Banjara hills) (0 students)
+ 3. Banjara hills (Road no:12) (1 students)
+ 4. JUBLI HILLS CHECK POST (2 students)
+ 5. KRISHNA NAGAR (4 students)
+ 6. YOUSUF GUDA CHECKPOST (3 students)
+ 7. KALYAN NAGAR X ROAD (1 students)
+ 8. ESI (3 students)
+ 9. ERRAGADDA (5 students)
+10. BHARATH NAGAR (1 students)
+11. MOOSAPET SIGNAL (10 students)
+12. KUKATPALLY (8 students)
+13. Y JUNCTION & KUKATPALLY METRO (3 students)
+Total distance: 129.7 km
+
+OPTIMIZED ROUTE:
+ 1. MASAB TANK FLYOVER (0 students)
+ 2. KRISHNA NAGAR (4 students)
+ 3. KUKATPALLY (8 students)
+ 4. JUBLI HILLS CHECK POST (2 students)
+ 5. YOUSUF GUDA CHECKPOST (3 students)
+ 6. ESI (3 students)
+ 7. Pension office(Banjara hills) (0 students)
+ 8. Banjara hills (Road no:12) (1 students)
+ 9. ERRAGADDA (5 students)
+10. KALYAN NAGAR X ROAD (1 students)
+11. MOOSAPET SIGNAL (10 students)
+12. BHARATH NAGAR (1 students)
+13. Y JUNCTION & KUKATPALLY METRO (3 students)
+Total distance: 73.5 km

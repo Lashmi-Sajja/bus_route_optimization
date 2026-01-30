@@ -1,0 +1,50 @@
+ROUTE 4 - OPTIMIZATION RESULTS
+==================================================
+
+Improvement: -12.1%
+
+ORIGINAL ROUTE:
+ 1. Rethibowli
+ 2. Tolichowki bus stop
+ 3. Jaguar car show room
+ 4. DARGA
+ 5. Kims hospital
+ 6. Cyber Towers
+ 7. HITECHCITY METRO STN
+ 8. Bata Show Room
+ 9. Godavari cuts(Ayyappa society)
+10. YSR STATUE (AYYAPPA SOCIETY)
+11. YASHODA HOSPITALS
+12. KPHB 8th Phase (ANKUR HOSPITAL)
+13. MALAYSIAN TOWNSHIP
+14. Forum Mall
+15. KPHB 6TH PHASE( Telugu Aromas)
+16. KPHB 9 PHASE
+17. Gokul Plots
+18. VASANTH NAGAR BUS STOP
+19. NIZAMPET X ROAD
+
+ORIGINAL FITNESS: 6.26
+
+OPTIMIZED ROUTE:
+ 1. Tolichowki bus stop
+ 2. Jaguar car show room
+ 3. DARGA
+ 4. Rethibowli
+ 5. Bata Show Room
+ 6. YSR STATUE (AYYAPPA SOCIETY)
+ 7. YASHODA HOSPITALS
+ 8. MALAYSIAN TOWNSHIP
+ 9. Gokul Plots
+10. NIZAMPET X ROAD
+11. VASANTH NAGAR BUS STOP
+12. Godavari cuts(Ayyappa society)
+13. KPHB 8th Phase (ANKUR HOSPITAL)
+14. Forum Mall
+15. KPHB 6TH PHASE( Telugu Aromas)
+16. KPHB 9 PHASE
+17. HITECHCITY METRO STN
+18. Cyber Towers
+19. Kims hospital
+
+OPTIMIZED FITNESS: 5.51
