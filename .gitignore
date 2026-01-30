@@ -30,3 +30,4 @@ bus_route_optimizer_new/final_routes.csv
 bus_route_optimizer_new/detailed_route_output.csv
 bus_route_optimizer_new/detailed_optimization_report.txt
      
+.blackboxcli
