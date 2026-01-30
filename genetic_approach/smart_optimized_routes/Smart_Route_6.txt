@@ -1,7 +1,7 @@
 ROUTE 6 - SMART OPTIMIZATION
 ==================================================
 
-Students: 33 → 29
+Students: 33 → 31
 Stops removed: 3
 Route preserved: 72.7%
 
@@ -23,15 +23,15 @@ OPTIMIZED ROUTE:
  2. astalakshmi arch (3 students)
  3. DILSUKHNAGAR (7 students)
  4. Musharambagh (3 students)
- 5. NALGONDA X ROAD (0 students)
- 6. KING KOTI X ROAD (2 students)
- 7. BALKAMPET (5 students)
- 8. SANATH NAGAR (4 students)
+ 5. BALKAMPET (5 students)
+ 6. SANATH NAGAR (4 students)
+ 7. KING KOTI X ROAD (2 students)
+ 8. Greenland hotel (2 students)
 
 REMOVED STOPS:
 - KHAIRATHABAD X ROAD (1 students)
-- Greenland hotel (2 students)
 - SANATH NAGAR - CHALLA APARTMENTS (1 students)
+- NALGONDA X ROAD (0 students)
 
 REASSIGNMENTS:
 - KHAIRATHABAD X ROAD (1 students) → Route 10

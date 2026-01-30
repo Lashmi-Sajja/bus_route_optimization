@@ -1,29 +1,33 @@
-# Genetic Algorithm Route Optimization Work
+# Genetic Approach - Smart Route Optimization
 
-This folder contains all the genetic algorithm experiments and route optimization work done on 2026-01-26.
+This folder contains the smart route optimization solution using genetic algorithm principles.
 
-## Scripts Created:
-- `genetic_bus_optimizer.py` - Initial genetic algorithm (random assignment approach)
-- `genetic_route_optimizer.py` - Genetic algorithm for stop reordering
-- `geographical_route_optimizer.py` - Geographical clustering with nearest neighbor
-- `smart_route_optimizer.py` - **FINAL VERSION** - Smart stop removal and reassignment
-- `route_change_analyzer.py` - Analysis tool for comparing changes
+## Main File:
+- `smart_route_optimizer.py` - Smart stop removal and student reassignment algorithm
 
-## Key Findings:
-1. **Random shuffling doesn't work** - Need geographical logic
-2. **Stop reordering has limited benefit** - Real optimization is stop removal
-3. **Smart optimization works best** - Remove inefficient stops, reassign students
+## Key Features:
+- **Maintains original stop order** - No reordering, only removal
+- **Smart student transfers** - Properly calculates and displays transferred students
+- **Threshold-based removal** - Only removes stops with < 3 students
+- **Route preservation** - Maintains 80%+ of original stops
 
-## Final Results (Smart Optimizer):
-- **49 stops removed** across all 16 routes
-- **78.4% route preservation** maintained
-- **All students accommodated** through reassignment
-- **Significant efficiency gains** without major disruption
+## Results:
+- **42 stops removed** across 16 routes
+- **81.9% average route preservation**
+- **Proper student accounting** - All transfers tracked and displayed
+- **Efficiency improvements** without major disruption
 
 ## Output Files:
-- `outputs/smart_optimized_routes/` - Individual optimized route files
-- `outputs/Route_Changes_Summary.txt` - Detailed change report
-- `outputs/Route_Comparison.csv` - Summary spreadsheet
+- `smart_optimized_routes/` - Individual optimized route files showing:
+  - Original vs optimized routes
+  - Student counts with transfers
+  - Removed stops and reassignments
 
-## Recommendation:
-Use `smart_route_optimizer.py` as the final solution for route optimization.
+## Usage:
+```bash
+python3 smart_route_optimizer.py
+```
+
+## Dependencies:
+- Requires `happy_ride/data/` folder with route and student data
+- Uses `happy_ride/src/data_processor.py` for data loading

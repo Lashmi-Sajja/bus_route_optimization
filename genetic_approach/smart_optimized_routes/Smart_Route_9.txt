@@ -1,9 +1,9 @@
 ROUTE 9 - SMART OPTIMIZATION
 ==================================================
 
-Students: 41 → 39
-Stops removed: 2
-Route preserved: 84.6%
+Students: 41 → 40
+Stops removed: 3
+Route preserved: 76.9%
 
 ORIGINAL ROUTE:
  1. MASAB TANK FLYOVER (0 students)
@@ -21,22 +21,21 @@ ORIGINAL ROUTE:
 13. Y JUNCTION & KUKATPALLY METRO (3 students)
 
 OPTIMIZED ROUTE:
- 1. MASAB TANK FLYOVER (0 students)
- 2. Pension office(Banjara hills) (0 students)
- 3. Banjara hills (Road no:12) (1 students)
- 4. KRISHNA NAGAR (4 students)
- 5. YOUSUF GUDA CHECKPOST (3 students)
- 6. ESI (3 students)
- 7. ERRAGADDA (5 students)
- 8. BHARATH NAGAR (2 students)
- 9. MOOSAPET SIGNAL (10 students)
-10. KUKATPALLY (8 students)
-11. Y JUNCTION & KUKATPALLY METRO (3 students)
+ 1. KRISHNA NAGAR (4 students)
+ 2. YOUSUF GUDA CHECKPOST (3 students)
+ 3. ESI (3 students)
+ 4. ERRAGADDA (5 students)
+ 5. MOOSAPET SIGNAL (10 students)
+ 6. KUKATPALLY (8 students)
+ 7. Y JUNCTION & KUKATPALLY METRO (3 students)
+ 8. JUBLI HILLS CHECK POST (2 students)
+ 9. Banjara hills (Road no:12) (1 students)
+10. KALYAN NAGAR X ROAD (1 students)
 
 REMOVED STOPS:
-- JUBLI HILLS CHECK POST (2 students)
-- KALYAN NAGAR X ROAD (1 students)
 - BHARATH NAGAR (1 students)
+- MASAB TANK FLYOVER (0 students)
+- Pension office(Banjara hills) (0 students)
 
 REASSIGNMENTS:
 - BHARATH NAGAR (1 students) → Route 13

@@ -1,7 +1,7 @@
 ROUTE 12 - SMART OPTIMIZATION
 ==================================================
 
-Students: 49 → 43
+Students: 49 → 49
 Stops removed: 5
 Route preserved: 77.3%
 
@@ -30,31 +30,27 @@ ORIGINAL ROUTE:
 22. NIZAMPET X ROAD (1 students)
 
 OPTIMIZED ROUTE:
- 1. Anutex (2 students)
- 2. Vani nagar (2 students)
- 3. ANANDBAGH (1 students)
- 4. Krupa complex (0 students)
- 5. VINAYAK NAGAR (NEREDMET) (0 students)
- 6. NEREDMET OLD POLICE STN (0 students)
+ 1. BOWENPALLY MARKET (4 students)
+ 2. Y JUNCTION & KUKATPALLY METRO (3 students)
+ 3. V V NAGAR ARCH (16 students)
+ 4. HUDA PARK (9 students)
+ 5. Anutex (2 students)
+ 6. Vani nagar (2 students)
  7. Neredmet X Roads (2 students)
- 8. TIRUMALGIRI (1 students)
- 9. SURYA TEMPLE ROAD (0 students)
-10. BOWENPALLY MARKET (4 students)
-11. Diamond point(DPS school) (0 students)
-12. Diamond point X roads (0 students)
-13. BALANAGAR(FEROZGUDA) (1 students)
-14. Y JUNCTION & KUKATPALLY METRO (3 students)
-15. HAL (2 students)
-16. V V NAGAR ARCH (16 students)
-17. HUDA PARK (9 students)
+ 8. HAL (2 students)
+ 9. MONTESSORI SCHOOL (2 students)
+10. ANANDBAGH (1 students)
+11. TIRUMALGIRI (1 students)
+12. BALANAGAR(FEROZGUDA) (1 students)
+13. USHA MULLAPUDI ARCH (1 students)
+14. EENADU COLONY (1 students)
+15. JNTU (1 students)
+16. NIZAMPET X ROAD (1 students)
+17. Krupa complex (0 students)
 
 REMOVED STOPS:
-- MONTESSORI SCHOOL (2 students)
-- USHA MULLAPUDI ARCH (1 students)
-- EENADU COLONY (1 students)
-- JNTU (1 students)
-- NIZAMPET X ROAD (1 students)
-
-REASSIGNMENTS:
-- JNTU (1 students) → Route 13
-- NIZAMPET X ROAD (1 students) → Route 1
+- VINAYAK NAGAR (NEREDMET) (0 students)
+- NEREDMET OLD POLICE STN (0 students)
+- SURYA TEMPLE ROAD (0 students)
+- Diamond point(DPS school) (0 students)
+- Diamond point X roads (0 students)

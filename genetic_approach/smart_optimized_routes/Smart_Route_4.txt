@@ -1,7 +1,7 @@
 ROUTE 4 - SMART OPTIMIZATION
 ==================================================
 
-Students: 45 → 40
+Students: 45 → 45
 Stops removed: 4
 Route preserved: 78.9%
 
@@ -27,27 +27,24 @@ ORIGINAL ROUTE:
 19. NIZAMPET X ROAD (1 students)
 
 OPTIMIZED ROUTE:
- 1. Rethibowli (0 students)
- 2. Tolichowki bus stop (3 students)
- 3. Jaguar car show room (0 students)
- 4. DARGA (2 students)
- 5. Kims hospital (0 students)
- 6. Cyber Towers (0 students)
- 7. HITECHCITY METRO STN (1 students)
- 8. Bata Show Room (1 students)
- 9. YSR STATUE (AYYAPPA SOCIETY) (3 students)
-10. YASHODA HOSPITALS (4 students)
-11. Forum Mall (6 students)
-12. KPHB 6TH PHASE( Telugu Aromas) (3 students)
-13. KPHB 9 PHASE (4 students)
-14. Gokul Plots (5 students)
-15. VASANTH NAGAR BUS STOP (8 students)
+ 1. Tolichowki bus stop (3 students)
+ 2. YSR STATUE (AYYAPPA SOCIETY) (3 students)
+ 3. YASHODA HOSPITALS (4 students)
+ 4. Forum Mall (6 students)
+ 5. KPHB 6TH PHASE( Telugu Aromas) (3 students)
+ 6. KPHB 9 PHASE (4 students)
+ 7. Gokul Plots (5 students)
+ 8. VASANTH NAGAR BUS STOP (8 students)
+ 9. DARGA (2 students)
+10. Godavari cuts(Ayyappa society) (2 students)
+11. HITECHCITY METRO STN (1 students)
+12. Bata Show Room (1 students)
+13. KPHB 8th Phase (ANKUR HOSPITAL) (1 students)
+14. MALAYSIAN TOWNSHIP (1 students)
+15. NIZAMPET X ROAD (1 students)
 
 REMOVED STOPS:
-- Godavari cuts(Ayyappa society) (2 students)
-- KPHB 8th Phase (ANKUR HOSPITAL) (1 students)
-- MALAYSIAN TOWNSHIP (1 students)
-- NIZAMPET X ROAD (1 students)
-
-REASSIGNMENTS:
-- NIZAMPET X ROAD (1 students) → Route 1
+- Rethibowli (0 students)
+- Jaguar car show room (0 students)
+- Kims hospital (0 students)
+- Cyber Towers (0 students)

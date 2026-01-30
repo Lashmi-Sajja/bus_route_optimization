@@ -1,7 +1,7 @@
 ROUTE 16 - SMART OPTIMIZATION
 ==================================================
 
-Students: 19 → 17
+Students: 19 → 18
 Stops removed: 1
 Route preserved: 80.0%
 
@@ -13,10 +13,10 @@ ORIGINAL ROUTE:
  5. HMT Hills (6 students)
 
 OPTIMIZED ROUTE:
- 1. NAN Convention hall (1 students)
- 2. elephant circle (7 students)
- 3. 3 Monkeys circle (pragathi nagar) (3 students)
- 4. HMT Hills (6 students)
+ 1. elephant circle (7 students)
+ 2. 3 Monkeys circle (pragathi nagar) (3 students)
+ 3. HMT Hills (6 students)
+ 4. Godavari cuts (Pragathi nagar) (2 students)
 
 REMOVED STOPS:
-- Godavari cuts (Pragathi nagar) (2 students)
+- NAN Convention hall (1 students)

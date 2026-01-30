@@ -21,22 +21,22 @@ ORIGINAL ROUTE:
 13. JNTU (1 students)
 
 OPTIMIZED ROUTE:
- 1. UPPAL RING ROAD (0 students)
- 2. RAMANTHAAPUR (6 students)
- 3. Ramnagar (3 students)
- 4. RTC X ROAD (1 students)
- 5. SHIVAM ROAD (4 students)
- 6. NARAYANAGUDA (1 students)
- 7. SECRETARIAT (1 students)
- 8. KHAIRATHABAD X ROAD (2 students)
- 9. SR NAGAR (7 students)
-10. ERRAGADDA (5 students)
-11. JNTU (2 students)
+ 1. RAMANTHAAPUR (6 students)
+ 2. Ramnagar (3 students)
+ 3. SHIVAM ROAD (4 students)
+ 4. SR NAGAR (7 students)
+ 5. ERRAGADDA (5 students)
+ 6. AMEERPET (2 students)
+ 7. RTC X ROAD (1 students)
+ 8. NARAYANAGUDA (1 students)
+ 9. SECRETARIAT (1 students)
+10. KHAIRATHABAD X ROAD (1 students)
+11. JNTU (1 students)
 
 REMOVED STOPS:
 - PUNJAGUTTA (1 students)
-- AMEERPET (2 students)
 - JNTU (1 students)
+- UPPAL RING ROAD (0 students)
 
 REASSIGNMENTS:
 - JNTU (1 students) → Route 13
