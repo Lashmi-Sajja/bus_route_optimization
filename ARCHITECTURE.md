@@ -49,10 +49,6 @@ bus_optimisation/
 │
 ├── 📄 README.md                        # 🏠 MAIN PROJECT README
 ├── 📄 ARCHITECTURE.md                  # 🏗️ THIS FILE
-├── 📄 TODOlist.md                      # ✅ PROJECT CHECKLIST
-├── 📄 pyproject.toml                   # Root project config
-├── 📄 requirements.txt                 # Dependencies
-└── 📄 uv.lock                         # Dependency lock file
 ```
 
 ## System Flow
@@ -117,4 +113,3 @@ python route_menu.py            # Interactive menu
 5. **Scalable Structure**: Modular happy_ride system for easy enhancement
 
 ---
-*Updated: January 2, 2026*
